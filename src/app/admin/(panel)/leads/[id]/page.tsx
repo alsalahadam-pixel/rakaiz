@@ -17,6 +17,7 @@ import { LeadDetails } from "@/components/admin/lead-details";
 import { Badge } from "@/components/ui/badge";
 import { buttonClasses } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
+import { requestTime } from "@/lib/admin/clock";
 
 export const metadata: Metadata = { title: "تفاصيل الطلب" };
 
@@ -49,7 +50,7 @@ async function LeadContent({ params }: PageProps<"/admin/leads/[id]">) {
   ]);
 
   const waNumber = lead.phone.replace(/\D/g, "");
-  const overdue = lead.next_follow_up_at && lead.next_follow_up_at.getTime() < Date.now();
+  const overdue = lead.next_follow_up_at && lead.next_follow_up_at.getTime() < requestTime();
   const info: [string, React.ReactNode][] = [
     ["نوع الطلب", LEAD_TYPE_LABEL[lead.type as LeadType]],
     ["المصدر", <span key="s" dir="ltr" className="text-xs">{lead.source}</span>],

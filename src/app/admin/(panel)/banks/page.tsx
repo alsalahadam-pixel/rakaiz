@@ -12,6 +12,7 @@ import { AdminPageHeader, AdminSkeleton, DataTable, EmptyState, Notice } from "@
 import { ToggleForm } from "@/components/admin/toggle-form";
 import { Badge } from "@/components/ui/badge";
 import { LinkButton } from "@/components/ui/button";
+import { requestTime } from "@/lib/admin/clock";
 
 export const metadata: Metadata = { title: "البنوك والمعدلات" };
 
@@ -27,7 +28,7 @@ async function BanksContent({ searchParams }: PageProps<"/admin/banks">) {
     select id, name_ar, logo_url, annual_rate, rate_kind, rate_status, last_verified_at, source_url, is_active, updated_at
     from banks order by sort_order, name_ar`;
   const demo = rows.filter((r) => r.is_active && r.rate_status === "demo").length;
-  const staleBefore = Date.now() - STALE_DAYS * 86_400_000;
+  const staleBefore = requestTime() - STALE_DAYS * 86_400_000;
   return (
     <>
       <AdminPageHeader

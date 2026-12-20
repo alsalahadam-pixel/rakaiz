@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import "./globals.css";
 import { fontVariables } from "@/styles/fonts";
 import { LogoMark } from "@/components/site/logo";
@@ -20,13 +21,12 @@ export default function GlobalNotFound() {
             Page not found
           </p>
           <div className="mt-10 flex flex-wrap justify-center gap-3">
-            {/* Plain anchors: this page renders outside the app layouts. */}
-            <a href="/" className="inline-flex h-12 items-center bg-forest px-6 text-paper">
+            <Link href="/" className="inline-flex h-12 items-center bg-forest px-6 text-paper">
               العودة إلى الرئيسية
-            </a>
-            <a href="/en" lang="en" className="inline-flex h-12 items-center border border-line-strong px-6">
+            </Link>
+            <Link href="/en" lang="en" className="inline-flex h-12 items-center border border-line-strong px-6">
               English home
-            </a>
+            </Link>
           </div>
         </main>
       </body>

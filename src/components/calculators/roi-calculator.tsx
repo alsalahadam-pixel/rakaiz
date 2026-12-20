@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { Info } from "lucide-react";
 import { calculateRoi, type RoiInput } from "@/lib/finance/roi";
 import type { RateKind } from "@/lib/catalog";
@@ -73,7 +73,7 @@ export function RoiCalculator({ initial, costPercent, banks, defaultTerm, maxTer
         ? { downPayment: parseNumber(down) ?? 0, annualRatePercent: rateN, rateKind: kind, termYears: termN }
         : undefined,
   };
-  const res = useMemo(() => calculateRoi(input), [JSON.stringify(input)]); // eslint-disable-line react-hooks/exhaustive-deps
+  const res = calculateRoi(input);
   const ready = input.purchasePrice > 0 && input.annualRent > 0;
   const P = (n: number) => formatPrice(n, locale);
   const pct = (n: number) => formatPercent(n, locale, 2);

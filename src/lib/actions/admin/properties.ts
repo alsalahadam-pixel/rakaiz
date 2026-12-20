@@ -7,7 +7,7 @@ import { requireAdmin } from "@/lib/auth";
 import { AMENITIES, AVAILABILITY, FACING, PAYMENT_OPTIONS, PROPERTY_TYPES, PURPOSES } from "@/lib/catalog";
 import { TAGS } from "@/lib/data/public";
 import { logActivity } from "@/lib/admin/activity";
-import { bool, fail, int, longText, num, oneOf, optText, pickList, safeUrl, success, text, uuid, type AdminFormState, type FieldErrors } from "@/lib/admin/form";
+import { bool, fail, int, longText, num, oneOf, pickList, safeUrl, success, text, uuid, type AdminFormState, type FieldErrors } from "@/lib/admin/form";
 import { dropIfReplaced, keptImages, replaceGallery, uploadImages, uploadMessage, uploadOne } from "@/lib/admin/media";
 import { uniqueSlug } from "@/lib/admin/slug";
 import { deleteStoredFile } from "@/lib/storage";

@@ -12,6 +12,7 @@ import { AdminPagination } from "@/components/admin/admin-pagination";
 import { Badge } from "@/components/ui/badge";
 import { LinkButton } from "@/components/ui/button";
 import { Input, Select } from "@/components/ui/field";
+import { requestTime } from "@/lib/admin/clock";
 
 export const metadata: Metadata = { title: "الطلبات والعملاء" };
 
@@ -20,6 +21,7 @@ const one = (v: string | string[] | undefined) => (typeof v === "string" ? v : u
 async function LeadsContent({ searchParams }: PageProps<"/admin/leads">) {
   await requireAdmin();
   const sp = await searchParams;
+  const now = requestTime();
   const type = LEAD_TYPES.find((t) => t === one(sp.type));
   const status = LEAD_STATUSES.find((s) => s === one(sp.status));
   const q = one(sp.q)?.trim().slice(0, 100) || undefined;
@@ -73,7 +75,7 @@ async function LeadsContent({ searchParams }: PageProps<"/admin/leads">) {
           <thead><tr><th>العميل</th><th>النوع</th><th>الحالة</th><th>المسؤول</th><th>تاريخ الطلب</th><th>المتابعة</th></tr></thead>
           <tbody>
             {rows.map((l) => {
-              const overdue = l.next_follow_up_at && l.next_follow_up_at.getTime() < Date.now();
+              const overdue = l.next_follow_up_at && l.next_follow_up_at.getTime() < now;
               return (
                 <tr key={l.id}>
                   <td>

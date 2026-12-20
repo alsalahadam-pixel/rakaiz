@@ -108,20 +108,13 @@ export function MortgageCalculator({ banks, settings: c, initial }: Props) {
   const maxTerm = Math.max(1, Math.min(c.max_term_years, bank?.maxTerm ?? c.max_term_years, termByAge));
   const termN = Math.min(maxTerm, Math.max(1, Math.round(parseNumber(term) ?? Math.min(c.default_term_years, maxTerm))));
 
-  const financing = useMemo(
-    () => calculateFinancing({ propertyPrice: priceN, downPayment: downN, annualRatePercent: rateN ?? 0, rateKind: kind, termYears: termN }),
-    [priceN, downN, rateN, kind, termN],
-  );
-  const costs = useMemo(
-    () =>
-      calculateTransactionCosts(priceN, {
-        rettPercent: parseNumber(rett) ?? 0,
-        brokeragePercent: parseNumber(brokerage) ?? 0,
-        vatOnBrokeragePercent: c.vat_on_brokerage_percent,
-        otherFees: parseNumber(otherFees) ?? 0,
-      }),
-    [priceN, rett, brokerage, otherFees, c.vat_on_brokerage_percent],
-  );
+  const financing = calculateFinancing({ propertyPrice: priceN, downPayment: downN, annualRatePercent: rateN ?? 0, rateKind: kind, termYears: termN });
+  const costs = calculateTransactionCosts(priceN, {
+    rettPercent: parseNumber(rett) ?? 0,
+    brokeragePercent: parseNumber(brokerage) ?? 0,
+    vatOnBrokeragePercent: c.vat_on_brokerage_percent,
+    otherFees: parseNumber(otherFees) ?? 0,
+  });
   const downPct = priceN > 0 ? (downN / priceN) * 100 : 0;
   const afford = assessAffordability({
     monthlySalary: salaryN,
@@ -135,10 +128,7 @@ export function MortgageCalculator({ banks, settings: c, initial }: Props) {
     minDownPaymentPercent: minDownPct,
   });
   const totalAcquisition = downN + financing.totalPayments + costs.total;
-  const schedule = useMemo(
-    () => (showSchedule ? amortizationSchedule(financing.financedAmount, rateN ?? 0, financing.months, kind) : []),
-    [showSchedule, financing.financedAmount, financing.months, rateN, kind],
-  );
+  const schedule = showSchedule ? amortizationSchedule(financing.financedAmount, rateN ?? 0, financing.months, kind) : [];
 
   const sortedBanks = useMemo(() => {
     const list = [...banks];

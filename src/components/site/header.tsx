@@ -27,8 +27,12 @@ export function Header({ phone }: { phone: string }) {
   const path = stripLocale(pathname);
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => setOpen(false), [pathname]);
+  // Close the menu when the route changes.
+  const [menuPath, setMenuPath] = useState(pathname);
+  if (menuPath !== pathname) {
+    setMenuPath(pathname);
+    setOpen(false);
+  }
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);

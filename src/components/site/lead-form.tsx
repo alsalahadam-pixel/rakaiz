@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { startTransition, useActionState, useEffect, useId, useState } from "react";
+import { startTransition, useActionState, useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { CheckCircle2 } from "lucide-react";
 import { submitLead, type LeadFormState } from "@/lib/actions/leads";
 import type { LeadType } from "@/lib/catalog";
@@ -11,6 +11,8 @@ import { Field, Input, Select, Textarea } from "@/components/ui/field";
 import { cn } from "@/lib/cn";
 import { LEAD_MIN_FILL_MS } from "@/lib/spam";
 import { useI18n } from "./i18n-provider";
+
+const subscribeNothing = () => () => {};
 
 export interface LeadFormProps {
   type: LeadType;
@@ -64,12 +66,16 @@ function LeadFormInner({
   const uid = useId();
   const id = (name: string) => `${uid}-${name}`;
   const [state, formAction, pending] = useActionState(submitLead, initial);
-  const [startedAt, setStartedAt] = useState("");
+  // When the form became usable in the browser; the server drops submissions sent too soon after it.
+  const startedAt = useRef(0);
+  const hydrated = useSyncExternalStore(subscribeNothing, () => true, () => false);
   const [waiting, setWaiting] = useState(false);
   const [contactMethod, setContactMethod] = useState("phone");
   const showsBankSelect = variant === "financing" && banks.length > 0;
 
-  useEffect(() => setStartedAt(String(Date.now())), []);
+  useEffect(() => {
+    startedAt.current = Date.now();
+  }, []);
 
   const fieldError = (name: string): string | undefined => {
     if (state.status !== "error" || !state.fields?.[name]) return undefined;
@@ -104,9 +110,10 @@ function LeadFormInner({
         e.preventDefault();
         if (waiting) return;
         const data = new FormData(e.currentTarget);
+        data.set("started_at", String(startedAt.current));
         const send = () => startTransition(() => formAction(data));
         // Never send before the server's minimum fill time, or the lead would be dropped as spam.
-        const remaining = Number(startedAt) + LEAD_MIN_FILL_MS + 200 - Date.now();
+        const remaining = startedAt.current + LEAD_MIN_FILL_MS + 200 - Date.now();
         if (remaining <= 0) return send();
         setWaiting(true);
         window.setTimeout(() => {
@@ -126,7 +133,6 @@ function LeadFormInner({
 
       <input type="hidden" name="source" value={source} />
       <input type="hidden" name="locale" value={locale} />
-      <input type="hidden" name="started_at" value={startedAt} />
       {!typeChoices ? <input type="hidden" name="type" value={type} /> : null}
       {Object.entries(hidden).map(([k, v]) =>
         v == null || k === "details" || (k === "bank_id" && showsBankSelect) ? null : (
@@ -266,7 +272,7 @@ function LeadFormInner({
         </div>
       </div>
 
-      <Button type="submit" size="lg" className="mt-7 w-full sm:w-auto" disabled={pending || waiting || !startedAt}>
+      <Button type="submit" size="lg" className="mt-7 w-full sm:w-auto" disabled={pending || waiting || !hydrated}>
         {pending || waiting ? t.forms.sending : submitLabel ?? t.forms.submit}
       </Button>
     </form>

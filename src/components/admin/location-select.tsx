@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { SelectField } from "./fields";
 
@@ -37,7 +38,7 @@ export function LocationSelect({ cities, cityId, neighborhoodId, required = fals
         placeholder={hoods.length ? "— اختر الحي —" : "لا توجد أحياء لهذه المدينة"}
         disabled={!hoods.length}
         options={hoods.map((h) => ({ value: h.id, label: h.name_ar }))}
-        hint={<a href="/admin/locations" className="underline">إدارة المدن والأحياء</a>}
+        hint={<Link href="/admin/locations" className="underline">إدارة المدن والأحياء</Link>}
       />
     </div>
   );

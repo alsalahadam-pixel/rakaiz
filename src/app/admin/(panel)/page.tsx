@@ -10,6 +10,7 @@ import { AdminSkeleton, AdminPageHeader, Notice, Panel } from "@/components/admi
 import { Badge } from "@/components/ui/badge";
 import { LinkButton } from "@/components/ui/button";
 import type { LeadStatus, LeadType } from "@/lib/catalog";
+import { requestTime } from "@/lib/admin/clock";
 
 export const metadata: Metadata = { title: "نظرة عامة" };
 
@@ -18,6 +19,7 @@ const n = (v: number) => formatNumber(v, "ar");
 async function OverviewPageContent({ searchParams }: PageProps<"/admin">) {
   const me = await requireAdmin();
   const { denied } = await searchParams;
+  const now = requestTime();
   const [stats, byType, activity, latest, followUps] = await Promise.all([
     dashboardStats(),
     leadsByType(),
@@ -117,7 +119,7 @@ async function OverviewPageContent({ searchParams }: PageProps<"/admin">) {
             ) : (
               <ul className="divide-y divide-line">
                 {followUps.rows.map((l) => {
-                  const overdue = l.next_follow_up_at && l.next_follow_up_at.getTime() < Date.now();
+                  const overdue = l.next_follow_up_at && l.next_follow_up_at.getTime() < now;
                   return (
                     <li key={l.id}>
                       <Link href={`/admin/leads/${l.id}`} className="flex items-center gap-3 px-5 py-3 hover:bg-paper">
