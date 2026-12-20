@@ -1,26 +1,171 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ركائز design tokens ---------------------------------------------------- */
+@theme {
+  --color-paper: #f6f2ea;
+  --color-paper-2: #eee7da;
+  --color-paper-3: #e2d8c6;
+  --color-ivory: #fbf9f4;
+  --color-ink: #17201c;
+  --color-ink-2: #2c3631;
+  --color-muted: #66706a;
+  --color-forest: #1d3a31;
+  --color-forest-2: #27493f;
+  --color-forest-3: #12261f;
+  --color-bronze: #9b7746;
+  --color-bronze-2: #b8955f;
+  --color-champagne: #d8c39b;
+  --color-line: rgb(23 32 28 / 0.12);
+  --color-line-strong: rgb(23 32 28 / 0.22);
+  --color-success: #2f6b4f;
+  --color-warning: #9a6a12;
+  --color-danger: #a2352b;
+
+  --font-sans: var(--font-plex), "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-display: var(--font-kufi), var(--font-plex), system-ui, sans-serif;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --container-site: 82rem;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
   }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    line-height: 1.25;
+    color: var(--color-ink);
+    text-wrap: balance;
+  }
+  [lang="en"] h1, [lang="en"] h2, [lang="en"] h3 { letter-spacing: -0.01em; }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--color-champagne); color: var(--color-ink); }
+  :focus-visible {
+    outline: 2px solid var(--color-bronze);
+    outline-offset: 2px;
+  }
+  input, select, textarea, button { font: inherit; }
+  /* Numbers inside inputs stay left-to-right for editing, even in RTL. */
+  input[inputmode="decimal"], input[inputmode="numeric"], input[type="tel"], input[type="email"] {
+    direction: ltr;
+  }
+  [dir="rtl"] input[inputmode="decimal"], [dir="rtl"] input[inputmode="numeric"], [dir="rtl"] input[type="tel"] {
+    text-align: right;
+  }
+  summary { cursor: pointer; }
+  summary::-webkit-details-marker { display: none; }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .container-site {
+    width: 100%;
+    max-width: var(--container-site);
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 768px) { .container-site { padding-inline: 2rem; } }
+
+  .prose-rk { color: var(--color-ink-2); line-height: 1.95; }
+  .prose-rk p + p { margin-top: 1.1em; }
+
+  .num { font-variant-numeric: tabular-nums; }
+
+  .rule { height: 1px; background: var(--color-line); }
+
+  .field-input {
+    width: 100%;
+    min-height: 3rem;
+    border: 1px solid var(--color-line-strong);
+    background: var(--color-ivory);
+    border-radius: 2px;
+    padding: 0.625rem 0.875rem;
+    color: var(--color-ink);
+    transition: border-color 150ms, box-shadow 150ms;
+  }
+  .field-input::placeholder { color: color-mix(in oklab, var(--color-muted) 70%, transparent); }
+  .field-input:hover { border-color: color-mix(in oklab, var(--color-ink) 35%, transparent); }
+  .field-input:focus { outline: none; border-color: var(--color-forest); box-shadow: 0 0 0 3px rgb(29 58 49 / 0.12); }
+  .field-input[aria-invalid="true"] { border-color: var(--color-danger); }
+  .field-input:disabled { opacity: 0.6; cursor: not-allowed; }
+  select.field-input {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath stroke='%2366706a' stroke-width='1.5' d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: left 0.9rem center;
+    padding-left: 2.25rem;
+  }
+  [dir="ltr"] select.field-input { background-position: right 0.9rem center; padding-left: 0.875rem; padding-right: 2.25rem; }
+
+  /* Borderless select used inside composite panels (hero search). */
+  .select-bare {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath stroke='%239b7746' stroke-width='1.5' d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: left 0 center;
+    padding-left: 1.25rem;
+    cursor: pointer;
+  }
+  [dir="ltr"] .select-bare { background-position: right 0 center; padding-left: 0; padding-right: 1.25rem; }
+
+  .img-zoom { transition: transform 900ms var(--ease-out-soft); }
+  .group:hover .img-zoom { transform: scale(1.035); }
+
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-repeat: no-repeat;
+    background-position: 100% 100%;
+    transition: background-size 300ms var(--ease-out-soft);
+  }
+  [dir="ltr"] .link-underline { background-position: 0 100%; }
+  .link-underline:hover { background-size: 100% 1px; }
+
+  .scrollbar-none { scrollbar-width: none; }
+  .scrollbar-none::-webkit-scrollbar { display: none; }
+}
+
+@keyframes rk-fade-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+.animate-fade-up { animation: rk-fade-up 700ms var(--ease-out-soft) both; }
+
+/* Admin dashboard tables */
+@layer components {
+  .admin-table th {
+    text-align: start;
+    font-weight: 500;
+    font-size: 0.78rem;
+    color: var(--color-muted);
+    padding: 0.7rem 1rem;
+    border-bottom: 1px solid var(--color-line);
+    background: var(--color-paper);
+    white-space: nowrap;
+  }
+  .admin-table td {
+    padding: 0.8rem 1rem;
+    border-bottom: 1px solid var(--color-line);
+    vertical-align: middle;
+  }
+  .admin-table tbody tr:last-child td { border-bottom: 0; }
+  .admin-table tbody tr:hover td { background: color-mix(in oklab, var(--color-paper) 55%, transparent); }
 }

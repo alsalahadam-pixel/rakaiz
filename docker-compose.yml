@@ -1,0 +1,15 @@
+# Local PostgreSQL for development: `docker compose up -d`
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: rakaiz
+      POSTGRES_PASSWORD: rakaiz_dev
+      POSTGRES_DB: rakaiz
+    ports:
+      - "5432:5432"
+    volumes:
+      - rakaiz-db:/var/lib/postgresql/data
+volumes:
+  rakaiz-db:
