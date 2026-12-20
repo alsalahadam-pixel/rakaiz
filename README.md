@@ -79,7 +79,7 @@ Arabic (RTL) is the main language and is served at `/`. English is served at `/e
 | Styling | Tailwind CSS 4 with the brand's tokens in `src/app/globals.css` |
 | Database | PostgreSQL 16, accessed directly with `postgres` (no ORM) |
 | Auth | Admin accounts in the database, bcrypt passwords, signed HTTP-only session cookie (`jose`) |
-| Files | Local disk or Supabase Storage, chosen by `STORAGE_DRIVER`; images are resized with `sharp` |
+| Files | Supabase Storage when it is configured, otherwise local disk (override with `STORAGE_DRIVER`); images are resized with `sharp` |
 | Tests | Vitest for the finance formulas (`npm test`) |
 
 ```
@@ -147,9 +147,9 @@ Copy `.env.example` to `.env.local` and fill it in. Never commit `.env.local`.
 | `AUTH_SECRET` | Yes | Random string of 32 or more characters for admin sessions. Generate with `openssl rand -base64 48` |
 | `NEXT_PUBLIC_SITE_URL` | Yes in production | The site's public address, for example `https://rakaiz.sa` |
 | `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `ADMIN_NAME` | For the first setup | The first admin account, created by `npm run db:seed`. The password needs 12 or more characters |
-| `STORAGE_DRIVER` | No | `local` (default) or `supabase`. Use `supabase` on Vercel |
+| `STORAGE_DRIVER` | No | `local` or `supabase`. When unset, Supabase is used if `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` are set, otherwise local disk |
 | `UPLOAD_DIR` | No | Folder for local uploads. Default `.data/uploads` |
-| `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_STORAGE_BUCKET` | With `STORAGE_DRIVER=supabase` | Supabase project URL, service-role key (server only) and a public bucket name (default `media`) |
+| `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_STORAGE_BUCKET` | On Vercel | Supabase project URL, secret key (`service_role` or `sb_secret_…`, server only) and bucket name (default `media`, created automatically) |
 | `DATABASE_SSL` | No | Set to `false` for a remote database without TLS |
 | `DATABASE_PREPARE` | No | Set to `true` only with a direct connection; leave it unset for a Supabase pooler |
 | `DATABASE_POOL_MAX` | No | Maximum database connections (default 10) |
@@ -202,37 +202,51 @@ Other useful commands:
 
 - `npm run admin:create -- --email you@company.sa --name "Name"` adds an admin or resets their password. Without `--password`, it prints a new random password.
 - `npm run db:seed -- --force` reloads the demo catalogue. Leads and admin accounts are kept.
+- `npm run db:deploy` prepares a hosted database (see below); it is safe to run on every deploy.
 - `npm test` runs the finance formula tests; `npm run typecheck` checks types.
 
 ## Put it online (Vercel + Supabase)
 
-Both have free plans that are enough to start.
+Both have free plans that are enough to start. You do not need to run anything on your computer: each Vercel build runs `npm run vercel-build`, which prepares the database before building the site (`npm run db:deploy`):
 
-**1. Database and file storage on Supabase**
+- it creates or updates the tables;
+- on the first deploy only, it loads the starting content (no demo customer requests) and the site settings;
+- it creates the admin account from `ADMIN_EMAIL` / `ADMIN_PASSWORD` if that account does not exist yet;
+- it creates the public `media` storage bucket for uploaded images.
 
-1. Create a project at supabase.com.
-2. In **Project Settings → Database → Connection string**, copy:
-   - the **Transaction pooler** URI (port 6543), for Vercel;
-   - the **Session pooler** or direct URI, for the setup commands below.
-3. In **Storage**, create a **public** bucket named `media`.
-4. In **Project Settings → API**, copy the Project URL and the `service_role` key. Keep that key secret.
-5. On your computer, put the session or direct URI in `.env.local` as `DATABASE_URL`, then run `npm run db:setup`. This creates the tables, the demo content and your admin account in Supabase.
+Later deploys leave your content alone, so anything you delete in the dashboard stays deleted.
 
-**2. The site on Vercel**
+**1. Supabase (database and image storage)**
+
+1. Create a project at supabase.com. Choose a database password with only letters and numbers, and keep it.
+2. Click **Connect** at the top of the project, open **Connection string**, and copy the **Transaction pooler** URI (port 6543). Replace `[YOUR-PASSWORD]` in it with your database password. This is `DATABASE_URL`.
+3. In **Project Settings → API Keys**, copy the secret key: either `service_role` (under Legacy API keys) or a secret key starting with `sb_secret_`. This is `SUPABASE_SERVICE_ROLE_KEY`. Keep it private; it gives full access to your project.
+4. In **Project Settings → Data API** (or **General**), copy the project URL, `https://<project-id>.supabase.co`. This is `SUPABASE_URL`.
+
+**2. Vercel (the website)**
 
 1. At vercel.com, choose **Add New → Project** and import the GitHub repository.
-2. Under **Environment Variables**, add:
-   - `DATABASE_URL`: the Transaction pooler URI;
-   - `AUTH_SECRET`;
-   - `NEXT_PUBLIC_SITE_URL`: your Vercel address first, your own domain later;
-   - `STORAGE_DRIVER=supabase`;
-   - `SUPABASE_URL`;
-   - `SUPABASE_SERVICE_ROLE_KEY`;
-   - optionally `SUPABASE_STORAGE_BUCKET`, `NEXT_PUBLIC_GOOGLE_MAPS_EMBED_KEY` and `LEAD_WEBHOOK_URL`.
-3. Click **Deploy**. Each later push to GitHub redeploys the site.
-4. To use your own domain, go to **Settings → Domains** in Vercel, then update `NEXT_PUBLIC_SITE_URL`.
+2. Open **Environment Variables** and add:
 
-**Other hosts:** any Node.js host works with `npm run build` then `npm start`. On a server with a lasting disk, `STORAGE_DRIVER=local` is fine. Mount `UPLOAD_DIR` on that disk and back it up.
+   | Name | Value |
+   | --- | --- |
+   | `DATABASE_URL` | The Transaction pooler URI from Supabase, with your password |
+   | `AUTH_SECRET` | A random string of 32 or more characters: use a password manager's generator, or run `openssl rand -base64 48` |
+   | `ADMIN_EMAIL` | The email you will use to sign in to `/admin` |
+   | `ADMIN_PASSWORD` | Your admin password, 12 or more characters |
+   | `SUPABASE_URL` | The Supabase project URL |
+   | `SUPABASE_SERVICE_ROLE_KEY` | The Supabase secret key |
+
+   Optional: `ADMIN_NAME`, `NEXT_PUBLIC_SITE_URL` (your own domain; without it the Vercel address is used), `NEXT_PUBLIC_GOOGLE_MAPS_EMBED_KEY`, `LEAD_WEBHOOK_URL`.
+3. Click **Deploy**. The build log should show `vercel-build`, then "Migrations up to date" and "Demo content seeded". If it shows only `next build`, open **Settings → Build and Deployment**, set **Build Command** to `npm run vercel-build`, and redeploy.
+4. Open the site, then sign in at `/admin` with your admin email and password.
+5. Each later push to GitHub redeploys the site. To use your own domain, add it in **Settings → Domains**, set `NEXT_PUBLIC_SITE_URL` to it, and redeploy.
+
+If you change environment variables later, redeploy (**Deployments → ⋯ → Redeploy**) for them to take effect.
+
+**Upload size on Vercel:** Vercel accepts at most 4.5 MB per request. A save in the dashboard sends the new images and files together, so keep them under that size: add photos a few at a time, or compress large ones first. Videos and large brochures will not upload on Vercel. Instead, upload them in Supabase (**Storage → media → Upload file**), copy the file's public URL, and paste it into the video link field of the project or property.
+
+**Other hosts:** any Node.js host works with `npm run db:deploy`, `npm run build`, then `npm start`. On a server with a lasting disk you can set `STORAGE_DRIVER=local`; mount `UPLOAD_DIR` on that disk and back it up.
 
 ## Before launch
 
@@ -247,7 +261,7 @@ Both have free plans that are enough to start.
 
   The pages show an "Open in Google Maps" button using the link you sent. An embedded map appears once the project's latitude and longitude are entered.
 - **Company details.** Phone, WhatsApp, email, address, working hours and social links are placeholders; edit them in **Admin → Settings**. Review the privacy and terms pages with your legal adviser.
-- **Admin account.** Change the first admin's password after signing in (**Admin → Account**) and remove `ADMIN_PASSWORD` from the host's settings.
+- **Admin account.** Change the first admin's password after signing in (**Admin → Account**), then delete `ADMIN_PASSWORD` from the host's settings. Later deploys never reset an existing admin's password.
 - **Calculator assumptions.** Check purchase tax (5%), brokerage (2.5%), VAT on brokerage (15%), down-payment minimums and the debt-burden limit in **Admin → Settings**.
 
 ## What needs outside accounts or keys
@@ -256,6 +270,7 @@ Both have free plans that are enough to start.
 | --- | --- | --- |
 | Public hosting | A host such as Vercel, plus a PostgreSQL database such as Supabase | Runs only on your computer |
 | Image uploads on serverless hosts | Supabase Storage (`SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`) | Local disk only, which does not persist on Vercel |
+| Uploads larger than 4.5 MB on Vercel | Direct-to-storage uploads (not built yet) | Upload a few photos at a time; link large videos |
 | Keyed Google Maps embed | `NEXT_PUBLIC_GOOGLE_MAPS_EMBED_KEY` from Google Cloud | Google's keyless embed is used |
 | Sending leads to a CRM, email or Slack | `LEAD_WEBHOOK_URL`, for example a Zapier or Make webhook | Leads are stored in the dashboard only |
 | Live bank rates | A bank or aggregator API; none is public today | Rates are entered by hand in **Admin → Banks** |

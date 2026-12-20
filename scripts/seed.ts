@@ -1,18 +1,34 @@
 /*
  * Seeds demo content and the first administrator.
- *   npm run db:seed            — seeds only when the catalogue is empty
- *   npm run db:seed -- --force — wipes catalogue tables (not leads/admins) and reseeds
+ *   npm run db:seed             — seeds only when the catalogue is empty
+ *   npm run db:seed -- --force  — wipes catalogue tables (not leads/admins) and reseeds
+ *   npm run db:seed -- --deploy — for hosted builds, run on every deploy (see db:deploy):
+ *     on a brand-new database it loads the starting content without demo leads; on any
+ *     later run it only creates the administrator from ADMIN_EMAIL if that account is
+ *     missing, so content an administrator deleted never comes back.
  */
 import bcrypt from "bcryptjs";
 import { getSql } from "../src/lib/db/client";
 import * as data from "./seed-data";
 
 const force = process.argv.includes("--force");
+const deploy = process.argv.includes("--deploy");
 
 async function main() {
   const sql = getSql();
 
   await seedAdmin(sql);
+
+  if (deploy) {
+    // Site settings are written by the first seed and can be edited but not deleted, so
+    // their presence marks a database that has already been set up.
+    const [{ count: settings }] = await sql<{ count: number }[]>`select count(*)::int as count from site_settings`;
+    if (settings > 0) {
+      console.log("Database already set up — content left as it is.");
+      await sql.end();
+      return;
+    }
+  }
 
   const [{ count }] = await sql<{ count: number }[]>`select count(*)::int as count from properties`;
   if (count > 0 && !force) {
@@ -119,7 +135,7 @@ async function main() {
 
   await seedCompanyListings(sql);
   await seedSettings(sql, force);
-  await seedDemoLeads(sql);
+  if (!deploy) await seedDemoLeads(sql);
 
   console.log("Demo content seeded.");
   console.log("⚠  Bank rates are DEMO placeholders (rate_status = 'demo'). Replace them in /admin/banks before launch.");

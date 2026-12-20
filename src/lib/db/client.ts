@@ -16,7 +16,8 @@ function createClient(): Sql {
   const url = process.env.DATABASE_URL;
   if (!url) {
     throw new Error(
-      "DATABASE_URL is not set. Copy .env.example to .env.local and point it at a PostgreSQL database.",
+      "DATABASE_URL is not set. Locally, copy .env.example to .env.local and point it at a PostgreSQL database. " +
+        "On a host such as Vercel, add it under Project → Settings → Environment Variables.",
     );
   }
   const isLocal = /@(localhost|127\.0\.0\.1)(:|\/)/.test(url);

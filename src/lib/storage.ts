@@ -3,11 +3,14 @@ import { randomUUID } from "node:crypto";
 import { mkdir, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 import sharp, { type Metadata } from "sharp";
+import { supabaseAuthHeaders } from "./supabase-auth";
 
 /**
  * Upload storage with two drivers:
- *  - local (default): files under UPLOAD_DIR (default .data/uploads), served by /media/[...path]
+ *  - local: files under UPLOAD_DIR (default .data/uploads), served by /media/[...path]
  *  - supabase: Supabase Storage public bucket via the REST API and the service-role key
+ * STORAGE_DRIVER picks one; when it is unset, Supabase is used if SUPABASE_URL and
+ * SUPABASE_SERVICE_ROLE_KEY are set (serverless hosts have no lasting disk), otherwise local.
  * Images are re-encoded to WebP (max 2400px, EXIF stripped); documents must be PDFs.
  */
 
@@ -20,7 +23,9 @@ export class UploadError extends Error {}
 type Driver = "local" | "supabase";
 
 function driver(): Driver {
-  return process.env.STORAGE_DRIVER === "supabase" ? "supabase" : "local";
+  const named = process.env.STORAGE_DRIVER;
+  if (named === "supabase" || named === "local") return named;
+  return process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY ? "supabase" : "local";
 }
 
 export function uploadDir(): string {
@@ -48,8 +53,7 @@ async function put(key: string, body: Buffer, contentType: string): Promise<stri
     const res = await fetch(`${url}/storage/v1/object/${bucket}/${key}`, {
       method: "POST",
       headers: {
-        Authorization: `Bearer ${serviceKey}`,
-        apikey: serviceKey,
+        ...supabaseAuthHeaders(serviceKey),
         "Content-Type": contentType,
         "Cache-Control": "31536000",
         "x-upsert": "false",
@@ -131,7 +135,7 @@ export async function deleteStoredFile(url: string | null | undefined): Promise<
       if (!url.startsWith(prefix)) return;
       await fetch(`${base}/storage/v1/object/${bucket}/${url.slice(prefix.length)}`, {
         method: "DELETE",
-        headers: { Authorization: `Bearer ${key}`, apikey: key },
+        headers: supabaseAuthHeaders(key),
       });
     }
   } catch {
