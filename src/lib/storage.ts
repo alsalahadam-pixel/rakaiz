@@ -3,14 +3,14 @@ import { randomUUID } from "node:crypto";
 import { mkdir, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 import sharp, { type Metadata } from "sharp";
-import { supabaseAuthHeaders } from "./supabase-auth";
+import { supabaseAuthHeaders, supabaseSettings } from "./supabase-auth";
 
 /**
  * Upload storage with two drivers:
  *  - local: files under UPLOAD_DIR (default .data/uploads), served by /media/[...path]
  *  - supabase: Supabase Storage public bucket via the REST API and the service-role key
- * STORAGE_DRIVER picks one; when it is unset, Supabase is used if SUPABASE_URL and
- * SUPABASE_SERVICE_ROLE_KEY are set (serverless hosts have no lasting disk), otherwise local.
+ * STORAGE_DRIVER picks one; when it is unset, Supabase is used if its URL and secret key are
+ * set (see supabaseSettings; serverless hosts have no lasting disk), otherwise local.
  * Images are re-encoded to WebP (max 2400px, EXIF stripped); documents must be PDFs.
  */
 
@@ -25,7 +25,7 @@ type Driver = "local" | "supabase";
 function driver(): Driver {
   const named = process.env.STORAGE_DRIVER;
   if (named === "supabase" || named === "local") return named;
-  return process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY ? "supabase" : "local";
+  return supabaseSettings() ? "supabase" : "local";
 }
 
 export function uploadDir(): string {
@@ -33,11 +33,9 @@ export function uploadDir(): string {
 }
 
 function supabaseConfig() {
-  const url = process.env.SUPABASE_URL?.replace(/\/$/, "");
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  const bucket = process.env.SUPABASE_STORAGE_BUCKET || "media";
-  if (!url || !key) throw new UploadError("Supabase storage is not configured (SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY).");
-  return { url, key, bucket };
+  const settings = supabaseSettings();
+  if (!settings) throw new UploadError("Supabase storage is not configured (SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY).");
+  return settings;
 }
 
 function objectKey(folder: string, ext: string): string {

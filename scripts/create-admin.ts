@@ -8,7 +8,7 @@
  */
 import { randomBytes } from "node:crypto";
 import bcrypt from "bcryptjs";
-import postgres from "postgres";
+import { getSql } from "../src/lib/db/client";
 
 function arg(name: string): string | undefined {
   const i = process.argv.indexOf(`--${name}`);
@@ -16,8 +16,6 @@ function arg(name: string): string | undefined {
 }
 
 async function main() {
-  const url = process.env.DATABASE_URL;
-  if (!url) throw new Error("DATABASE_URL is not set.");
   const email = (arg("email") ?? process.env.ADMIN_EMAIL ?? "").trim().toLowerCase();
   const name = (arg("name") ?? process.env.ADMIN_NAME ?? "Administrator").trim();
   const role = arg("role") === "editor" ? "editor" : "admin";
@@ -30,7 +28,7 @@ async function main() {
   }
   if (password.length < 12) throw new Error("The password must be at least 12 characters.");
 
-  const sql = postgres(url, { max: 1, prepare: false });
+  const sql = getSql();
   try {
     const hash = await bcrypt.hash(password, 12);
     const [row] = await sql<{ id: string; inserted: boolean }[]>`

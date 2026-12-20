@@ -143,13 +143,13 @@ Copy `.env.example` to `.env.local` and fill it in. Never commit `.env.local`.
 
 | Variable | Required | What it is |
 | --- | --- | --- |
-| `DATABASE_URL` | Yes | PostgreSQL connection string |
+| `DATABASE_URL` | Yes | PostgreSQL connection string. `POSTGRES_URL`, set by Vercel's database integrations, is used when `DATABASE_URL` is absent |
 | `AUTH_SECRET` | Yes | Random string of 32 or more characters for admin sessions. Generate with `openssl rand -base64 48` |
 | `NEXT_PUBLIC_SITE_URL` | Yes in production | The site's public address, for example `https://rakaiz.sa` |
 | `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `ADMIN_NAME` | For the first setup | The first admin account, created by `npm run db:seed`. The password needs 12 or more characters |
 | `STORAGE_DRIVER` | No | `local` or `supabase`. When unset, Supabase is used if `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` are set, otherwise local disk |
 | `UPLOAD_DIR` | No | Folder for local uploads. Default `.data/uploads` |
-| `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_STORAGE_BUCKET` | On Vercel | Supabase project URL, secret key (`service_role` or `sb_secret_…`, server only) and bucket name (default `media`, created automatically) |
+| `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_STORAGE_BUCKET` | On Vercel | Supabase project URL, secret key (`service_role` or `sb_secret_…`, server only) and bucket name (default `media`, created automatically). `NEXT_PUBLIC_SUPABASE_URL` and `SUPABASE_SECRET_KEY` are also accepted |
 | `DATABASE_SSL` | No | Set to `false` for a remote database without TLS |
 | `DATABASE_PREPARE` | No | Set to `true` only with a direct connection; leave it unset for a Supabase pooler |
 | `DATABASE_POOL_MAX` | No | Maximum database connections (default 10) |
@@ -216,33 +216,32 @@ Both have free plans that are enough to start. You do not need to run anything o
 
 Later deploys leave your content alone, so anything you delete in the dashboard stays deleted.
 
-**1. Supabase (database and image storage)**
+**Quickest route: create the database from Vercel**
+
+1. In your Vercel project, open **Storage → Create Database**, choose **Supabase**, and create it on the free plan.
+2. When asked, connect it to this project for all environments, and leave any variable prefix empty. Vercel then adds the database address (`POSTGRES_URL`) and the Supabase settings (`SUPABASE_URL` or `NEXT_PUBLIC_SUPABASE_URL`, plus the secret key) to the project. The site accepts those names.
+3. In **Settings → Environment Variables**, add the three settings Vercel cannot create for you:
+
+   | Name | Value |
+   | --- | --- |
+   | `AUTH_SECRET` | A random string of 32 or more characters: use a password manager's generator, or run `openssl rand -base64 48` |
+   | `ADMIN_EMAIL` | The email you will use to sign in to `/admin` |
+   | `ADMIN_PASSWORD` | Your admin password, 12 or more characters |
+
+4. Open **Deployments**, then **⋯ → Redeploy** on the latest one. The build log should show `vercel-build`, then "Migrations up to date" and "Demo content seeded". If it shows only `next build`, open **Settings → Build and Deployment**, set **Build Command** to `npm run vercel-build`, and redeploy.
+5. Open the site, then sign in at `/admin` with your admin email and password.
+
+**Alternative: a Supabase project you create yourself**
 
 1. Create a project at supabase.com. Choose a database password with only letters and numbers, and keep it.
 2. Click **Connect** at the top of the project, open **Connection string**, and copy the **Transaction pooler** URI (port 6543). Replace `[YOUR-PASSWORD]` in it with your database password. This is `DATABASE_URL`.
 3. In **Project Settings → API Keys**, copy the secret key: either `service_role` (under Legacy API keys) or a secret key starting with `sb_secret_`. This is `SUPABASE_SERVICE_ROLE_KEY`. Keep it private; it gives full access to your project.
 4. In **Project Settings → Data API** (or **General**), copy the project URL, `https://<project-id>.supabase.co`. This is `SUPABASE_URL`.
+5. In Vercel, add `DATABASE_URL`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `AUTH_SECRET`, `ADMIN_EMAIL` and `ADMIN_PASSWORD` under **Settings → Environment Variables**, then redeploy as in step 4 above.
 
-**2. Vercel (the website)**
+**Optional settings:** `ADMIN_NAME`, `NEXT_PUBLIC_SITE_URL` (your own domain; without it the Vercel address is used), `NEXT_PUBLIC_GOOGLE_MAPS_EMBED_KEY`, `LEAD_WEBHOOK_URL`.
 
-1. At vercel.com, choose **Add New → Project** and import the GitHub repository.
-2. Open **Environment Variables** and add:
-
-   | Name | Value |
-   | --- | --- |
-   | `DATABASE_URL` | The Transaction pooler URI from Supabase, with your password |
-   | `AUTH_SECRET` | A random string of 32 or more characters: use a password manager's generator, or run `openssl rand -base64 48` |
-   | `ADMIN_EMAIL` | The email you will use to sign in to `/admin` |
-   | `ADMIN_PASSWORD` | Your admin password, 12 or more characters |
-   | `SUPABASE_URL` | The Supabase project URL |
-   | `SUPABASE_SERVICE_ROLE_KEY` | The Supabase secret key |
-
-   Optional: `ADMIN_NAME`, `NEXT_PUBLIC_SITE_URL` (your own domain; without it the Vercel address is used), `NEXT_PUBLIC_GOOGLE_MAPS_EMBED_KEY`, `LEAD_WEBHOOK_URL`.
-3. Click **Deploy**. The build log should show `vercel-build`, then "Migrations up to date" and "Demo content seeded". If it shows only `next build`, open **Settings → Build and Deployment**, set **Build Command** to `npm run vercel-build`, and redeploy.
-4. Open the site, then sign in at `/admin` with your admin email and password.
-5. Each later push to GitHub redeploys the site. To use your own domain, add it in **Settings → Domains**, set `NEXT_PUBLIC_SITE_URL` to it, and redeploy.
-
-If you change environment variables later, redeploy (**Deployments → ⋯ → Redeploy**) for them to take effect.
+Each later push to GitHub redeploys the site. To use your own domain, add it in **Settings → Domains**, set `NEXT_PUBLIC_SITE_URL` to it, and redeploy. If you change environment variables later, redeploy for them to take effect.
 
 **Upload size on Vercel:** Vercel accepts at most 4.5 MB per request. A save in the dashboard sends the new images and files together, so keep them under that size: add photos a few at a time, or compress large ones first. Videos and large brochures will not upload on Vercel. Instead, upload them in Supabase (**Storage → media → Upload file**), copy the file's public URL, and paste it into the video link field of the project or property.
 
