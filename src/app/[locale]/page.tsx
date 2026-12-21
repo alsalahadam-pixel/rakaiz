@@ -162,7 +162,13 @@ export default async function HomePage() {
               </Link>
             }
           />
-          <div className="reveal-children grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+          <div
+            className={cn(
+              "reveal-children grid gap-6 sm:grid-cols-2",
+              // Keep rows full: 4 (or 2) listings sit four to a row, 3/5/6 sit three to a row.
+              properties.length % 2 === 0 && properties.length <= 4 ? "xl:grid-cols-4" : "xl:grid-cols-3",
+            )}
+          >
             {properties.map((p) => (
               <PropertyCard key={p.id} property={p} locale={locale} />
             ))}

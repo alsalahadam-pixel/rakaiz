@@ -88,8 +88,8 @@ export async function getFeaturedProperties(limit = 6): Promise<PropertyCard[]> 
   cacheTag(TAGS.properties);
   return rows(sql<PropertyCard[]>`
     select ${propertyCardColumns} ${propertyJoins}
-    where p.is_published and p.is_featured and p.availability <> 'sold'
-    order by p.created_at desc limit ${limit}`);
+    where p.is_published and p.availability <> 'sold'
+    order by p.is_featured desc, p.created_at desc limit ${limit}`);
 }
 
 export async function searchProperties(

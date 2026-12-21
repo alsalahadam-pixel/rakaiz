@@ -70,53 +70,6 @@ async function main() {
       }
     }
 
-    const projectIds = new Map<string, string>();
-    for (const p of data.projects) {
-      const [row] = await tx<{ id: string }[]>`
-        insert into projects (slug, name_ar, name_en, tagline_ar, tagline_en, description_ar, description_en,
-          city_id, neighborhood_id, address_ar, address_en, latitude, longitude, cover_image, starting_price,
-          status, completion_date, completion_percent, property_types, features_ar, features_en, total_units,
-          is_published, is_featured, is_demo, sort_order)
-        values (${p.slug}, ${p.name_ar}, ${p.name_en}, ${p.tagline_ar}, ${p.tagline_en}, ${p.description_ar},
-          ${p.description_en}, ${cityIds.get(p.city)!}, ${hoodIds.get(`${p.city}/${p.neighborhood}`)!},
-          ${p.address_ar}, ${p.address_en}, ${p.latitude}, ${p.longitude}, ${p.cover_image}, ${p.starting_price},
-          ${p.status}, ${p.completion_date}, ${p.completion_percent}, ${[...p.property_types]},
-          ${[...p.features_ar]}, ${[...p.features_en]}, ${p.total_units}, true, ${p.is_featured}, true, ${p.sort_order})
-        returning id`;
-      projectIds.set(p.slug, row.id);
-      let i = 0;
-      for (const url of p.gallery) {
-        await tx`insert into project_images (project_id, url, sort_order) values (${row.id}, ${url}, ${i++})`;
-      }
-      let d = 0;
-      for (const doc of p.documents) {
-        await tx`insert into project_documents (project_id, title_ar, title_en, url, sort_order)
-          values (${row.id}, ${doc.title_ar}, ${doc.title_en}, ${doc.url}, ${d++})`;
-      }
-    }
-
-    for (const p of data.properties) {
-      const created = new Date(Date.now() - p.days_ago * 86_400_000);
-      const [row] = await tx<{ id: string }[]>`
-        insert into properties (slug, title_ar, title_en, description_ar, description_en, property_type, purpose,
-          price, city_id, neighborhood_id, project_id, address_ar, address_en, latitude, longitude, bedrooms, bathrooms,
-          area_sqm, land_area_sqm, floor_number, year_built, parking_spaces, street_width_m, facing, amenities,
-          payment_options, availability, expected_annual_rent, cover_image, is_featured, is_published, is_demo,
-          published_at, created_at)
-        values (${p.slug}, ${p.title_ar}, ${p.title_en}, ${p.description_ar}, ${p.description_en}, ${p.property_type},
-          ${p.purpose}, ${p.price}, ${cityIds.get(p.city)!}, ${hoodIds.get(`${p.city}/${p.neighborhood}`)!},
-          ${p.project ? projectIds.get(p.project)! : null}, '', '', ${p.latitude}, ${p.longitude}, ${p.bedrooms},
-          ${p.bathrooms}, ${p.area_sqm}, ${p.land_area_sqm ?? null}, ${p.floor_number ?? null}, ${p.year_built ?? null},
-          ${p.parking_spaces ?? null}, ${p.street_width_m ?? null}, ${p.facing ?? null}, ${p.amenities},
-          ${p.payment_options}, ${p.availability}, ${p.expected_annual_rent ?? null}, ${p.images[0]},
-          ${p.is_featured ?? false}, true, true, ${created}, ${created})
-        returning id`;
-      let i = 0;
-      for (const url of p.images) {
-        await tx`insert into property_images (property_id, url, sort_order) values (${row.id}, ${url}, ${i++})`;
-      }
-    }
-
     let si = 0;
     for (const s of data.services) {
       await tx`insert into services (slug, title_ar, title_en, summary_ar, summary_en, body_ar, body_en,
@@ -138,7 +91,7 @@ async function main() {
   await seedSettings(sql, force);
   if (!deploy) await seedDemoLeads(sql);
 
-  console.log("Demo content seeded.");
+  console.log("Starting content seeded.");
   console.log("⚠  Bank rates are DEMO placeholders (rate_status = 'demo'). Replace them in /admin/banks before launch.");
   await sql.end();
 }
@@ -251,13 +204,27 @@ async function seedSettings(sql: ReturnType<typeof getSql>, overwrite: boolean) 
  * field still holds one of those old defaults word for word, nobody has edited it,
  * so it is moved to the current default. Anything an administrator changed is kept.
  */
-const PREVIOUS_DEFAULTS: Record<string, Record<string, string[]>> = {
+const PREVIOUS_DEFAULTS: Record<string, Record<string, unknown[]>> = {
   company: {
     legal_name_ar: ["شركة ركائز العقارية"],
     legal_name_en: ["Raka'iz Real Estate Company"],
+    // A sample Riyadh office that was never the company's.
+    address_ar: ["الرياض، حي الملقا، طريق أنس بن مالك"],
+    address_en: ["Anas Ibn Malik Rd, Al Malqa, Riyadh"],
+    latitude: [24.8063],
+    longitude: [46.6089],
   },
   home: {
     hero_image: ["/images/demo/hero.jpg"],
+    // Placeholder figures that were never the company's own.
+    stats: [
+      [
+        { value: "12", label_ar: "سنة من الخبرة", label_en: "years of experience" },
+        { value: "1,800", label_ar: "وحدة تم بيعها", label_en: "homes sold" },
+        { value: "14", label_ar: "مشروعاً مطوّراً", label_en: "projects developed" },
+        { value: "4", label_ar: "مدن رئيسية", label_en: "major cities" },
+      ],
+    ],
     about_body_ar: [
       "ركائز شركة عقارية سعودية تجمع الوساطة والتطوير والاستشارات الاستثمارية والتمويلية تحت سقف واحد. نعمل بشفافية في الأرقام والإجراءات، ونرافق عملاءنا من أول سؤال حتى استلام المفتاح، وما بعده.",
     ],
@@ -275,7 +242,8 @@ async function upgradeUntouchedDefaults(sql: ReturnType<typeof getSql>, key: str
   const next = { ...row.value };
   const changed: string[] = [];
   for (const [field, oldValues] of Object.entries(old)) {
-    if (typeof next[field] === "string" && oldValues.includes(next[field] as string) && field in current) {
+    const stored = JSON.stringify(next[field]);
+    if (field in current && oldValues.some((v) => JSON.stringify(v) === stored)) {
       next[field] = current[field];
       changed.push(field);
     }

@@ -259,7 +259,7 @@ const en: Dictionary = {
   },
   projects: {
     title: "Our projects",
-    intro: "Residential projects we develop in Riyadh, Jeddah and the Eastern Province.",
+    intro: "Our residential projects, with their photos, details and available units.",
     status: "Status",
     completion: "Completion",
     completionDate: "Expected handover",
