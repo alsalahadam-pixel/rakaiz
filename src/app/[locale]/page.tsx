@@ -5,7 +5,7 @@ import { getT } from "@/lib/i18n/server";
 import { localePath, pick } from "@/lib/i18n";
 import { buttonClasses } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { BrandBackdrop, Section, SectionHeader } from "@/components/ui/section";
+import { Section, SectionHeader } from "@/components/ui/section";
 import { SmartImage } from "@/components/site/smart-image";
 import { LogoMark } from "@/components/site/logo";
 import { PropertyCard, locationLabel } from "@/components/site/property-card";
@@ -41,17 +41,22 @@ export default async function HomePage() {
 
   return (
     <>
-      {/* Hero: brand panel beside a framed photograph, with the search card floating over the seam */}
-      <section className="relative isolate overflow-hidden bg-burgundy text-cream">
-        <BrandBackdrop />
-        <LogoMark variant="mono" className="pointer-events-none absolute -bottom-40 -z-10 h-[46rem] text-cream/[0.03] ltr:-left-28 rtl:-right-28" />
+      {/* Hero: light brand panel beside a framed photograph, with the search card floating over the seam.
+          Burgundy is kept for the headline and actions so the first screen stays airy. */}
+      <section className="relative isolate overflow-hidden bg-paper-2 text-ink">
+        <div
+          aria-hidden
+          className="absolute inset-0 -z-20 bg-[radial-gradient(85%_80%_at_100%_0%,var(--color-cream)_0%,transparent_70%)] ltr:bg-[radial-gradient(85%_80%_at_0%_0%,var(--color-cream)_0%,transparent_70%)]"
+        />
+        <div aria-hidden className="absolute inset-0 -z-20 opacity-[0.1] [background-image:repeating-linear-gradient(90deg,var(--color-gold)_0_1px,transparent_1px_96px)]" />
+        <LogoMark variant="mono" className="pointer-events-none absolute -bottom-40 -z-10 h-[46rem] text-burgundy/[0.035] ltr:-left-28 rtl:-right-28" />
 
         <div className="container-site grid gap-10 pb-32 pt-12 md:pb-36 md:pt-16 lg:min-h-[40rem] lg:grid-cols-[1.12fr_0.88fr] lg:gap-16 lg:pb-40 lg:pt-20">
           <div className="flex flex-col justify-center">
-            <p className="eyebrow on-dark animate-fade-up">{t.hero.eyebrow}</p>
+            <p className="eyebrow animate-fade-up">{t.hero.eyebrow}</p>
             <h1
               className={cn(
-                "animate-fade-up delay-1 mt-6 font-bold text-cream",
+                "animate-fade-up delay-1 mt-6 font-bold text-burgundy",
                 locale === "ar"
                   ? "text-[2.55rem] leading-[1.22] sm:text-[3.4rem] lg:text-[4rem] xl:text-[4.35rem]"
                   : "text-[2.3rem] leading-[1.15] sm:text-[3rem] lg:text-[3.35rem] xl:text-[3.6rem]",
@@ -59,27 +64,26 @@ export default async function HomePage() {
             >
               {pick(home, "hero_title", locale)}
             </h1>
-            <p className="animate-fade-up delay-2 mt-6 max-w-xl text-lg leading-[1.85] text-cream/80 md:text-[1.2rem]">
+            <p className="animate-fade-up delay-2 mt-6 max-w-xl text-lg leading-[1.85] text-ink-2 md:text-[1.2rem]">
               {pick(home, "hero_subtitle", locale)}
             </p>
             <div className="animate-fade-up delay-3 mt-10 flex flex-wrap gap-3">
-              <Link href={L("/properties")} className={buttonClasses("accent", "lg")}>
+              <Link href={L("/properties")} className={buttonClasses("primary", "lg")}>
                 {t.hero.browse}
                 <Arrow className="h-4 w-4" aria-hidden />
               </Link>
-              <Link href={L("/contact#consultation")} className={buttonClasses("outline-light", "lg")}>
+              <Link href={L("/contact#consultation")} className={buttonClasses("outline", "lg")}>
                 {t.nav.consult}
               </Link>
             </div>
           </div>
 
-          <figure className="animate-unveil relative aspect-[4/3] overflow-hidden bg-burgundy-3 sm:aspect-[16/10] lg:aspect-auto lg:min-h-[34rem]">
+          <figure className="animate-unveil relative aspect-[4/3] overflow-hidden bg-paper-3 shadow-panel sm:aspect-[16/10] lg:aspect-auto lg:min-h-[34rem]">
             <SmartImage
               src={home.hero_image}
               alt={heroProject ? pick(heroProject, "name", locale) : ""}
               fill
               preload
-              fallbackTone="dark"
               sizes="(min-width: 1024px) 40vw, 100vw"
               className="object-cover object-[50%_30%]"
             />

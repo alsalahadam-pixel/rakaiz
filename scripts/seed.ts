@@ -24,6 +24,7 @@ async function main() {
     // their presence marks a database that has already been set up.
     const [{ count: settings }] = await sql<{ count: number }[]>`select count(*)::int as count from site_settings`;
     if (settings > 0) {
+      await seedSettings(sql, false);
       console.log("Database already set up — content left as it is.");
       await sql.end();
       return;
@@ -240,8 +241,48 @@ async function seedSettings(sql: ReturnType<typeof getSql>, overwrite: boolean) 
     } else {
       await sql`insert into site_settings (key, value) values (${key}, ${sql.json(value as never)})
         on conflict (key) do nothing`;
+      await upgradeUntouchedDefaults(sql, key, value as Record<string, unknown>);
     }
   }
+}
+
+/**
+ * Earlier versions of this seed shipped different default content. Where a stored
+ * field still holds one of those old defaults word for word, nobody has edited it,
+ * so it is moved to the current default. Anything an administrator changed is kept.
+ */
+const PREVIOUS_DEFAULTS: Record<string, Record<string, string[]>> = {
+  company: {
+    legal_name_ar: ["شركة ركائز العقارية"],
+    legal_name_en: ["Raka'iz Real Estate Company"],
+  },
+  home: {
+    hero_image: ["/images/demo/hero.jpg"],
+    about_body_ar: [
+      "ركائز شركة عقارية سعودية تجمع الوساطة والتطوير والاستشارات الاستثمارية والتمويلية تحت سقف واحد. نعمل بشفافية في الأرقام والإجراءات، ونرافق عملاءنا من أول سؤال حتى استلام المفتاح، وما بعده.",
+    ],
+    about_body_en: [
+      "Raka'iz is a Saudi real estate company bringing brokerage, development, investment and financing advice under one roof. We are transparent about numbers and process, and we stay with our clients from the first question to the handover of keys, and after.",
+    ],
+  },
+};
+
+async function upgradeUntouchedDefaults(sql: ReturnType<typeof getSql>, key: string, current: Record<string, unknown>) {
+  const old = PREVIOUS_DEFAULTS[key];
+  if (!old) return;
+  const [row] = await sql<{ value: Record<string, unknown> }[]>`select value from site_settings where key = ${key}`;
+  if (!row || typeof row.value !== "object" || row.value === null) return;
+  const next = { ...row.value };
+  const changed: string[] = [];
+  for (const [field, oldValues] of Object.entries(old)) {
+    if (typeof next[field] === "string" && oldValues.includes(next[field] as string) && field in current) {
+      next[field] = current[field];
+      changed.push(field);
+    }
+  }
+  if (changed.length === 0) return;
+  await sql`update site_settings set value = ${sql.json(next as never)}, updated_at = now() where key = ${key}`;
+  console.log(`Updated unedited default content: ${key}.${changed.join(`, ${key}.`)}`);
 }
 
 async function seedDemoLeads(sql: ReturnType<typeof getSql>) {
