@@ -31,7 +31,15 @@ export default async function HomePage() {
   const { home } = settings;
   const [leadProject, ...otherProjects] = projects;
   // Caption the hero photo only when it is the cover of a featured project, so the label never names the wrong building.
-  const heroProject = projects.find((p) => p.cover_image && p.cover_image === home.hero_image);
+  // The hero photo belongs to a project when it is that project's cover or sits in its photo folder.
+  const folderOf = (url: string) => url.slice(0, url.lastIndexOf("/") + 1);
+  const heroProject = home.hero_image
+    ? projects.find(
+        (p) =>
+          p.cover_image &&
+          (p.cover_image === home.hero_image || folderOf(p.cover_image) === folderOf(home.hero_image))
+      )
+    : undefined;
 
   /** Stats are stored as display strings ("1,800"); localise digits on Arabic pages. */
   const statValue = (v: string) => {

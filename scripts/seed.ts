@@ -24,6 +24,7 @@ async function main() {
     // their presence marks a database that has already been set up.
     const [{ count: settings }] = await sql<{ count: number }[]>`select count(*)::int as count from site_settings`;
     if (settings > 0) {
+      await seedCompanyListings(sql);
       await seedSettings(sql, false);
       console.log("Database already set up — content left as it is.");
       await sql.end();
@@ -97,8 +98,9 @@ async function main() {
 }
 
 /**
- * Inserts the company's own listings (real data, is_demo = false) when their slugs are missing.
- * Safe to run repeatedly; never overwrites listings an administrator has since edited.
+ * Inserts the company's own listings (real data, is_demo = false) that this database has not
+ * received yet. Each one is added once: seeded_company_listings remembers it, so a listing an
+ * administrator later edits or deletes is left as it is. Safe to run on every deploy.
  */
 async function seedCompanyListings(sql: ReturnType<typeof getSql>) {
   await sql.begin(async (tx) => {
@@ -116,8 +118,16 @@ async function seedCompanyListings(sql: ReturnType<typeof getSql>) {
       return { cityId: c.id, hoodId: n.id };
     };
 
+    const seeded = new Set(
+      (await tx<{ key: string }[]>`select key from seeded_company_listings`).map((r) => r.key)
+    );
+    const markSeeded = (key: string) =>
+      tx`insert into seeded_company_listings (key) values (${key}) on conflict do nothing`;
+
     let added = 0;
     for (const p of data.companyProjects) {
+      if (seeded.has(`project:${p.slug}`)) continue;
+      await markSeeded(`project:${p.slug}`);
       const [exists] = await tx`select 1 from projects where slug = ${p.slug}`;
       if (exists) continue;
       const { cityId, hoodId } = await placeIds(p.city, p.neighborhood);
@@ -141,6 +151,8 @@ async function seedCompanyListings(sql: ReturnType<typeof getSql>) {
     }
 
     for (const p of data.companyProperties) {
+      if (seeded.has(`property:${p.slug}`)) continue;
+      await markSeeded(`property:${p.slug}`);
       const [exists] = await tx`select 1 from properties where slug = ${p.slug}`;
       if (exists) continue;
       const { cityId, hoodId } = await placeIds(p.city, p.neighborhood);
@@ -148,12 +160,12 @@ async function seedCompanyListings(sql: ReturnType<typeof getSql>) {
       const [row] = await tx<{ id: string }[]>`
         insert into properties (slug, title_ar, title_en, description_ar, description_en, property_type, purpose,
           price, city_id, neighborhood_id, project_id, address_ar, address_en, latitude, longitude, map_url, video_url,
-          video_poster, bedrooms, bathrooms, area_sqm, amenities, payment_options, availability, cover_image,
+          video_poster, bedrooms, bathrooms, area_sqm, land_area_sqm, amenities, payment_options, availability, cover_image,
           is_featured, is_published, is_demo, published_at)
         values (${p.slug}, ${p.title_ar}, ${p.title_en}, ${p.description_ar}, ${p.description_en}, ${p.property_type},
           ${p.purpose}, ${p.price}, ${cityId}, ${hoodId}, ${project?.id ?? null}, '', '', ${p.latitude}, ${p.longitude},
           ${p.map_url ?? null}, ${p.video_url ?? null}, ${p.video_poster ?? null}, ${p.bedrooms}, ${p.bathrooms},
-          ${p.area_sqm}, ${p.amenities}, ${p.payment_options}, ${p.availability}, ${p.images[0].url},
+          ${p.area_sqm}, ${p.land_area_sqm ?? null}, ${p.amenities}, ${p.payment_options}, ${p.availability}, ${p.images[0].url},
           ${p.is_featured ?? false}, true, false, now())
         returning id`;
       let i = 0;
@@ -215,7 +227,7 @@ const PREVIOUS_DEFAULTS: Record<string, Record<string, unknown[]>> = {
     longitude: [46.6089],
   },
   home: {
-    hero_image: ["/images/demo/hero.jpg"],
+    hero_image: ["/images/demo/hero.jpg", "/images/projects/project-609/01-exterior.webp", "/images/projects/project-580/02-living.webp"],
     // Placeholder figures that were never the company's own.
     stats: [
       [

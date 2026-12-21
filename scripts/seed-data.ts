@@ -5,8 +5,9 @@
  * Project names, prices, statistics and bank rates are illustrative, not real offers.
  *
  * Exception: `companyProjects` / `companyProperties` at the end of this file hold the
- * company's own listings (Project 609 in As Safa, Jeddah), supplied by Raka'iz with
- * their photos and video. They are seeded with is_demo = false.
+ * company's own listings (Project 609 in As Safa, Project 608 in Al Ajwad and Project 580
+ * in An Nuzhah, all in Jeddah), supplied by Raka'iz with their photos. They are seeded
+ * with is_demo = false.
  */
 
 export const cities = [
@@ -30,6 +31,8 @@ export const cities = [
       ["al-hamra", "الحمراء", "Al Hamra"],
       ["al-muhammadiyah", "المحمدية", "Al Muhammadiyah"],
       ["as-safa", "الصفا", "As Safa"],
+      ["al-ajwad", "الأجواد", "Al Ajwad"],
+      ["an-nuzhah", "النزهة", "An Nuzhah"],
     ],
   },
   {
@@ -168,7 +171,7 @@ export const settings = {
     hero_title_en: "Raka'iz — the foundation of your property decision",
     hero_subtitle_ar: "نضع بين يديك فرصاً عقارية وحلولاً تمويلية واستثمارية تساعدك على اتخاذ القرار بثقة.",
     hero_subtitle_en: "Property opportunities, financing and investment solutions that help you decide with confidence.",
-    hero_image: "/images/projects/project-609/01-exterior.webp",
+    hero_image: "/images/projects/project-580/00-hero-dusk.webp",
     about_title_ar: "خبرة عقارية تبني على أسس واضحة",
     about_title_en: "Property expertise built on clear foundations",
     about_body_ar: "ركائز الإنجاز المتقدمة العقارية شركة سعودية تجمع الوساطة والتطوير والاستشارات الاستثمارية والتمويلية تحت سقف واحد. نعمل بشفافية في الأرقام والإجراءات، ونرافق عملاءنا من أول سؤال حتى استلام المفتاح، وما بعده.",
@@ -221,6 +224,57 @@ const POSTER_609 = `${P609}/tour-poster.webp`;
 const PHOTO_NOTE_AR = "الصور والفيديو من داخل المشروع، وقد تختلف بعض التفاصيل بين النماذج.";
 const PHOTO_NOTE_EN = "Photos and video were taken inside the project; some details differ between unit models.";
 
+// --- Project 608 (Al Ajwad villas) -----------------------------------------
+const P608 = "/images/projects/project-608";
+const img608 = (file: string, ar: string, en: string) => ({ url: `${P608}/${file}.webp`, alt_ar: ar, alt_en: en });
+const gallery608 = {
+  exterior: img608("01-exterior", "واجهة فلل الأجواد (مشروع 608) في جدة", "Al Ajwad Villas (Project 608) façade, Jeddah"),
+  entrance: img608("02-entrance", "الفناء والمدخل الرئيسي للفيلا", "Villa courtyard and main entrance"),
+  majlis: img608("03-majlis", "المجلس بباب زجاجي يطل على الفناء", "Majlis with a glazed door onto the courtyard"),
+  hall: img608("04-hall", "الصالة بسقف جبسي وإضاءة مخفية", "Living hall with a coffered ceiling and recessed lights"),
+  room1: img608("05-room", "غرفة بباب زجاجي يطل على الخارج", "Room with a glazed door to the outside"),
+  room2: img608("06-room", "غرفة نوم بنافذة طولية", "Bedroom with a tall window"),
+  room3: img608("07-room", "غرفة نوم بإضاءة سقفية", "Bedroom with ceiling lights"),
+  room4: img608("08-room", "غرفة نوم بأرضيات بورسلان", "Bedroom with porcelain floors"),
+  room5: img608("09-room", "غرفة واسعة بنافذة كبيرة", "Large room with a wide window"),
+  room6: img608("10-room", "غرفة بباب زجاجي", "Room with a glazed door"),
+  room7: img608("11-room", "غرفة نوم مع تمديدات التكييف", "Bedroom with air-conditioning provisions"),
+  bath1: img608("12-bathroom", "دورة مياه بفاصل زجاجي ودش مطري", "Bathroom with a glass shower screen and rain shower"),
+  bath2: img608("13-bathroom", "دورة مياه بنافذة وفاصل زجاجي", "Bathroom with a window and glass shower screen"),
+  bath3: img608("14-bathroom", "دورة مياه ماستر بمرآة كبيرة", "Master bathroom with a large mirror"),
+  bath4: img608("15-bathroom", "دورة مياه بمغسلة معلقة ودش مطري", "Bathroom with a wall-hung vanity and rain shower"),
+  laundry: img608("16-laundry", "غرفة الغسيل بتمديدات جاهزة", "Laundry room with ready service points"),
+  annexRoof: img608("17-annex-roof", "الملحق والسطح", "The annex and roof terrace"),
+  roof: img608("18-roof", "السطح بأسوار وإنارة جدارية", "Walled roof terrace with wall lights"),
+};
+const MAP_608 = "https://maps.app.goo.gl/ULH6vCiFeANHqyg99";
+const PHOTO_NOTE_608_AR = "الصور من داخل المشروع، وقد تختلف بعض التفاصيل بين الفلل.";
+const PHOTO_NOTE_608_EN = "Photos were taken inside the project; some details differ between villas.";
+
+// --- Project 580 (An Nuzhah apartments) ------------------------------------
+const P580 = "/images/projects/project-580";
+const img580 = (file: string, ar: string, en: string) => ({ url: `${P580}/${file}.webp`, alt_ar: ar, alt_en: en });
+const gallery580 = {
+  exterior: img580("01-exterior", "واجهة مبنى مشروع 580 في حي النزهة بجدة", "Project 580 building façade, An Nuzhah, Jeddah"),
+  living: img580("02-living", "صالة واسعة بأرضيات لامعة وسقف جبسي ونوافذ كبيرة", "Spacious living room with glossy floors, a coffered ceiling and large windows"),
+  hall: img580("03-hall", "صالة بإضاءة مخفية وسقف جبسي", "Hall with recessed lighting and a coffered ceiling"),
+  corridor: img580("04-corridor", "الممر الرئيسي في الشقة", "The apartment's main corridor"),
+  room1: img580("05-room", "غرفة بسقف جبسي وإضاءة جدارية", "Room with a coffered ceiling and wall washers"),
+  room2: img580("06-room", "غرفة نوم بإضاءة مخفية", "Bedroom with recessed lighting"),
+  room3: img580("07-room", "غرفة نوم بنافذة كبيرة", "Bedroom with a large window"),
+  room4: img580("08-room", "غرفة بسقف جبسي متدرج", "Room with a stepped ceiling"),
+  room5: img580("09-room", "غرفة نوم بأرضيات بورسلان لامعة", "Bedroom with glossy porcelain floors"),
+  smallRoom: img580("10-small-room", "غرفة صغيرة بإضاءة سقفية", "Small room with ceiling lights"),
+  vanity: img580("11-vanity", "مغسلة رخامية بمرآة مضيئة ودورة مياه للضيوف", "Marble vanity with a backlit mirror and guest WC"),
+  bath1: img580("12-bathroom", "دورة مياه بمرآة دائرية مضيئة", "Bathroom with a round backlit mirror"),
+  bath2: img580("13-bathroom", "دورة مياه بحوض استحمام", "Bathroom with a bathtub"),
+  bath3: img580("14-bathroom", "دورة مياه بعمود دش", "Bathroom with a shower panel"),
+  kitchen: img580("15-kitchen", "المطبخ بجدران مكسوة بالبلاط وتمديدات جاهزة", "Kitchen with tiled walls and ready service points"),
+};
+const MAP_580 = "https://maps.app.goo.gl/CecentL11KWfbzWw7";
+const PHOTO_NOTE_580_AR = "الصور من داخل المشروع، وقد تختلف بعض التفاصيل بين الشقق.";
+const PHOTO_NOTE_580_EN = "Photos were taken inside the project; some details differ between apartments.";
+
 export const companyProjects = [
   {
     slug: "project-609",
@@ -266,11 +320,109 @@ export const companyProjects = [
     total_units: null, is_featured: true, sort_order: -1, is_demo: false,
     documents: [],
   },
+  {
+    slug: "project-608",
+    name_ar: "مشروع 608 — فلل الأجواد", name_en: "Project 608 — Al Ajwad Villas",
+    tagline_ar: "فلل فاخرة للبيع دورين وملحق في حي الأجواد بجدة",
+    tagline_en: "Premium two-storey villas with an annex for sale in Al Ajwad, Jeddah",
+    description_ar:
+      "فلل فاخرة للبيع دورين وملحق، بتشطيب راقٍ وموقع مميز في حي الأجواد بالقرب من الخدمات العامة.\n\n" +
+      "الدور الأول: مجلس رجال ومقلط وصالة كبيرة ومطبخ ودورتا مياه. الدور الثاني: ٣ غرف نوم ماستر وصالة ومطبخ صغير وغرفة غسيل. الملحق: ٤ غرف نوم ودورتا مياه وسطح. ويوجد تأسيس مصعد.\n\n" +
+      "مساحة الأرض ٢٠٠ م² ومساحة المباني ٣٨٥ م².\n\n" +
+      "خدماتنا: بدون دفعة أولى، وحلول تمويلية، وضمانات على البناء والسباكة والكهرباء.\n\n" +
+      PHOTO_NOTE_608_AR,
+    description_en:
+      "Premium villas for sale with two floors and an annex, finished to a high standard in a prime spot in Al Ajwad, close to public services.\n\n" +
+      "Ground floor: a men's majlis, a dining room, a large living hall, a kitchen and two bathrooms. First floor: 3 master bedrooms, a living hall, a small kitchen and a laundry room. Annex: 4 bedrooms, two bathrooms and a roof terrace. Provision for an elevator is in place.\n\n" +
+      "Land area 200 m²; built-up area 385 m².\n\n" +
+      "Our services: no down payment, financing solutions, and warranties on the structure, plumbing and electrics.\n\n" +
+      PHOTO_NOTE_608_EN,
+    city: "jeddah", neighborhood: "al-ajwad",
+    address_ar: "حي الأجواد، جدة — بالقرب من الخدمات العامة",
+    address_en: "Al Ajwad, Jeddah — close to public services",
+    latitude: null, longitude: null, map_url: MAP_608,
+    video_url: null, video_poster: null,
+    cover_image: gallery608.exterior.url,
+    gallery: [
+      gallery608.exterior, gallery608.entrance, gallery608.majlis, gallery608.hall, gallery608.room1, gallery608.bath3,
+      gallery608.room2, gallery608.bath1, gallery608.room3, gallery608.room5, gallery608.bath2, gallery608.room4,
+      gallery608.room6, gallery608.bath4, gallery608.room7, gallery608.laundry, gallery608.annexRoof, gallery608.roof,
+    ],
+    starting_price: 1550000, status: "ready", completion_date: null, completion_percent: null,
+    property_types: ["villa"],
+    features_ar: [
+      "موقع مميز في حي الأجواد بالقرب من الخدمات العامة",
+      "فلل دورين وملحق بتشطيب راقٍ",
+      "مجلس رجال ومقلط وصالة كبيرة في الدور الأول",
+      "٣ غرف نوم ماستر في الدور الثاني",
+      "ملحق بـ ٤ غرف نوم وسطح",
+      "تأسيس مصعد",
+      "بدون دفعة أولى وحلول تمويلية",
+      "ضمانات على البناء والسباكة والكهرباء",
+    ],
+    features_en: [
+      "Prime location in Al Ajwad, close to public services",
+      "Two floors plus an annex, finished to a high standard",
+      "Men's majlis, dining room and large living hall on the ground floor",
+      "3 master bedrooms on the first floor",
+      "Annex with 4 bedrooms and a roof terrace",
+      "Elevator provision",
+      "No down payment, with financing solutions",
+      "Warranties on the structure, plumbing and electrics",
+    ],
+    total_units: null, is_featured: true, sort_order: 0, is_demo: false,
+    documents: [],
+  },
+  {
+    slug: "project-580",
+    name_ar: "مشروع 580", name_en: "Project 580",
+    tagline_ar: "شقق فاخرة للتمليك في حي النزهة بجدة",
+    tagline_en: "Premium apartments for sale in An Nuzhah, Jeddah",
+    description_ar:
+      "شقق فاخرة للتمليك في حي النزهة، بتشطيب فاخر وموقع مميز قرب شارع حراء ومول العرب والمطار.\n\n" +
+      "تتكون الشقة من ٦ غرف وصالة و٤ دورات مياه وغرفة خادمة وغرفة سائق، مع موقف خاص، وخزان مستقل سفلي وعلوي، وعدادات مستقلة للماء والكهرباء. المساحة ٢٢٠ م².\n\n" +
+      PHOTO_NOTE_580_AR,
+    description_en:
+      "Premium apartments for sale in An Nuzhah, with a luxury finish and a prime location near Hira Street, Mall of Arabia and the airport.\n\n" +
+      "Each apartment has 6 rooms, a living hall, 4 bathrooms, a maid's room and a driver's room, with private parking, its own ground and roof water tanks, and separate water and electricity meters. Area 220 m².\n\n" +
+      PHOTO_NOTE_580_EN,
+    city: "jeddah", neighborhood: "an-nuzhah",
+    address_ar: "حي النزهة، جدة — قرب شارع حراء ومول العرب والمطار",
+    address_en: "An Nuzhah, Jeddah — near Hira St, Mall of Arabia and the airport",
+    latitude: null, longitude: null, map_url: MAP_580,
+    video_url: null, video_poster: null,
+    cover_image: gallery580.exterior.url,
+    gallery: [
+      gallery580.exterior, gallery580.living, gallery580.hall, gallery580.vanity, gallery580.room1, gallery580.corridor,
+      gallery580.bath1, gallery580.room2, gallery580.room3, gallery580.bath2, gallery580.room4, gallery580.room5,
+      gallery580.bath3, gallery580.smallRoom, gallery580.kitchen,
+    ],
+    starting_price: 830000, status: "ready", completion_date: null, completion_percent: null,
+    property_types: ["apartment"],
+    features_ar: [
+      "موقع مميز قرب شارع حراء ومول العرب والمطار",
+      "تشطيب فاخر",
+      "غرفة خادمة وغرفة سائق",
+      "موقف خاص",
+      "خزان مستقل سفلي وعلوي",
+      "عدادات مستقلة للماء والكهرباء",
+    ],
+    features_en: [
+      "Prime location near Hira Street, Mall of Arabia and the airport",
+      "Luxury finish",
+      "Maid's room and driver's room",
+      "Private parking",
+      "Its own ground and roof water tanks",
+      "Separate water and electricity meters",
+    ],
+    total_units: null, is_featured: true, sort_order: 1, is_demo: false,
+    documents: [],
+  },
 ];
 
 type CompanyProperty = Omit<SeedProperty, "images" | "latitude" | "longitude"> & {
   images: { url: string; alt_ar: string; alt_en: string }[];
-  latitude: number | null; longitude: number | null;
+  latitude: number | null; longitude: number | null; land_area_sqm?: number;
   map_url?: string; video_url?: string; video_poster?: string; is_demo: false;
 };
 
@@ -346,5 +498,52 @@ export const companyProperties: CompanyProperty[] = [
     amenities: ["roof", "maid_room", "parking"],
     images: [gallery609.room4, gallery609.bath2, gallery609.hall, gallery609.room2, gallery609.kitchen, gallery609.maidBath, gallery609.exterior],
     is_featured: false, days_ago: 0,
+  },
+  {
+    property_type: "villa", purpose: "residential", city: "jeddah", neighborhood: "al-ajwad", project: "project-608",
+    payment_options: ["cash", "bank_financing"], availability: "available",
+    latitude: null, longitude: null, map_url: MAP_608, is_demo: false,
+    slug: "project-608-villa",
+    title_ar: "فيلا دورين وملحق — فلل الأجواد (مشروع 608)",
+    title_en: "Two-storey villa with annex — Al Ajwad Villas (Project 608)",
+    description_ar:
+      "فيلا فاخرة دورين وملحق بتشطيب راقٍ في حي الأجواد بجدة، بالقرب من الخدمات العامة.\n\n" +
+      "الدور الأول: مجلس رجال ومقلط وصالة كبيرة ومطبخ ودورتا مياه. الدور الثاني: ٣ غرف نوم ماستر وصالة ومطبخ صغير وغرفة غسيل. الملحق: ٤ غرف نوم ودورتا مياه وسطح. ويوجد تأسيس مصعد.\n\n" +
+      "مساحة الأرض ٢٠٠ م² ومساحة المباني ٣٨٥ م².\n\n" +
+      "خدماتنا: بدون دفعة أولى، وحلول تمويلية، وضمانات على البناء والسباكة والكهرباء.\n\n" + PHOTO_NOTE_608_AR,
+    description_en:
+      "A premium villa with two floors and an annex, finished to a high standard in Al Ajwad, Jeddah, close to public services.\n\n" +
+      "Ground floor: a men's majlis, a dining room, a large living hall, a kitchen and two bathrooms. First floor: 3 master bedrooms, a living hall, a small kitchen and a laundry room. Annex: 4 bedrooms, two bathrooms and a roof terrace. Provision for an elevator is in place.\n\n" +
+      "Land area 200 m²; built-up area 385 m².\n\n" +
+      "Our services: no down payment, financing solutions, and warranties on the structure, plumbing and electrics.\n\n" + PHOTO_NOTE_608_EN,
+    price: 1550000, bedrooms: 7, bathrooms: 7, area_sqm: 385, land_area_sqm: 200,
+    amenities: ["majlis", "annex", "roof"],
+    images: [
+      gallery608.exterior, gallery608.entrance, gallery608.majlis, gallery608.hall, gallery608.room1, gallery608.bath3,
+      gallery608.room2, gallery608.bath1, gallery608.room3, gallery608.room5, gallery608.bath2, gallery608.laundry,
+      gallery608.annexRoof, gallery608.roof,
+    ],
+    is_featured: true, days_ago: 0,
+  },
+  {
+    property_type: "apartment", purpose: "residential", city: "jeddah", neighborhood: "an-nuzhah", project: "project-580",
+    payment_options: ["cash", "bank_financing"], availability: "available",
+    latitude: null, longitude: null, map_url: MAP_580, is_demo: false,
+    slug: "project-580-apartment",
+    title_ar: "شقة ٦ غرف ٢٢٠ م² — مشروع 580، حي النزهة",
+    title_en: "Six-room apartment, 220 m² — Project 580, An Nuzhah",
+    description_ar:
+      "شقة فاخرة للتمليك مكونة من ٦ غرف وصالة و٤ دورات مياه وغرفة خادمة وغرفة سائق، بمساحة ٢٢٠ م².\n\n" +
+      "تتميز بموقف خاص، وخزان مستقل سفلي وعلوي، وعدادات مستقلة للماء والكهرباء، وتشطيب فاخر. تقع في مشروع 580 بحي النزهة في جدة، قرب شارع حراء ومول العرب والمطار.\n\n" + PHOTO_NOTE_580_AR,
+    description_en:
+      "A premium apartment for sale with 6 rooms, a living hall, 4 bathrooms, a maid's room and a driver's room, 220 m².\n\n" +
+      "It comes with private parking, its own ground and roof water tanks, separate water and electricity meters and a luxury finish. Part of Project 580 in An Nuzhah, Jeddah, near Hira Street, Mall of Arabia and the airport.\n\n" + PHOTO_NOTE_580_EN,
+    price: 830000, bedrooms: 6, bathrooms: 4, area_sqm: 220,
+    amenities: ["maid_room", "driver_room", "parking"],
+    images: [
+      gallery580.living, gallery580.hall, gallery580.vanity, gallery580.room1, gallery580.corridor, gallery580.bath1,
+      gallery580.room2, gallery580.bath2, gallery580.room3, gallery580.bath3, gallery580.kitchen, gallery580.exterior,
+    ],
+    is_featured: true, days_ago: 0,
   },
 ];

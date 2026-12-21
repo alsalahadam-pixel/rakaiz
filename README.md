@@ -120,7 +120,7 @@ src/
   proxy.ts               language routing and admin route protection
 db/migrations/           SQL schema, applied in order by `npm run db:migrate`
 scripts/                 migrate, seed, create-admin, generate-demo-media
-public/                  brand icon, demo illustrations, Project 609 photos and video
+public/                  brand icon, demo illustrations, photos of Projects 609, 608 and 580, and the 609 video tour
 ```
 
 **How it fits together**
@@ -215,7 +215,7 @@ To test the faster production build, run `npm run build` and then `npm start`.
 Other useful commands:
 
 - `npm run admin:create -- --email you@company.sa --name "Name"` adds an admin or resets their password. Without `--password`, it prints a new random password.
-- `npm run db:seed -- --force` reloads the starting catalogue (Project 609, services and banks). Leads and admin accounts are kept.
+- `npm run db:seed -- --force` reloads the starting catalogue (Projects 609, 608 and 580, services and banks). Leads and admin accounts are kept.
 - `npm run db:deploy` prepares a hosted database (see below); it is safe to run on every deploy.
 - `npm test` runs the finance formula tests; `npm run typecheck` checks types.
 
@@ -264,7 +264,7 @@ Each later push to GitHub redeploys the site. To use your own domain, add it in 
 ## Before launch
 
 - **Bank rates.** The rates loaded by the seed are demo values. The site marks them "معدل تجريبي" (demo rate) and shows a warning. Rates are entered by hand and are not live. Before launch, open **Admin → Banks**. For each bank, enter the rate from the bank's official page, set its source link and check date, and change its status to «استرشادي موثّق» (checked indicative rate). Turn off any bank you have not checked.
-- **Listings.** The site ships with the company's own listings only: Project 609 and its four unit models. Earlier sample projects and listings are removed by migration `0003_remove_demo_listings.sql`. Add new projects and properties in the admin. The About-page figures (years, units sold and so on) are empty until you enter real ones under **Admin → Settings → Homepage**.
+- **Listings.** The site ships with the company's own listings only: Project 609 and its four unit models, Project 608 (Al Ajwad villas) and Project 580 (An Nuzhah apartments). Each deploy adds company listings the database has not received yet, once: `seeded_company_listings` (migration 0004) remembers them, so one deleted in the admin does not come back. Earlier sample projects and listings are removed by migration `0003_remove_demo_listings.sql`. Add new projects and properties in the admin. The About-page figures (years, units sold and so on) are empty until you enter real ones under **Admin → Settings → Homepage**.
 - **Project 609.** Real data from the company: حي الصفا, Jeddah, with photos, video and the Google Maps link. Some assumptions need checking in **Admin → Projects / Properties**:
   - the number of units;
   - completion status (set to ready);
