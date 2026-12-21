@@ -5,7 +5,8 @@ import { getSiteSettings, TAGS } from "@/lib/data/public";
 import { getDictionary, localePath, type Locale } from "@/lib/i18n";
 import { pick } from "@/lib/i18n/config";
 import type { SocialSettings } from "@/lib/types";
-import { Logo } from "./logo";
+import { Logo, LogoMark } from "./logo";
+import { WhatsAppIcon } from "./whatsapp-button";
 import { SocialIcon, SOCIAL_LABELS } from "./social-icons";
 import { whatsappHrefServer } from "./whatsapp-link";
 
@@ -48,14 +49,17 @@ export async function Footer({ locale }: { locale: Locale }) {
   ] as const;
 
   return (
-    <footer className="bg-ink text-paper/80">
-      <div className="container-site grid gap-12 py-16 md:py-20 lg:grid-cols-[1.3fr_2fr]">
+    <footer className="relative isolate overflow-hidden bg-burgundy-4 text-cream/80">
+      <div aria-hidden className="rule-gold absolute inset-x-0 top-0 opacity-70" />
+      <div aria-hidden className="absolute inset-0 -z-10 opacity-[0.05] [background-image:repeating-linear-gradient(90deg,var(--color-gold)_0_1px,transparent_1px_96px)]" />
+      <LogoMark variant="mono" className="pointer-events-none absolute -bottom-36 -z-10 h-[32rem] text-cream/[0.03] ltr:-right-16 rtl:-left-16" />
+      <div className="container-site grid gap-12 py-16 md:py-20 lg:grid-cols-[1.25fr_2.75fr] lg:gap-16">
         <div className="max-w-sm">
-          <Logo locale={locale} tone="light" />
-          <p className="mt-6 leading-relaxed text-paper/65">{t.footer.about}</p>
+          <Logo locale={locale} tone="light" size="lg" showEnglish={locale === "ar"} />
+          <p className="mt-8 leading-relaxed text-cream/65">{t.footer.about}</p>
           {socials.length > 0 ? (
             <div className="mt-8">
-              <p className="text-sm text-paper/50">{t.footer.follow}</p>
+              <p className="text-sm text-cream/55">{t.footer.follow}</p>
               <ul className="mt-3 flex flex-wrap gap-2">
                 {socials.map((k) => (
                   <li key={k}>
@@ -64,7 +68,7 @@ export async function Footer({ locale }: { locale: Locale }) {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={SOCIAL_LABELS[k]}
-                      className="inline-flex h-10 w-10 items-center justify-center border border-paper/15 text-paper/75 transition-colors hover:border-champagne hover:text-champagne"
+                      className="inline-flex h-10 w-10 items-center justify-center border border-cream/15 text-cream/75 transition-colors hover:border-gold hover:text-gold"
                     >
                       <SocialIcon name={k} className="h-[18px] w-[18px]" />
                     </a>
@@ -75,14 +79,14 @@ export async function Footer({ locale }: { locale: Locale }) {
           ) : null}
         </div>
 
-        <div className="grid gap-10 sm:grid-cols-2 md:grid-cols-4">
+        <div className="grid gap-10 sm:grid-cols-2 md:grid-cols-[0.8fr_0.8fr_0.8fr_1.35fr]">
           {columns.map((col) => (
             <div key={col.title}>
-              <h2 className="font-sans text-sm font-medium text-champagne">{col.title}</h2>
+              <h2 className="font-display text-sm font-semibold text-gold">{col.title}</h2>
               <ul className="mt-5 space-y-3">
                 {col.links.map(([href, label]) => (
                   <li key={href}>
-                    <Link href={href} className="text-paper/75 transition-colors hover:text-ivory">
+                    <Link href={href} className="text-cream/72 transition-colors hover:text-cream">
                       {label}
                     </Link>
                   </li>
@@ -91,41 +95,41 @@ export async function Footer({ locale }: { locale: Locale }) {
             </div>
           ))}
           <div>
-            <h2 className="font-sans text-sm font-medium text-champagne">{t.footer.contact}</h2>
+            <h2 className="font-display text-sm font-semibold text-gold">{t.footer.contact}</h2>
             <ul className="mt-5 space-y-3.5 text-[0.95rem]">
               {company.phone ? (
                 <li>
-                  <a href={`tel:${company.phone}`} className="inline-flex items-center gap-2.5 hover:text-ivory">
-                    <Phone className="h-4 w-4 shrink-0 text-paper/45" aria-hidden />
+                  <a href={`tel:${company.phone}`} className="inline-flex items-center gap-2.5 hover:text-cream">
+                    <Phone className="h-4 w-4 shrink-0 text-gold/70" aria-hidden />
                     <span dir="ltr" className="num">{company.phone}</span>
                   </a>
                 </li>
               ) : null}
               {company.whatsapp ? (
                 <li>
-                  <a href={whatsappHrefServer(company.whatsapp, t.whatsapp.generic)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2.5 hover:text-ivory">
-                    <span className="inline-block h-4 w-4 shrink-0 text-center text-[0.7rem] leading-4 text-paper/45" aria-hidden>●</span>
+                  <a href={whatsappHrefServer(company.whatsapp, t.whatsapp.generic)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2.5 hover:text-cream">
+                    <WhatsAppIcon className="h-4 w-4 shrink-0 text-gold/70" />
                     {t.common.whatsapp}
                   </a>
                 </li>
               ) : null}
               {company.email ? (
                 <li>
-                  <a href={`mailto:${company.email}`} className="inline-flex items-center gap-2.5 break-all hover:text-ivory">
-                    <Mail className="h-4 w-4 shrink-0 text-paper/45" aria-hidden />
+                  <a href={`mailto:${company.email}`} className="inline-flex items-center gap-2.5 break-all hover:text-cream">
+                    <Mail className="h-4 w-4 shrink-0 text-gold/70" aria-hidden />
                     {company.email}
                   </a>
                 </li>
               ) : null}
               {pick(company, "address", locale) ? (
                 <li className="flex gap-2.5">
-                  <MapPin className="mt-1 h-4 w-4 shrink-0 text-paper/45" aria-hidden />
+                  <MapPin className="mt-1 h-4 w-4 shrink-0 text-gold/70" aria-hidden />
                   <span>{pick(company, "address", locale)}</span>
                 </li>
               ) : null}
               {pick(company, "hours", locale) ? (
                 <li className="flex gap-2.5">
-                  <Clock className="mt-1 h-4 w-4 shrink-0 text-paper/45" aria-hidden />
+                  <Clock className="mt-1 h-4 w-4 shrink-0 text-gold/70" aria-hidden />
                   <span>{pick(company, "hours", locale)}</span>
                 </li>
               ) : null}
@@ -133,8 +137,8 @@ export async function Footer({ locale }: { locale: Locale }) {
           </div>
         </div>
       </div>
-      <div className="border-t border-paper/10">
-        <div className="container-site flex flex-col gap-3 py-6 text-sm text-paper/50 md:flex-row md:items-center md:justify-between">
+      <div className="border-t border-cream/10">
+        <div className="container-site flex flex-col gap-3 py-6 text-sm text-cream/55 md:flex-row md:items-center md:justify-between">
           <p>
             © <span className="num">{year}</span> {pick(company, "legal_name", locale) || t.meta.siteName}. {t.footer.rights}
           </p>
@@ -149,7 +153,7 @@ export async function Footer({ locale }: { locale: Locale }) {
                 {t.about.fal}: <span className="num">{company.fal_license}</span>
               </span>
             ) : null}
-            <Link href="/admin" className="hover:text-paper/80" prefetch={false}>
+            <Link href="/admin" className="hover:text-cream/85" prefetch={false}>
               {t.footer.admin}
             </Link>
           </div>

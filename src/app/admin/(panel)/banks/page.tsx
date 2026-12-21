@@ -55,7 +55,7 @@ async function BanksContent({ searchParams }: PageProps<"/admin/banks">) {
                   <td>
                     <Link href={`/admin/banks/${r.id}`} className="flex items-center gap-3 font-medium hover:underline">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      {r.logo_url ? <img src={r.logo_url} alt="" className="size-9 object-contain" /> : <span className="grid size-9 place-items-center bg-paper-2 font-display text-forest">{r.name_ar.replace(/^(مصرف|بنك|البنك)\s+(ال)?/, "").charAt(0)}</span>}
+                      {r.logo_url ? <img src={r.logo_url} alt="" className="size-9 object-contain" /> : <span className="grid size-9 place-items-center bg-paper-2 font-display text-burgundy">{r.name_ar.replace(/^(مصرف|بنك|البنك)\s+(ال)?/, "").charAt(0)}</span>}
                       {r.name_ar}
                     </Link>
                   </td>
@@ -70,7 +70,7 @@ async function BanksContent({ searchParams }: PageProps<"/admin/banks">) {
                   </td>
                   <td>
                     {r.source_url ? (
-                      <a href={r.source_url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs text-bronze hover:underline">
+                      <a href={r.source_url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs text-gold-deep hover:underline">
                         المصدر <ExternalLink className="size-3" aria-hidden />
                       </a>
                     ) : <span className="text-xs text-muted">—</span>}

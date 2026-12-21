@@ -65,7 +65,7 @@ async function Results({ searchParams, locale }: { searchParams: PageProps<"/[lo
   if (filters.method) chips.push({ label: t.purchaseMethods[filters.method], remove: { method: undefined } });
   if (filters.purpose) chips.push({ label: t.purposes[filters.purpose], remove: { purpose: undefined } });
   if (filters.availability) chips.push({ label: t.availability[filters.availability], remove: { availability: undefined } });
-  if (filters.project) chips.push({ label: `${t.property.partOfProject}: ${project ? pick(project, "name", locale) : filters.project}`, remove: { project: undefined } });
+  if (filters.project) chips.push({ label: `${t.property.projectChip}: ${project ? pick(project, "name", locale) : filters.project}`, remove: { project: undefined } });
 
   const countLabel = result.total === 1 ? t.properties.resultsOne : t.properties.results(formatNumber(result.total, locale));
 
@@ -101,7 +101,7 @@ async function Results({ searchParams, locale }: { searchParams: PageProps<"/[lo
               </li>
             ))}
             <li>
-              <Link href={base} scroll={false} className="inline-flex items-center px-2 py-1.5 text-sm text-forest underline underline-offset-4">
+              <Link href={base} scroll={false} className="inline-flex items-center px-2 py-1.5 text-sm text-burgundy underline underline-offset-4">
                 {t.properties.clearFilters}
               </Link>
             </li>

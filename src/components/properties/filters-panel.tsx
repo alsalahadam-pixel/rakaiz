@@ -33,7 +33,7 @@ export function FiltersPanel({ cities, filters, activeCount }: { cities: CityOpt
       <Button variant="outline" className="w-full lg:hidden" aria-expanded={open} aria-controls="property-filters" onClick={() => setOpen((v) => !v)}>
         <SlidersHorizontal className="h-4 w-4" aria-hidden />
         {f.showFilters}
-        {activeCount > 0 ? <span className="num bg-forest px-1.5 text-xs leading-5 text-paper">{formatNumber(activeCount, locale)}</span> : null}
+        {activeCount > 0 ? <span className="num bg-burgundy px-1.5 text-xs leading-5 text-paper">{formatNumber(activeCount, locale)}</span> : null}
       </Button>
 
       <form

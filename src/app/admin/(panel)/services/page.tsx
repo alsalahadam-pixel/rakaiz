@@ -33,7 +33,7 @@ async function ServicesContent({ searchParams }: PageProps<"/admin/services">) {
               <tr key={r.id}>
                 <td>
                   <Link href={`/admin/services/${r.id}`} className="flex items-start gap-3 hover:underline">
-                    <span className="grid size-10 shrink-0 place-items-center bg-paper-2 text-forest"><ServiceIcon name={r.icon} className="size-5" /></span>
+                    <span className="grid size-10 shrink-0 place-items-center bg-paper-2 text-burgundy"><ServiceIcon name={r.icon} className="size-5" /></span>
                     <span className="min-w-0">
                       <span className="block font-medium">{r.title_ar}</span>
                       <span className="block max-w-xl truncate text-xs text-muted">{r.summary_ar}</span>

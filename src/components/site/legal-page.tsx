@@ -21,11 +21,11 @@ export async function LegalPage({ kind }: { kind: "privacy" | "terms" }) {
       </PageHeader>
       <div className="container-site py-14 md:py-20">
         <div className="max-w-3xl">
-          <p className="border-s-2 border-bronze bg-paper-2/70 px-4 py-3 text-sm text-ink-2">{t.legal.reviewNote}</p>
+          <p className="border-s-2 border-gold bg-paper-2/70 px-4 py-3 text-sm text-ink-2">{t.legal.reviewNote}</p>
           {sections.map((s, i) => (
             <section key={s.heading} className="mt-10">
               <h2 className="text-2xl">
-                <span className="num me-3 text-bronze">{formatNumber(i + 1, locale)}.</span>
+                <span className="num me-3 text-gold-deep">{formatNumber(i + 1, locale)}.</span>
                 {s.heading}
               </h2>
               {s.body.map((p) => (

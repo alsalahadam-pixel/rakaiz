@@ -115,7 +115,7 @@ function FilterChip({ href, active, children }: { href: string; active: boolean;
     <Link
       href={href}
       aria-current={active ? "page" : undefined}
-      className={active ? "inline-flex items-center gap-1.5 bg-forest px-3 py-1.5 text-paper" : "inline-flex items-center gap-1.5 border border-line-strong bg-ivory px-3 py-1.5 text-ink-2 hover:bg-paper-2"}
+      className={active ? "inline-flex items-center gap-1.5 bg-burgundy px-3 py-1.5 text-paper" : "inline-flex items-center gap-1.5 border border-line-strong bg-ivory px-3 py-1.5 text-ink-2 hover:bg-paper-2"}
     >
       {children}
     </Link>

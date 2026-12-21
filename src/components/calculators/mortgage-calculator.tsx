@@ -234,12 +234,12 @@ export function MortgageCalculator({ banks, settings: c, initial }: Props) {
                   aria-current={current ? "step" : undefined}
                   className="group flex w-full flex-col items-start gap-2 text-start disabled:cursor-default"
                 >
-                  <span className={cn("block h-[3px] w-full transition-colors", current ? "bg-bronze" : done ? "bg-forest" : "bg-line-strong/60")} aria-hidden />
+                  <span className={cn("block h-[3px] w-full transition-colors", current ? "bg-gold" : done ? "bg-burgundy" : "bg-line-strong/60")} aria-hidden />
                   <span className="flex items-center gap-2">
                     <span
                       className={cn(
                         "num flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs",
-                        current ? "bg-bronze text-ivory" : done ? "bg-forest text-ivory" : "border border-line-strong text-muted",
+                        current ? "bg-gold text-cream" : done ? "bg-burgundy text-cream" : "border border-line-strong text-muted",
                       )}
                     >
                       {done ? <Check className="h-3.5 w-3.5" aria-hidden /> : num(n)}
@@ -339,7 +339,7 @@ export function MortgageCalculator({ banks, settings: c, initial }: Props) {
                         type="button"
                         aria-pressed={sortBy === k}
                         onClick={() => setSortBy(k)}
-                        className={cn("h-8 px-3 transition-colors", sortBy === k ? "bg-ink text-ivory" : "text-ink-2 hover:bg-paper-2")}
+                        className={cn("h-8 px-3 transition-colors", sortBy === k ? "bg-ink text-cream" : "text-ink-2 hover:bg-paper-2")}
                       >
                         {k === "rate" ? m.sortRate : m.sortName}
                       </button>
@@ -365,10 +365,10 @@ export function MortgageCalculator({ banks, settings: c, initial }: Props) {
                         <label
                           className={cn(
                             "grid grid-cols-[2.75rem_1fr_auto] items-start gap-4 bg-ivory p-4 ring-1 transition-[box-shadow,background-color] md:p-5",
-                            selected ? "ring-2 ring-forest" : "ring-line",
+                            selected ? "ring-2 ring-burgundy" : "ring-line",
                             disabled ? "cursor-not-allowed opacity-60" : "cursor-pointer hover:ring-line-strong",
-                            selected && "hover:ring-forest",
-                            "has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-bronze",
+                            selected && "hover:ring-burgundy",
+                            "has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-gold-deep",
                           )}
                         >
                           <input
@@ -401,7 +401,7 @@ export function MortgageCalculator({ banks, settings: c, initial }: Props) {
                             <p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted">
                               <span>{b.lastVerified ? `${m.lastVerified}: ${formatDate(b.lastVerified, locale)}` : m.unverified}</span>
                               {b.sourceUrl ? (
-                                <a href={b.sourceUrl} target="_blank" rel="noopener noreferrer nofollow" className="inline-flex items-center gap-1 text-bronze underline-offset-4 hover:underline">
+                                <a href={b.sourceUrl} target="_blank" rel="noopener noreferrer nofollow" className="inline-flex items-center gap-1 text-gold-deep underline-offset-4 hover:underline">
                                   {m.visitSource}
                                   <ExternalLink className="h-3 w-3" aria-hidden />
                                 </a>
@@ -424,8 +424,8 @@ export function MortgageCalculator({ banks, settings: c, initial }: Props) {
                   })}
 
                   <li>
-                    <div className={cn("bg-ivory ring-1 transition-shadow", isCustom ? "ring-2 ring-forest" : "ring-line hover:ring-line-strong")}>
-                      <label className="grid cursor-pointer grid-cols-[2.75rem_1fr_auto] items-center gap-4 p-4 md:p-5 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-bronze">
+                    <div className={cn("bg-ivory ring-1 transition-shadow", isCustom ? "ring-2 ring-burgundy" : "ring-line hover:ring-line-strong")}>
+                      <label className="grid cursor-pointer grid-cols-[2.75rem_1fr_auto] items-center gap-4 p-4 md:p-5 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-gold-deep">
                         <input
                           type="radio"
                           name="bank"
@@ -437,7 +437,7 @@ export function MortgageCalculator({ banks, settings: c, initial }: Props) {
                           }}
                           className="sr-only"
                         />
-                        <span className="flex h-11 w-11 items-center justify-center bg-paper-2 font-display text-lg text-bronze" aria-hidden>
+                        <span className="flex h-11 w-11 items-center justify-center bg-paper-2 font-display text-lg text-gold-deep" aria-hidden>
                           %
                         </span>
                         <span>
@@ -476,7 +476,7 @@ export function MortgageCalculator({ banks, settings: c, initial }: Props) {
                 </ul>
               </fieldset>
               <p className="mt-5 flex gap-3 text-sm leading-relaxed text-muted">
-                <Info className="mt-0.5 h-4 w-4 shrink-0 text-bronze" aria-hidden />
+                <Info className="mt-0.5 h-4 w-4 shrink-0 text-gold-deep" aria-hidden />
                 {m.ratesNotice}
               </p>
               <StepActions back={t.common.back} onBack={() => goTo(1)} next={t.common.next} />
@@ -546,7 +546,7 @@ export function MortgageCalculator({ banks, settings: c, initial }: Props) {
                         {bankName}
                         {rateN != null ? <span className="num text-muted"> · {pct(rateN)} {m.rateKindsShort[kind]}</span> : null}
                       </span>
-                      <button type="button" onClick={() => goTo(2)} className="shrink-0 text-sm text-bronze underline-offset-4 hover:underline">
+                      <button type="button" onClick={() => goTo(2)} className="shrink-0 text-sm text-gold-deep underline-offset-4 hover:underline">
                         {m.recalc}
                       </button>
                     </div>
@@ -576,29 +576,29 @@ export function MortgageCalculator({ banks, settings: c, initial }: Props) {
           {step === 4 ? (
             <div className="mt-8">
               <div className="grid gap-px bg-line lg:grid-cols-[1.1fr_1fr]">
-                <div className="bg-forest p-6 text-ivory md:p-10" aria-live="polite">
-                  <p className="text-sm text-ivory/70">{m.monthlyInstallment}</p>
+                <div className="bg-burgundy p-6 text-cream md:p-10" aria-live="polite">
+                  <p className="text-sm text-cream/70">{m.monthlyInstallment}</p>
                   <p className="mt-2 flex flex-wrap items-baseline gap-x-3">
-                    <span className="num font-display text-5xl text-champagne md:text-6xl">{num(Math.round(financing.monthlyInstallment))}</span>
-                    <span className="text-ivory/75">{m.sarMonth}</span>
+                    <span className="num font-display text-5xl text-gold md:text-6xl">{num(Math.round(financing.monthlyInstallment))}</span>
+                    <span className="text-cream/75">{m.sarMonth}</span>
                   </p>
-                  <p className="mt-5 text-sm leading-relaxed text-ivory/75">
+                  <p className="mt-5 text-sm leading-relaxed text-cream/75">
                     {bankName}
                     {rateN != null ? ` · ${pct(rateN)} ${m.rateKinds[kind]}` : ""} · {t.roi.yearsUnit(num(termN))} ({num(financing.months)} {t.common.months})
                   </p>
                   {bank?.demo ? (
-                    <p className="mt-4 flex gap-2 border-t border-ivory/20 pt-4 text-sm leading-relaxed text-[#f3d79c]">
+                    <p className="mt-4 flex gap-2 border-t border-cream/20 pt-4 text-sm leading-relaxed text-gold-2">
                       <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
                       {m.demoRateHelp}
                     </p>
                   ) : null}
-                  <dl className="mt-6 grid grid-cols-2 gap-px border-t border-ivory/20 pt-6">
+                  <dl className="mt-6 grid grid-cols-2 gap-px border-t border-cream/20 pt-6">
                     <div>
-                      <dt className="text-xs text-ivory/65">{m.financedAmount}</dt>
+                      <dt className="text-xs text-cream/65">{m.financedAmount}</dt>
                       <dd className="num mt-1 text-lg">{P(financing.financedAmount)}</dd>
                     </div>
                     <div>
-                      <dt className="text-xs text-ivory/65">{m.financingShare}</dt>
+                      <dt className="text-xs text-cream/65">{m.financingShare}</dt>
                       <dd className="num mt-1 text-lg">{pct(100 - downPct, 1)}</dd>
                     </div>
                   </dl>
@@ -624,7 +624,7 @@ export function MortgageCalculator({ banks, settings: c, initial }: Props) {
                   <div className="pt-4">
                     <div className="flex items-baseline justify-between gap-4">
                       <dt className="font-medium">{m.totalAcquisition}</dt>
-                      <dd className="num font-display text-2xl text-forest">{P(totalAcquisition)}</dd>
+                      <dd className="num font-display text-2xl text-burgundy">{P(totalAcquisition)}</dd>
                     </div>
                     <p className="mt-1.5 text-xs leading-relaxed text-muted">{m.totalAcquisitionHelp}</p>
                   </div>
@@ -643,7 +643,7 @@ export function MortgageCalculator({ banks, settings: c, initial }: Props) {
                   </div>
                 ) : (
                   <p className="flex gap-3">
-                    <Info className="mt-0.5 h-4 w-4 shrink-0 text-bronze" aria-hidden />
+                    <Info className="mt-0.5 h-4 w-4 shrink-0 text-gold-deep" aria-hidden />
                     {kind === "apr" ? m.aprNote : m.reducingNote}
                   </p>
                 )}
@@ -714,7 +714,7 @@ export function MortgageCalculator({ banks, settings: c, initial }: Props) {
                   onClick={() => setShowSchedule((v) => !v)}
                   aria-expanded={showSchedule}
                   aria-controls="mc-schedule"
-                  className="mt-5 text-sm font-medium text-bronze underline-offset-4 hover:underline"
+                  className="mt-5 text-sm font-medium text-gold-deep underline-offset-4 hover:underline"
                 >
                   {showSchedule ? m.hideSchedule : m.showSchedule}
                 </button>
@@ -746,15 +746,15 @@ export function MortgageCalculator({ banks, settings: c, initial }: Props) {
                 ) : null}
               </section>
 
-              <p className="mt-6 flex gap-3 border-s-2 border-bronze bg-paper-2/60 p-4 text-sm leading-relaxed text-ink-2">
-                <Info className="mt-0.5 h-4 w-4 shrink-0 text-bronze" aria-hidden />
+              <p className="mt-6 flex gap-3 border-s-2 border-gold bg-paper-2/60 p-4 text-sm leading-relaxed text-ink-2">
+                <Info className="mt-0.5 h-4 w-4 shrink-0 text-gold-deep" aria-hidden />
                 {m.disclaimer}
               </p>
 
-              <div className="mt-10 flex flex-col gap-6 bg-ink p-6 text-ivory md:flex-row md:items-center md:justify-between md:p-10">
+              <div className="mt-10 flex flex-col gap-6 bg-ink p-6 text-cream md:flex-row md:items-center md:justify-between md:p-10">
                 <div className="max-w-xl">
                   <p className="font-display text-2xl leading-snug md:text-3xl">{m.leadTitle}</p>
-                  <p className="mt-2 text-ivory/75">{m.leadBody}</p>
+                  <p className="mt-2 text-cream/75">{m.leadBody}</p>
                 </div>
                 <div className="flex flex-wrap gap-3">
                   <Button variant="accent" size="lg" onClick={() => goTo(5)}>
@@ -859,8 +859,8 @@ function Segmented<T extends string>({
             key={o.value}
             className={cn(
               "flex h-12 cursor-pointer items-center justify-center px-3 text-[0.95rem] transition-colors",
-              "has-[:focus-visible]:outline-2 has-[:focus-visible]:-outline-offset-2 has-[:focus-visible]:outline-bronze",
-              value === o.value ? "bg-forest text-ivory" : "bg-ivory text-ink-2 hover:bg-paper",
+              "has-[:focus-visible]:outline-2 has-[:focus-visible]:-outline-offset-2 has-[:focus-visible]:outline-gold-deep",
+              value === o.value ? "bg-burgundy text-cream" : "bg-ivory text-ink-2 hover:bg-paper",
             )}
           >
             <input type="radio" name={name} value={o.value} checked={value === o.value} onChange={() => onChange(o.value)} className="sr-only" />
@@ -912,7 +912,7 @@ function Backward() {
 
 function RadioDot({ checked }: { checked: boolean }) {
   return (
-    <span className={cn("flex h-5 w-5 items-center justify-center rounded-full border transition-colors", checked ? "border-forest bg-forest" : "border-line-strong")} aria-hidden>
+    <span className={cn("flex h-5 w-5 items-center justify-center rounded-full border transition-colors", checked ? "border-burgundy bg-burgundy" : "border-line-strong")} aria-hidden>
       {checked ? <span className="h-2 w-2 rounded-full bg-ivory" /> : null}
     </span>
   );
@@ -935,7 +935,7 @@ function BankLogo({ name, logo }: { name: string; logo: string | null }) {
     );
   }
   return (
-    <span className="flex h-11 w-11 items-center justify-center bg-forest font-display text-xl text-champagne" aria-hidden>
+    <span className="flex h-11 w-11 items-center justify-center bg-burgundy font-display text-xl text-gold" aria-hidden>
       {initials}
     </span>
   );
@@ -970,9 +970,9 @@ function ResultSummary({ title, rows, highlight }: { title: string; rows: [strin
         ))}
       </dl>
       {highlight ? (
-        <div className="bg-forest px-6 py-5 text-ivory" aria-live="polite">
-          <p className="text-xs text-ivory/70">{highlight[0]}</p>
-          <p className="num mt-1 font-display text-3xl text-champagne">{highlight[1]}</p>
+        <div className="bg-burgundy px-6 py-5 text-cream" aria-live="polite">
+          <p className="text-xs text-cream/70">{highlight[0]}</p>
+          <p className="num mt-1 font-display text-3xl text-gold">{highlight[1]}</p>
         </div>
       ) : null}
     </div>

@@ -417,7 +417,7 @@ export const banks = [
 export const settings = {
   company: {
     name_ar: "ركائز", name_en: "Raka'iz",
-    legal_name_ar: "شركة ركائز العقارية", legal_name_en: "Raka'iz Real Estate Company",
+    legal_name_ar: "شركة ركائز الإنجاز المتقدمة العقارية", legal_name_en: "Raka'iz Al Injaz Al Mutaqaddima Real Estate Company",
     phone: "+966110000000", whatsapp: "966500000000", email: "info@rakaiz.sa",
     address_ar: "الرياض، حي الملقا، طريق أنس بن مالك", address_en: "Anas Ibn Malik Rd, Al Malqa, Riyadh",
     hours_ar: "الأحد – الخميس، ٩ صباحاً – ٦ مساءً", hours_en: "Sunday – Thursday, 9 am – 6 pm",
@@ -431,11 +431,11 @@ export const settings = {
     hero_title_en: "Raka'iz — the foundation of your property decision",
     hero_subtitle_ar: "نضع بين يديك فرصاً عقارية وحلولاً تمويلية واستثمارية تساعدك على اتخاذ القرار بثقة.",
     hero_subtitle_en: "Property opportunities, financing and investment solutions that help you decide with confidence.",
-    hero_image: "/images/demo/hero.jpg",
+    hero_image: "/images/projects/project-609/01-exterior.webp",
     about_title_ar: "خبرة عقارية تبني على أسس واضحة",
     about_title_en: "Property expertise built on clear foundations",
-    about_body_ar: "ركائز شركة عقارية سعودية تجمع الوساطة والتطوير والاستشارات الاستثمارية والتمويلية تحت سقف واحد. نعمل بشفافية في الأرقام والإجراءات، ونرافق عملاءنا من أول سؤال حتى استلام المفتاح، وما بعده.",
-    about_body_en: "Raka'iz is a Saudi real estate company bringing brokerage, development, investment and financing advice under one roof. We are transparent about numbers and process, and we stay with our clients from the first question to the handover of keys, and after.",
+    about_body_ar: "ركائز الإنجاز المتقدمة العقارية شركة سعودية تجمع الوساطة والتطوير والاستشارات الاستثمارية والتمويلية تحت سقف واحد. نعمل بشفافية في الأرقام والإجراءات، ونرافق عملاءنا من أول سؤال حتى استلام المفتاح، وما بعده.",
+    about_body_en: "Raka'iz Al Injaz Al Mutaqaddima Real Estate is a Saudi company bringing brokerage, development, investment and financing advice under one roof. We are transparent about numbers and process, and we stay with our clients from the first question to the handover of keys, and after.",
     about_image: "/images/demo/about.jpg",
     stats: [
       { value: "12", label_ar: "سنة من الخبرة", label_en: "years of experience" },

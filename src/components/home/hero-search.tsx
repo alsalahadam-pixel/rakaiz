@@ -69,7 +69,7 @@ export function HeroSearch({ cities }: { cities: { slug: string; name: string }[
         const qs = q.toString();
         router.push(qs ? `${action}?${qs}` : action);
       }}
-      className="bg-ivory shadow-[0_30px_60px_-30px_rgb(23_32_28/0.45)] ring-1 ring-line"
+      className="bg-ivory shadow-panel ring-1 ring-line"
     >
       <div className="grid grid-cols-1 divide-y divide-line sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-[repeat(5,minmax(0,1fr))_auto]">
         {fields.map((f, i) => (

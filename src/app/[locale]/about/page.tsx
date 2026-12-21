@@ -46,17 +46,17 @@ export default async function AboutPage() {
       </section>
 
       {home.stats.length > 0 ? (
-        <section className="bg-forest py-16 text-ivory md:py-20" aria-labelledby="numbers">
+        <section className="bg-burgundy py-16 text-cream md:py-20" aria-labelledby="numbers">
           <div className="container-site">
             <div className="flex flex-wrap items-center gap-3">
-              <h2 id="numbers" className="text-2xl text-ivory md:text-3xl">{t.about.numbersTitle}</h2>
+              <h2 id="numbers" className="text-2xl text-cream md:text-3xl">{t.about.numbersTitle}</h2>
               {home.is_demo ? <Badge tone="light">{t.common.demo}</Badge> : null}
             </div>
-            <dl className="mt-10 grid grid-cols-2 gap-px bg-ivory/15 md:grid-cols-4">
+            <dl className="mt-10 grid grid-cols-2 gap-px bg-cream/15 md:grid-cols-4">
               {home.stats.map((s) => (
-                <div key={s.label_ar} className="flex flex-col bg-forest p-6 md:p-8">
-                  <dt className="text-ivory/70">{pick(s, "label", locale)}</dt>
-                  <dd className="num order-first font-display text-5xl text-champagne">{statValue(s.value)}</dd>
+                <div key={s.label_ar} className="flex flex-col bg-burgundy p-6 md:p-8">
+                  <dt className="text-cream/70">{pick(s, "label", locale)}</dt>
+                  <dd className="num order-first font-display text-5xl text-gold">{statValue(s.value)}</dd>
                 </div>
               ))}
             </dl>
@@ -69,7 +69,7 @@ export default async function AboutPage() {
         <ol className="mt-12 grid gap-10 md:grid-cols-2 xl:grid-cols-4">
           {t.about.approach.map((step, i) => (
             <li key={step.title} className="border-t border-ink pt-6">
-              <span className="num font-display text-sm text-bronze">{formatNumber(i + 1, locale).padStart(2, locale === "ar" ? "٠" : "0")}</span>
+              <span className="num font-display text-sm text-gold-deep">{formatNumber(i + 1, locale).padStart(2, locale === "ar" ? "٠" : "0")}</span>
               <h3 className="mt-3 font-sans text-xl font-medium">{step.title}</h3>
               <p className="mt-3 leading-relaxed text-muted">{step.body}</p>
             </li>
@@ -84,7 +84,7 @@ export default async function AboutPage() {
             <ul className="grid gap-8 sm:grid-cols-3">
               {home.values.map((v) => (
                 <li key={v.title_ar}>
-                  <span className="block h-px w-10 bg-bronze" aria-hidden />
+                  <span className="block h-px w-10 bg-gold" aria-hidden />
                   <h3 className="mt-5 font-sans text-xl font-medium">{pick(v, "title", locale)}</h3>
                   <p className="mt-3 leading-relaxed text-muted">{pick(v, "body", locale)}</p>
                 </li>

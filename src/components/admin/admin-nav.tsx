@@ -36,13 +36,13 @@ export function AdminNav({ isAdmin, newLeads, onNavigate }: { isAdmin: boolean; 
                 aria-current={active ? "page" : undefined}
                 className={cn(
                   "flex items-center gap-3 rounded-[2px] px-3 py-2.5 text-sm transition-colors",
-                  active ? "bg-ivory/10 text-ivory" : "text-ivory/70 hover:bg-ivory/5 hover:text-ivory",
+                  active ? "bg-cream/10 text-cream" : "text-cream/70 hover:bg-cream/5 hover:text-cream",
                 )}
               >
-                <Icon className={cn("size-[18px]", active ? "text-champagne" : "")} strokeWidth={1.5} aria-hidden />
+                <Icon className={cn("size-[18px]", active ? "text-gold" : "")} strokeWidth={1.5} aria-hidden />
                 <span className="flex-1">{item.label}</span>
                 {item.badge === "leads" && newLeads > 0 ? (
-                  <span className="num min-w-6 rounded-[2px] bg-bronze px-1.5 text-center text-xs leading-5 text-ivory" aria-label={`${newLeads} طلب جديد`}>
+                  <span className="num min-w-6 rounded-[2px] bg-gold px-1.5 text-center text-xs leading-5 text-cream" aria-label={`${newLeads} طلب جديد`}>
                     {newLeads.toLocaleString("ar-SA-u-nu-arab")}
                   </span>
                 ) : null}
@@ -101,14 +101,14 @@ export function MobileNav({ children }: { children: React.ReactNode }) {
           aria-modal="true"
           aria-label="القائمة"
           className={cn(
-            "absolute inset-y-0 start-0 flex w-72 max-w-[85vw] flex-col bg-forest-3 p-4 transition-transform duration-300 ease-out-soft",
+            "absolute inset-y-0 start-0 flex w-72 max-w-[85vw] flex-col bg-burgundy-3 p-4 transition-transform duration-300 ease-out-soft",
             open ? "translate-x-0" : "ltr:-translate-x-full rtl:translate-x-full",
           )}
         >
           <button
             type="button"
             onClick={() => setOpen(false)}
-            className="mb-4 grid size-10 place-items-center self-end rounded-[2px] text-ivory/80 hover:bg-ivory/10"
+            className="mb-4 grid size-10 place-items-center self-end rounded-[2px] text-cream/80 hover:bg-cream/10"
             aria-label="إغلاق القائمة"
           >
             <X className="size-5" aria-hidden />

@@ -13,7 +13,7 @@ const privacy: Record<Locale, LegalSection[]> = {
     {
       heading: "من نحن",
       body: [
-        "تشرح هذه السياسة كيف تجمع ركائز البيانات الشخصية لزوار الموقع وعملائها وتستخدمها وتحميها، وفق نظام حماية البيانات الشخصية في المملكة العربية السعودية ولوائحه التنفيذية.",
+        "تشرح هذه السياسة كيف تجمع شركة ركائز الإنجاز المتقدمة العقارية («ركائز») البيانات الشخصية لزوار الموقع وعملائها وتستخدمها وتحميها، وفق نظام حماية البيانات الشخصية في المملكة العربية السعودية ولوائحه التنفيذية.",
       ],
     },
     {
@@ -54,7 +54,7 @@ const privacy: Record<Locale, LegalSection[]> = {
     {
       heading: "Who we are",
       body: [
-        "This policy explains how Raka'iz collects, uses and protects the personal data of website visitors and clients, in line with the Saudi Personal Data Protection Law and its implementing regulations.",
+        "This policy explains how Raka'iz Al Injaz Al Mutaqaddima Real Estate (\"Raka'iz\") collects, uses and protects the personal data of website visitors and clients, in line with the Saudi Personal Data Protection Law and its implementing regulations.",
       ],
     },
     {
@@ -98,7 +98,7 @@ const terms: Record<Locale, LegalSection[]> = {
     {
       heading: "استخدام الموقع",
       body: [
-        "باستخدامك موقع ركائز فإنك توافق على هذه الشروط. المحتوى معروض لأغراض المعلومات العامة، ولا يُعد عرضاً ملزماً للبيع أو الإيجار حتى يُوقَّع عقد رسمي.",
+        "باستخدامك موقع شركة ركائز الإنجاز المتقدمة العقارية («ركائز») فإنك توافق على هذه الشروط. المحتوى معروض لأغراض المعلومات العامة، ولا يُعد عرضاً ملزماً للبيع أو الإيجار حتى يُوقَّع عقد رسمي.",
       ],
     },
     {
@@ -128,7 +128,7 @@ const terms: Record<Locale, LegalSection[]> = {
     {
       heading: "Using this website",
       body: [
-        "By using the Raka'iz website you agree to these terms. Content is provided for general information and is not a binding offer to sell or lease until a formal contract is signed.",
+        "By using the website of Raka'iz Al Injaz Al Mutaqaddima Real Estate (\"Raka'iz\") you agree to these terms. Content is provided for general information and is not a binding offer to sell or lease until a formal contract is signed.",
       ],
     },
     {

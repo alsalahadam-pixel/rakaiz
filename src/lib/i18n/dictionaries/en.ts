@@ -3,9 +3,11 @@ import type { Dictionary } from "./ar";
 const en: Dictionary = {
   meta: {
     siteName: "Raka'iz",
-    title: "Raka'iz | Property, projects and financing in Saudi Arabia",
+    companyName: "Raka'iz Al Injaz Al Mutaqaddima Real Estate",
+    title: "Raka'iz Al Injaz Al Mutaqaddima Real Estate | Saudi property, projects and financing",
     description:
-      "Raka'iz is a Saudi real estate company: search properties, explore our projects, estimate investment returns and mortgage payments, and request a property or financing consultation.",
+      "Raka'iz Al Injaz Al Mutaqaddima Real Estate is a Saudi real estate company: search properties, explore our projects, estimate investment returns and mortgage payments, and request a property or financing consultation.",
+    ogAlt: "The Raka'iz Al Injaz Al Mutaqaddima Real Estate logo beside the façade of Project 609 in As Safa, Jeddah",
   },
   nav: {
     home: "Home",
@@ -23,6 +25,8 @@ const en: Dictionary = {
     switchLanguageLabel: "Switch to Arabic",
     skip: "Skip to content",
     tools: "Financial tools",
+    roiHint: "Gross and net yield, and the payback period",
+    mortgageHint: "Monthly payment and Saudi bank rate comparison",
   },
   common: {
     viewDetails: "View details",
@@ -160,12 +164,21 @@ const en: Dictionary = {
     budget: "Budget",
     anyLocation: "All cities",
     anyType: "All types",
-    anyPurpose: "Residential or investment",
+    anyPurpose: "Any purpose",
     anyMethod: "Cash or financing",
     anyBudget: "Any budget",
     submit: "Search properties",
+    eyebrow: "Property · Projects · Financing · Investment",
+    browse: "Browse properties",
+    featuredLabel: "Featured project",
   },
   home: {
+    projectsEyebrow: "Developments",
+    propertiesEyebrow: "Available homes",
+    servicesEyebrow: "Our services",
+    toolsEyebrow: "Financial tools",
+    aboutEyebrow: "About us",
+    consultEyebrow: "Consultation",
     projectsTitle: "Our projects",
     projectsIntro: "Residential communities we develop and market to clear design and delivery standards.",
     allProjects: "All projects",
@@ -222,6 +235,7 @@ const en: Dictionary = {
     mapLinkOnly: "The location is pinned on Google Maps. Open the link for the map and directions.",
     related: "Similar properties",
     partOfProject: "Part of",
+    projectChip: "Project",
     landArea: "Land area",
     builtArea: "Built area",
     floor: "Floor",

@@ -6,6 +6,7 @@ import { calculateRoi, type RoiInput } from "@/lib/finance/roi";
 import type { RateKind } from "@/lib/catalog";
 import { currencyLabel, formatNumber, formatPercent, formatPrice, parseNumber } from "@/lib/format";
 import { cn } from "@/lib/cn";
+import { buttonClasses } from "@/components/ui/button";
 import { Field, Select } from "@/components/ui/field";
 import { NumberInput } from "@/components/ui/number-input";
 import { LeadForm } from "@/components/site/lead-form";
@@ -93,9 +94,9 @@ export function RoiCalculator({ initial, costPercent, banks, defaultTerm, maxTer
   const scale = Math.max(input.annualRent, res.vacancyLoss + res.operatingExpenses + debt, 1);
   const segments = [
     { key: "vacancy", label: r.vacancyLoss, value: res.vacancyLoss, cls: "bg-champagne" },
-    { key: "opex", label: r.opex, value: res.operatingExpenses, cls: "bg-bronze" },
+    { key: "opex", label: r.opex, value: res.operatingExpenses, cls: "bg-gold" },
     ...(res.financing ? [{ key: "debt", label: r.debtService, value: debt, cls: "bg-ink-2" }] : []),
-    { key: "net", label: res.financing ? r.cashFlow : r.netIncome, value: Math.max(0, remainder), cls: "bg-forest" },
+    { key: "net", label: res.financing ? r.cashFlow : r.netIncome, value: Math.max(0, remainder), cls: "bg-burgundy" },
   ];
 
   const leadDetails = {
@@ -153,7 +154,7 @@ export function RoiCalculator({ initial, costPercent, banks, defaultTerm, maxTer
               <label className="mt-3 flex items-center gap-2.5 text-sm text-ink-2">
                 <input
                   type="checkbox"
-                  className="h-4 w-4 accent-forest"
+                  className="h-4 w-4 accent-burgundy"
                   checked={autoCosts}
                   onChange={(e) => {
                     setAutoCosts(e.target.checked);
@@ -170,7 +171,7 @@ export function RoiCalculator({ initial, costPercent, banks, defaultTerm, maxTer
           <label className="flex items-center justify-between gap-4">
             <span className="text-xl font-medium">{r.financingToggle}</span>
             <input type="checkbox" role="switch" aria-checked={financed} checked={financed} onChange={(e) => setFinanced(e.target.checked)} className="peer sr-only" />
-            <span aria-hidden className={cn("relative h-7 w-12 shrink-0 rounded-full transition-colors peer-focus-visible:outline-2 peer-focus-visible:outline-bronze", financed ? "bg-forest" : "bg-line-strong")}>
+            <span aria-hidden className={cn("relative h-7 w-12 shrink-0 rounded-full transition-colors peer-focus-visible:outline-2 peer-focus-visible:outline-gold-deep", financed ? "bg-burgundy" : "bg-line-strong")}>
               <span className={cn("absolute top-1 h-5 w-5 rounded-full bg-ivory transition-[inset-inline-start] duration-200", financed ? "start-6" : "start-1")} />
             </span>
           </label>
@@ -244,7 +245,7 @@ export function RoiCalculator({ initial, costPercent, banks, defaultTerm, maxTer
             ))}
           </dl>
           <p className="mt-6 flex gap-3 bg-paper-2/70 p-4 text-sm leading-relaxed text-ink-2">
-            <Info className="mt-0.5 h-4 w-4 shrink-0 text-bronze" aria-hidden />
+            <Info className="mt-0.5 h-4 w-4 shrink-0 text-gold-deep" aria-hidden />
             {r.disclaimer}
           </p>
         </section>
@@ -252,23 +253,23 @@ export function RoiCalculator({ initial, costPercent, banks, defaultTerm, maxTer
 
       {/* Results */}
       <aside className="lg:sticky lg:top-28 lg:self-start" aria-labelledby="roi-results">
-        <div className="bg-forest p-6 text-ivory md:p-8" aria-live="polite">
-          <h2 id="roi-results" className="text-2xl text-ivory">{r.resultsTitle}</h2>
+        <div className="bg-burgundy p-6 text-cream md:p-8" aria-live="polite">
+          <h2 id="roi-results" className="text-2xl text-cream">{r.resultsTitle}</h2>
           {!ready ? (
-            <p className="mt-6 text-ivory/75">{r.emptyState}</p>
+            <p className="mt-6 text-cream/75">{r.emptyState}</p>
           ) : (
             <>
-              <dl className="mt-6 grid grid-cols-2 gap-px bg-ivory/15">
-                <div className="flex flex-col bg-forest py-4 pe-4">
-                  <dt className="text-sm text-ivory/70">{r.netYield}</dt>
-                  <dd className={cn("num order-first font-display text-4xl", res.netYieldPercent < 0 ? "text-[#f0b4a8]" : "text-champagne")}>{pct(res.netYieldPercent)}</dd>
+              <dl className="mt-6 grid grid-cols-2 gap-px bg-cream/15">
+                <div className="flex flex-col bg-burgundy py-4 pe-4">
+                  <dt className="text-sm text-cream/70">{r.netYield}</dt>
+                  <dd className={cn("num order-first font-display text-4xl", res.netYieldPercent < 0 ? "text-[#f0b4a8]" : "text-gold")}>{pct(res.netYieldPercent)}</dd>
                 </div>
-                <div className="flex flex-col bg-forest py-4 ps-4">
-                  <dt className="text-sm text-ivory/70">{r.grossYield}</dt>
-                  <dd className="num order-first font-display text-4xl text-ivory">{pct(res.grossYieldPercent)}</dd>
+                <div className="flex flex-col bg-burgundy py-4 ps-4">
+                  <dt className="text-sm text-cream/70">{r.grossYield}</dt>
+                  <dd className="num order-first font-display text-4xl text-cream">{pct(res.grossYieldPercent)}</dd>
                 </div>
               </dl>
-              <dl className="mt-4 divide-y divide-ivory/12 text-[0.95rem]">
+              <dl className="mt-4 divide-y divide-cream/12 text-[0.95rem]">
                 {[
                   [r.noi, P(res.netOperatingIncome)],
                   [r.opex, P(res.operatingExpenses)],
@@ -276,20 +277,20 @@ export function RoiCalculator({ initial, costPercent, banks, defaultTerm, maxTer
                   [r.payback, res.paybackYears ? r.yearsUnit(formatNumber(res.paybackYears, locale, 1)) : r.noPayback],
                 ].map(([k, v]) => (
                   <div key={k} className="flex items-center justify-between gap-4 py-3">
-                    <dt className="text-ivory/75">{k}</dt>
+                    <dt className="text-cream/75">{k}</dt>
                     <dd className="num font-medium">{v}</dd>
                   </div>
                 ))}
               </dl>
               {res.financing ? (
-                <div className="mt-4 border-t border-ivory/25 pt-4">
+                <div className="mt-4 border-t border-cream/25 pt-4">
                   <div className="flex items-baseline justify-between gap-4">
-                    <span className="text-ivory/75">{r.cashOnCash}</span>
-                    <span className={cn("num font-display text-3xl", (res.financing.cashOnCashPercent ?? 0) < 0 ? "text-[#f0b4a8]" : "text-champagne")}>
+                    <span className="text-cream/75">{r.cashOnCash}</span>
+                    <span className={cn("num font-display text-3xl", (res.financing.cashOnCashPercent ?? 0) < 0 ? "text-[#f0b4a8]" : "text-gold")}>
                       {res.financing.cashOnCashPercent != null ? pct(res.financing.cashOnCashPercent) : "—"}
                     </span>
                   </div>
-                  <dl className="mt-2 divide-y divide-ivory/12 text-[0.95rem]">
+                  <dl className="mt-2 divide-y divide-cream/12 text-[0.95rem]">
                     {[
                       [r.monthlyInstallment, P(res.financing.monthlyInstallment)],
                       [r.debtService, P(res.financing.annualDebtService)],
@@ -298,14 +299,14 @@ export function RoiCalculator({ initial, costPercent, banks, defaultTerm, maxTer
                       [r.cashInvested, P(res.financing.cashInvested)],
                     ].map(([k, v]) => (
                       <div key={k} className="flex items-center justify-between gap-4 py-2.5">
-                        <dt className="text-ivory/75">{k}</dt>
+                        <dt className="text-cream/75">{k}</dt>
                         <dd className="num font-medium">{v}</dd>
                       </div>
                     ))}
                   </dl>
                 </div>
               ) : financed ? (
-                <p className="mt-4 border-t border-ivory/25 pt-4 text-sm text-ivory/75">{t.mortgage.validation.rate}</p>
+                <p className="mt-4 border-t border-cream/25 pt-4 text-sm text-cream/75">{t.mortgage.validation.rate}</p>
               ) : null}
             </>
           )}
@@ -336,7 +337,7 @@ export function RoiCalculator({ initial, costPercent, banks, defaultTerm, maxTer
         <div className="mt-6">
           <p className="font-display text-xl">{r.cta}</p>
           <p className="mt-1 text-sm text-muted">{r.ctaBody}</p>
-          <a href="#roi-consultation" className="mt-4 inline-flex h-11 items-center bg-bronze px-5 text-ivory hover:bg-[#8a693d]">
+          <a href="#roi-consultation" className={cn(buttonClasses("primary"), "mt-4")}>
             {r.cta}
           </a>
         </div>

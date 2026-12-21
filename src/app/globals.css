@@ -1,43 +1,61 @@
 @import "tailwindcss";
 
-/* ركائز design tokens ---------------------------------------------------- */
+/* ركائز الإنجاز المتقدمة العقارية — design tokens ------------------------------ */
 @theme {
-  --color-paper: #f6f2ea;
-  --color-paper-2: #eee7da;
-  --color-paper-3: #e2d8c6;
-  --color-ivory: #fbf9f4;
-  --color-ink: #17201c;
-  --color-ink-2: #2c3631;
-  --color-muted: #66706a;
-  --color-forest: #1d3a31;
-  --color-forest-2: #27493f;
-  --color-forest-3: #12261f;
-  --color-bronze: #9b7746;
-  --color-bronze-2: #b8955f;
-  --color-champagne: #d8c39b;
-  --color-line: rgb(23 32 28 / 0.12);
-  --color-line-strong: rgb(23 32 28 / 0.22);
+  /* Brand board: burgundy #58111A, gold #C5A059, cream #FBF9F5, charcoal #333A42 */
+  --color-burgundy: #58111a;
+  --color-burgundy-2: #6d1a25; /* hover on burgundy surfaces */
+  --color-burgundy-3: #440d14; /* pressed */
+  --color-burgundy-4: #2f0910; /* deepest surfaces: footer, overlays */
+  --color-gold: #c5a059; /* decorative gold; text on dark surfaces */
+  --color-gold-2: #dcc28c; /* light gold for highlights on dark */
+  --color-gold-deep: #84632a; /* gold text and icons on light surfaces (WCAG AA) */
+  --color-champagne: #ede2cb; /* pale gold tint */
+  --color-cream: #fbf9f5;
+
+  --color-paper: #fbf9f5; /* page background */
+  --color-paper-2: #f4efe6; /* alternate bands */
+  --color-paper-3: #e8e0d2;
+  --color-ivory: #ffffff; /* cards, inputs, panels */
+  --color-ink: #333a42; /* charcoal: headings and main text */
+  --color-ink-2: #474e57;
+  --color-muted: #656a72;
+  --color-line: rgb(51 58 66 / 0.12);
+  --color-line-strong: rgb(51 58 66 / 0.24);
   --color-success: #2f6b4f;
-  --color-warning: #9a6a12;
-  --color-danger: #a2352b;
+  --color-warning: #8f6410;
+  --color-danger: #b3261e;
 
   --font-sans: var(--font-plex), "IBM Plex Sans Arabic", system-ui, sans-serif;
-  --font-display: var(--font-kufi), var(--font-plex), system-ui, sans-serif;
+  --font-display: var(--font-cairo), var(--font-plex), system-ui, sans-serif;
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
-  --container-site: 82rem;
+  --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
+  --container-site: 84rem;
+
+  --shadow-card: 0 1px 2px rgb(51 58 66 / 0.04), 0 8px 24px -12px rgb(51 58 66 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(51 58 66 / 0.04), 0 24px 48px -24px rgb(88 17 26 / 0.28);
+  --shadow-panel: 0 30px 60px -30px rgb(47 9 16 / 0.45);
 }
 
 @layer base {
+  :root {
+    --rk-focus: var(--color-burgundy);
+  }
   html {
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
     scroll-behavior: smooth;
   }
   @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    *, *::before, *::after {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
       animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
     }
   }
@@ -48,31 +66,70 @@
     font-size: 1rem;
     line-height: 1.75;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
-  h1, h2, h3, h4 {
+  h1,
+  h2,
+  h3,
+  h4 {
     font-family: var(--font-display);
-    font-weight: 500;
-    line-height: 1.25;
+    font-weight: 600;
+    line-height: 1.3;
     color: var(--color-ink);
     text-wrap: balance;
   }
-  [lang="en"] h1, [lang="en"] h2, [lang="en"] h3 { letter-spacing: -0.01em; }
-  p { text-wrap: pretty; }
-  ::selection { background: var(--color-champagne); color: var(--color-ink); }
-  :focus-visible {
-    outline: 2px solid var(--color-bronze);
-    outline-offset: 2px;
+  [lang="en"] h1,
+  [lang="en"] h2,
+  [lang="en"] h3 {
+    letter-spacing: -0.015em;
   }
-  input, select, textarea, button { font: inherit; }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--color-champagne);
+    color: var(--color-burgundy-3);
+  }
+  :focus-visible {
+    outline: 2px solid var(--rk-focus);
+    outline-offset: 3px;
+  }
+  /* Dark surfaces switch the focus ring to gold so it stays visible. */
+  .bg-burgundy,
+  .bg-burgundy-2,
+  .bg-burgundy-3,
+  .bg-burgundy-4,
+  .bg-ink,
+  .on-dark {
+    --rk-focus: var(--color-gold);
+  }
+  input,
+  select,
+  textarea,
+  button {
+    font: inherit;
+  }
   /* Numbers inside inputs stay left-to-right for editing, even in RTL. */
-  input[inputmode="decimal"], input[inputmode="numeric"], input[type="tel"], input[type="email"] {
+  input[inputmode="decimal"],
+  input[inputmode="numeric"],
+  input[type="tel"],
+  input[type="email"] {
     direction: ltr;
   }
-  [dir="rtl"] input[inputmode="decimal"], [dir="rtl"] input[inputmode="numeric"], [dir="rtl"] input[type="tel"] {
+  [dir="rtl"] input[inputmode="decimal"],
+  [dir="rtl"] input[inputmode="numeric"],
+  [dir="rtl"] input[type="tel"] {
     text-align: right;
   }
-  summary { cursor: pointer; }
-  summary::-webkit-details-marker { display: none; }
+  summary {
+    cursor: pointer;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  img {
+    -webkit-user-drag: none;
+  }
 }
 
 @layer components {
@@ -82,14 +139,75 @@
     margin-inline: auto;
     padding-inline: 1.25rem;
   }
-  @media (min-width: 768px) { .container-site { padding-inline: 2rem; } }
+  @media (min-width: 768px) {
+    .container-site {
+      padding-inline: 2rem;
+    }
+  }
+  @media (min-width: 1280px) {
+    .container-site {
+      padding-inline: 2.5rem;
+    }
+  }
 
-  .prose-rk { color: var(--color-ink-2); line-height: 1.95; }
-  .prose-rk p + p { margin-top: 1.1em; }
+  .prose-rk {
+    color: var(--color-ink-2);
+    line-height: 1.95;
+  }
+  .prose-rk p + p {
+    margin-top: 1.1em;
+  }
 
-  .num { font-variant-numeric: tabular-nums; }
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
 
-  .rule { height: 1px; background: var(--color-line); }
+  .rule {
+    height: 1px;
+    background: var(--color-line);
+  }
+
+  /* Small label above a heading, led by the gold hairline of the logo lockup. */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--color-gold-deep);
+  }
+  .eyebrow::before {
+    content: "";
+    width: 2.25rem;
+    height: 1px;
+    background: linear-gradient(to left, var(--color-gold), color-mix(in oklab, var(--color-gold) 30%, transparent));
+    flex-shrink: 0;
+  }
+  [dir="ltr"] .eyebrow::before {
+    background: linear-gradient(to right, var(--color-gold), color-mix(in oklab, var(--color-gold) 30%, transparent));
+  }
+  [lang="en"] .eyebrow {
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-size: 0.72rem;
+  }
+  .on-dark .eyebrow,
+  .eyebrow.on-dark {
+    color: var(--color-gold);
+  }
+
+  /* Gold hairline that fades out at both ends, as under the wordmark. */
+  .rule-gold {
+    height: 1px;
+    background: linear-gradient(
+      to right,
+      transparent,
+      var(--color-gold) 18%,
+      var(--color-gold) 82%,
+      transparent
+    );
+  }
 
   .field-input {
     width: 100%;
@@ -99,55 +217,248 @@
     border-radius: 2px;
     padding: 0.625rem 0.875rem;
     color: var(--color-ink);
-    transition: border-color 150ms, box-shadow 150ms;
+    transition:
+      border-color 180ms var(--ease-out-soft),
+      box-shadow 180ms var(--ease-out-soft);
   }
-  .field-input::placeholder { color: color-mix(in oklab, var(--color-muted) 70%, transparent); }
-  .field-input:hover { border-color: color-mix(in oklab, var(--color-ink) 35%, transparent); }
-  .field-input:focus { outline: none; border-color: var(--color-forest); box-shadow: 0 0 0 3px rgb(29 58 49 / 0.12); }
-  .field-input[aria-invalid="true"] { border-color: var(--color-danger); }
-  .field-input:disabled { opacity: 0.6; cursor: not-allowed; }
+  .field-input::placeholder {
+    color: color-mix(in oklab, var(--color-muted) 70%, transparent);
+  }
+  .field-input:hover {
+    border-color: color-mix(in oklab, var(--color-ink) 38%, transparent);
+  }
+  .field-input:focus {
+    outline: none;
+    border-color: var(--color-burgundy);
+    box-shadow: 0 0 0 3px rgb(88 17 26 / 0.12);
+  }
+  .field-input[aria-invalid="true"] {
+    border-color: var(--color-danger);
+  }
+  .field-input:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
   select.field-input {
     appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath stroke='%2366706a' stroke-width='1.5' d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath stroke='%23656a72' stroke-width='1.5' d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: left 0.9rem center;
     padding-left: 2.25rem;
   }
-  [dir="ltr"] select.field-input { background-position: right 0.9rem center; padding-left: 0.875rem; padding-right: 2.25rem; }
+  [dir="ltr"] select.field-input {
+    background-position: right 0.9rem center;
+    padding-left: 0.875rem;
+    padding-right: 2.25rem;
+  }
 
   /* Borderless select used inside composite panels (hero search). */
   .select-bare {
     appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath stroke='%239b7746' stroke-width='1.5' d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath stroke='%2384632a' stroke-width='1.5' d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: left 0 center;
     padding-left: 1.25rem;
     cursor: pointer;
   }
-  [dir="ltr"] .select-bare { background-position: right 0 center; padding-left: 0; padding-right: 1.25rem; }
+  [dir="ltr"] .select-bare {
+    background-position: right 0 center;
+    padding-left: 0;
+    padding-right: 1.25rem;
+  }
 
-  .img-zoom { transition: transform 900ms var(--ease-out-soft); }
-  .group:hover .img-zoom { transform: scale(1.035); }
+  .img-zoom {
+    transition:
+      transform 1100ms var(--ease-out-soft),
+      filter 600ms var(--ease-out-soft);
+  }
+  .group:hover .img-zoom {
+    transform: scale(1.04);
+  }
 
   .link-underline {
     background-image: linear-gradient(currentColor, currentColor);
     background-size: 0% 1px;
     background-repeat: no-repeat;
     background-position: 100% 100%;
-    transition: background-size 300ms var(--ease-out-soft);
+    transition: background-size 350ms var(--ease-out-soft);
   }
-  [dir="ltr"] .link-underline { background-position: 0 100%; }
-  .link-underline:hover { background-size: 100% 1px; }
+  [dir="ltr"] .link-underline {
+    background-position: 0 100%;
+  }
+  .link-underline:hover {
+    background-size: 100% 1px;
+  }
 
-  .scrollbar-none { scrollbar-width: none; }
-  .scrollbar-none::-webkit-scrollbar { display: none; }
+  /* Card that lifts gently on hover, with a gold line drawn along its base.
+     The hairline frame lives in the same box-shadow (a ring utility would
+     override it, since utilities sit in a later layer). */
+  .card-lift {
+    position: relative;
+    box-shadow:
+      0 0 0 1px var(--color-line),
+      var(--shadow-card);
+    /* `translate`, not `transform`: a scroll-reveal animation on the same card
+       holds `transform` and would cancel the lift. */
+    transition:
+      box-shadow 500ms var(--ease-out-soft),
+      translate 500ms var(--ease-out-soft);
+  }
+  .card-lift::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 2px;
+    background: var(--color-gold);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 600ms var(--ease-out-soft);
+    pointer-events: none;
+  }
+  [dir="ltr"] .card-lift::after {
+    transform-origin: left;
+  }
+  @media (hover: hover) {
+    .card-lift:hover {
+      box-shadow:
+        0 0 0 1px var(--color-line-strong),
+        var(--shadow-lift);
+      translate: 0 -3px;
+    }
+    .card-lift:hover::after {
+      transform: scaleX(1);
+    }
+  }
+
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
 }
 
+/* Motion ------------------------------------------------------------------- */
 @keyframes rk-fade-up {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
-.animate-fade-up { animation: rk-fade-up 700ms var(--ease-out-soft) both; }
+@keyframes rk-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes rk-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes rk-unveil {
+  from {
+    clip-path: inset(0 0 100% 0);
+    transform: scale(1.06);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    transform: none;
+  }
+}
+@keyframes rk-draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.animate-fade-up {
+  animation: rk-fade-up 900ms var(--ease-out-soft) both;
+}
+.animate-fade {
+  animation: rk-fade 1200ms var(--ease-out-soft) both;
+}
+.animate-unveil {
+  animation: rk-unveil 1400ms var(--ease-out-soft) both;
+}
+.animate-draw {
+  animation: rk-draw 1100ms var(--ease-out-soft) both;
+}
+.delay-1 {
+  animation-delay: 120ms;
+}
+.delay-2 {
+  animation-delay: 240ms;
+}
+.delay-3 {
+  animation-delay: 360ms;
+}
+.delay-4 {
+  animation-delay: 480ms;
+}
+
+/* Reveal on scroll, driven by the scroll position itself (no JavaScript). Browsers
+   without scroll-driven animations simply show the content. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: rk-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+    .reveal-fade {
+      animation: rk-fade linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+    .reveal-children > * {
+      animation: rk-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+}
+
+/* Printed pages never wait for a scroll position. */
+@media print {
+  .reveal,
+  .reveal-fade,
+  .reveal-children > * {
+    animation: none !important;
+  }
+}
+
+/* Page navigations crossfade softly; the header stays put. */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 260ms;
+  animation-timing-function: var(--ease-out-soft);
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}
 
 /* Admin dashboard tables */
 @layer components {
@@ -166,6 +477,10 @@
     border-bottom: 1px solid var(--color-line);
     vertical-align: middle;
   }
-  .admin-table tbody tr:last-child td { border-bottom: 0; }
-  .admin-table tbody tr:hover td { background: color-mix(in oklab, var(--color-paper) 55%, transparent); }
+  .admin-table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+  .admin-table tbody tr:hover td {
+    background: color-mix(in oklab, var(--color-paper-2) 60%, transparent);
+  }
 }

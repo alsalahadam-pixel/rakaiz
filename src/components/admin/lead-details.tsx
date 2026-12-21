@@ -72,7 +72,7 @@ export function LeadDetails({ details }: { details: Record<string, unknown> }) {
       {flat.length ? <Dl rows={flat} /> : null}
       {groups.map(([key, obj]) => (
         <div key={key}>
-          <p className="mb-2 text-xs font-semibold text-bronze">{LABELS[key] ?? key}</p>
+          <p className="mb-2 text-xs font-semibold text-gold-deep">{LABELS[key] ?? key}</p>
           <Dl rows={Object.entries(obj)} />
         </div>
       ))}

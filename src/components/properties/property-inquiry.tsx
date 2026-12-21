@@ -60,7 +60,7 @@ export function InquiryTabs({
             onClick={() => setMode(key)}
             className={cn(
               "-mb-px border-b-2 px-4 py-3 text-[0.95rem] transition-colors",
-              mode === key ? "border-forest text-forest" : "border-transparent text-muted hover:text-ink",
+              mode === key ? "border-burgundy text-burgundy" : "border-transparent text-muted hover:text-ink",
             )}
           >
             {label}

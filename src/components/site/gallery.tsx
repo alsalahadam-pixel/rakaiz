@@ -74,7 +74,7 @@ export function Gallery({ images, title }: { images: GalleryImage[]; title: stri
         ) : null}
       </div>
       {count > 1 ? (
-        <button type="button" onClick={() => open(0)} className="mt-3 inline-flex items-center gap-2 text-sm text-forest hover:underline">
+        <button type="button" onClick={() => open(0)} className="mt-3 inline-flex items-center gap-2 text-sm text-burgundy hover:underline">
           <Images className="h-4 w-4" aria-hidden />
           <span>
             {t.common.openGallery} <span className="num">({formatNumber(count, locale)})</span>
@@ -85,15 +85,15 @@ export function Gallery({ images, title }: { images: GalleryImage[]; title: stri
       <dialog
         ref={dialogRef}
         aria-label={t.common.gallery}
-        className="m-0 h-dvh max-h-none w-screen max-w-none bg-ink/96 p-0 text-ivory backdrop:bg-ink/80"
+        className="m-0 h-dvh max-h-none w-screen max-w-none bg-ink/96 p-0 text-cream backdrop:bg-ink/80"
         onClick={(e) => e.target === dialogRef.current && dialogRef.current?.close()}
       >
         <div className="flex h-full flex-col">
           <div className="flex items-center justify-between px-4 py-3 md:px-8">
-            <p className="num text-sm text-ivory/70">
+            <p className="num text-sm text-cream/70">
               {formatNumber(index + 1, locale)} / {formatNumber(count, locale)}
             </p>
-            <button type="button" onClick={() => dialogRef.current?.close()} className="inline-flex h-11 w-11 items-center justify-center hover:bg-ivory/10" aria-label={t.common.close}>
+            <button type="button" onClick={() => dialogRef.current?.close()} className="inline-flex h-11 w-11 items-center justify-center hover:bg-cream/10" aria-label={t.common.close}>
               <X className="h-6 w-6" />
             </button>
           </div>
@@ -110,7 +110,7 @@ export function Gallery({ images, title }: { images: GalleryImage[]; title: stri
               </>
             ) : null}
           </div>
-          {images[index].alt ? <p className="px-4 py-4 text-center text-sm text-ivory/70">{images[index].alt}</p> : <div className="h-6" />}
+          {images[index].alt ? <p className="px-4 py-4 text-center text-sm text-cream/70">{images[index].alt}</p> : <div className="h-6" />}
         </div>
       </dialog>
     </div>

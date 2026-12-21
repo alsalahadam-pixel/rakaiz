@@ -61,8 +61,8 @@ async function LeadContent({ params }: PageProps<"/admin/leads/[id]">) {
     ["قيمة العقار", lead.property_value != null ? formatPrice(lead.property_value, "ar") : null],
     ["مبلغ التمويل", lead.financing_amount != null ? formatPrice(lead.financing_amount, "ar") : null],
     ["البنك المفضل", lead.bank_name],
-    ["العقار", lead.property_title ? <Link key="p" href={`/admin/properties/${lead.property_slug}`} className="text-bronze underline">{lead.property_title}</Link> : null],
-    ["المشروع", lead.project_name ? <Link key="pj" href={`/admin/projects/${lead.project_slug}`} className="text-bronze underline">{lead.project_name}</Link> : null],
+    ["العقار", lead.property_title ? <Link key="p" href={`/admin/properties/${lead.property_slug}`} className="text-gold-deep underline">{lead.property_title}</Link> : null],
+    ["المشروع", lead.project_name ? <Link key="pj" href={`/admin/projects/${lead.project_slug}`} className="text-gold-deep underline">{lead.project_name}</Link> : null],
     ["الخدمة", lead.service_title],
     ["الموافقة على التواصل", lead.consent ? "نعم" : "لا"],
     ["لغة الموقع", lead.locale === "en" ? "الإنجليزية" : "العربية"],
@@ -96,7 +96,7 @@ async function LeadContent({ params }: PageProps<"/admin/leads/[id]">) {
               ) : null}
             </div>
             {lead.message ? (
-              <blockquote className="mt-5 whitespace-pre-line border-s-2 border-champagne bg-paper/60 px-4 py-3 text-sm leading-relaxed">{lead.message}</blockquote>
+              <blockquote className="mt-5 whitespace-pre-line border-s-2 border-gold bg-paper/60 px-4 py-3 text-sm leading-relaxed">{lead.message}</blockquote>
             ) : null}
           </Panel>
 
@@ -124,12 +124,12 @@ async function LeadContent({ params }: PageProps<"/admin/leads/[id]">) {
               {notes.length === 0 ? <li className="text-sm text-muted">لا توجد ملاحظات بعد.</li> : null}
               {notes.map((n) => (
                 <li key={n.id} className="relative ps-5">
-                  <span className={cn("absolute start-0 top-2 size-2 rounded-full", n.kind === "status_change" ? "bg-line-strong" : n.kind === "follow_up" ? "bg-bronze" : "bg-forest")} aria-hidden />
+                  <span className={cn("absolute start-0 top-2 size-2 rounded-full", n.kind === "status_change" ? "bg-line-strong" : n.kind === "follow_up" ? "bg-gold" : "bg-burgundy")} aria-hidden />
                   <p className="text-xs text-muted">
                     <span className="font-medium text-ink-2">{NOTE_KIND_LABEL[n.kind]}</span> · {n.author ?? "—"} · {formatDate(n.created_at, "ar", true)}
                   </p>
                   <p className="mt-1 whitespace-pre-line text-sm">{n.body}</p>
-                  {n.follow_up_at ? <p className="mt-1 text-xs text-bronze">موعد المتابعة: {formatDate(n.follow_up_at, "ar", true)}</p> : null}
+                  {n.follow_up_at ? <p className="mt-1 text-xs text-gold-deep">موعد المتابعة: {formatDate(n.follow_up_at, "ar", true)}</p> : null}
                 </li>
               ))}
             </ol>
@@ -152,7 +152,7 @@ async function LeadContent({ params }: PageProps<"/admin/leads/[id]">) {
           <Panel title="المتابعة القادمة">
             {lead.next_follow_up_at ? (
               <div className="flex items-start gap-3">
-                <AlarmClock className={cn("mt-0.5 size-5", overdue ? "text-danger" : "text-bronze")} aria-hidden />
+                <AlarmClock className={cn("mt-0.5 size-5", overdue ? "text-danger" : "text-gold-deep")} aria-hidden />
                 <div className="flex-1">
                   <p className={cn("text-sm font-medium", overdue ? "text-danger" : "")}>{formatDate(lead.next_follow_up_at, "ar", true)}</p>
                   {overdue ? <p className="text-xs text-danger">متأخرة</p> : null}

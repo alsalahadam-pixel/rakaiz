@@ -19,30 +19,30 @@ export default async function PanelLayout({ children }: LayoutProps<"/admin">) {
 
   const brand = (
     <Link href="/admin" className="flex items-center gap-3 px-3">
-      <LogoMark tone="light" className="h-8" />
+      <LogoMark variant="reverse" className="h-11" />
       <span className="leading-tight">
-        <span className="block font-display text-lg text-ivory">ركائز</span>
-        <span className="block text-[0.7rem] tracking-wide text-champagne/80">لوحة التحكم</span>
+        <span className="block font-display text-lg font-bold text-cream">الإنجاز المتقدمة</span>
+        <span className="mt-1 block text-[0.72rem] tracking-wide text-gold">لوحة التحكم</span>
       </span>
     </Link>
   );
 
   const footer = (
-    <div className="space-y-1 border-t border-ivory/10 pt-4 text-sm">
+    <div className="space-y-1 border-t border-cream/10 pt-4 text-sm">
       <div className="px-3 pb-2">
-        <p className="truncate text-ivory">{me.name}</p>
-        <p className="truncate text-xs text-ivory/55">
+        <p className="truncate text-cream">{me.name}</p>
+        <p className="truncate text-xs text-cream/55">
           {ROLE_LABEL[me.role]} · <span dir="ltr">{me.email}</span>
         </p>
       </div>
-      <Link href="/admin/account" className="flex items-center gap-3 rounded-[2px] px-3 py-2 text-ivory/70 hover:bg-ivory/5 hover:text-ivory">
+      <Link href="/admin/account" className="flex items-center gap-3 rounded-[2px] px-3 py-2 text-cream/70 hover:bg-cream/5 hover:text-cream">
         <UserRound className="size-4" strokeWidth={1.5} aria-hidden /> حسابي وكلمة المرور
       </Link>
-      <a href="/" target="_blank" rel="noopener" className="flex items-center gap-3 rounded-[2px] px-3 py-2 text-ivory/70 hover:bg-ivory/5 hover:text-ivory">
+      <a href="/" target="_blank" rel="noopener" className="flex items-center gap-3 rounded-[2px] px-3 py-2 text-cream/70 hover:bg-cream/5 hover:text-cream">
         <ExternalLink className="size-4" strokeWidth={1.5} aria-hidden /> عرض الموقع
       </a>
       <form action={logout}>
-        <button type="submit" className="flex w-full items-center gap-3 rounded-[2px] px-3 py-2 text-ivory/70 hover:bg-ivory/5 hover:text-ivory">
+        <button type="submit" className="flex w-full items-center gap-3 rounded-[2px] px-3 py-2 text-cream/70 hover:bg-cream/5 hover:text-cream">
           <LogOut className="size-4" strokeWidth={1.5} aria-hidden /> تسجيل الخروج
         </button>
       </form>
@@ -51,7 +51,7 @@ export default async function PanelLayout({ children }: LayoutProps<"/admin">) {
 
   return (
     <div className="lg:grid lg:min-h-dvh lg:grid-cols-[16rem_1fr]">
-      <aside className="sticky top-0 hidden h-dvh flex-col gap-8 overflow-y-auto bg-forest-3 px-3 py-6 lg:flex">
+      <aside className="sticky top-0 hidden h-dvh flex-col gap-8 overflow-y-auto bg-burgundy-3 px-3 py-6 lg:flex">
         {brand}
         <div className="flex-1">
           <AdminNav isAdmin={isAdmin} newLeads={newLeads} />
@@ -68,8 +68,8 @@ export default async function PanelLayout({ children }: LayoutProps<"/admin">) {
             </div>
           </MobileNav>
           <Link href="/admin" className="flex items-center gap-2">
-            <LogoMark className="h-7" />
-            <span className="font-display text-lg">ركائز</span>
+            <LogoMark className="h-8" />
+            <span className="font-display text-base font-bold text-burgundy">لوحة التحكم</span>
           </Link>
         </div>
         <main id="main" className="mx-auto max-w-[78rem] px-4 py-8 sm:px-8 sm:py-10">

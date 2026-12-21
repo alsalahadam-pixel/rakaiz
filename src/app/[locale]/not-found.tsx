@@ -9,7 +9,7 @@ export default async function NotFound() {
   return (
     <section className="container-site flex min-h-[60vh] flex-col items-center justify-center py-24 text-center">
       <LogoMark className="h-14 opacity-80" />
-      <p className="num mt-8 font-display text-6xl text-bronze">404</p>
+      <p className="num mt-8 font-display text-6xl text-gold-deep">404</p>
       <h1 className="mt-4 text-3xl md:text-4xl">{t.notFound.title}</h1>
       <p className="mt-4 max-w-md text-muted">{t.notFound.body}</p>
       <div className="mt-10 flex flex-wrap justify-center gap-3">

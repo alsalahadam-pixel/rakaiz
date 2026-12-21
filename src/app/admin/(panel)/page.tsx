@@ -81,14 +81,14 @@ async function OverviewPageContent({ searchParams }: PageProps<"/admin">) {
         {cards.map((c) => (
           <Link key={c.label} href={c.href} className="group bg-ivory p-5 transition-colors hover:bg-paper">
             <p className="text-sm text-muted">{c.label}</p>
-            <p className={`num mt-2 font-display text-4xl ${c.accent ? "text-bronze" : "text-ink"}`}>{n(c.value)}</p>
+            <p className={`num mt-2 font-display text-4xl ${c.accent ? "text-gold-deep" : "text-ink"}`}>{n(c.value)}</p>
             <p className={`mt-1 text-xs ${c.warn ? "text-danger" : "text-muted"}`}>{c.sub}</p>
           </Link>
         ))}
       </div>
 
       <div className="mt-8 grid gap-6 xl:grid-cols-[1.5fr_1fr]">
-        <Panel title="أحدث الطلبات" action={<Link href="/admin/leads" className="text-xs text-bronze hover:underline">الكل</Link>} padded={false}>
+        <Panel title="أحدث الطلبات" action={<Link href="/admin/leads" className="text-xs text-gold-deep hover:underline">الكل</Link>} padded={false}>
           {latest.rows.length === 0 ? (
             <p className="p-5 text-sm text-muted">لا توجد طلبات بعد.</p>
           ) : (
@@ -123,7 +123,7 @@ async function OverviewPageContent({ searchParams }: PageProps<"/admin">) {
                   return (
                     <li key={l.id}>
                       <Link href={`/admin/leads/${l.id}`} className="flex items-center gap-3 px-5 py-3 hover:bg-paper">
-                        <AlarmClock className={`size-4 shrink-0 ${overdue ? "text-danger" : "text-bronze"}`} aria-hidden />
+                        <AlarmClock className={`size-4 shrink-0 ${overdue ? "text-danger" : "text-gold-deep"}`} aria-hidden />
                         <span className="min-w-0 flex-1 truncate text-sm">{l.full_name}</span>
                         <span className={`text-xs ${overdue ? "text-danger" : "text-muted"}`}>{formatDate(l.next_follow_up_at, "ar", true)}</span>
                       </Link>
@@ -147,7 +147,7 @@ async function OverviewPageContent({ searchParams }: PageProps<"/admin">) {
                         <span className="num text-muted">{n(t.count)}</span>
                       </span>
                       <span className="mt-1 block h-1.5 bg-paper-2">
-                        <span className="block h-full bg-forest" style={{ width: `${(t.count / maxType) * 100}%` }} />
+                        <span className="block h-full bg-burgundy" style={{ width: `${(t.count / maxType) * 100}%` }} />
                       </span>
                     </Link>
                   </li>
@@ -174,7 +174,7 @@ async function OverviewPageContent({ searchParams }: PageProps<"/admin">) {
           </ol>
         )}
         <div className="border-t border-line px-5 py-3">
-          <Link href="/admin/leads" className="inline-flex items-center gap-1 text-xs text-bronze hover:underline">
+          <Link href="/admin/leads" className="inline-flex items-center gap-1 text-xs text-gold-deep hover:underline">
             إدارة الطلبات <ArrowLeft className="size-3 ltr:rotate-180" aria-hidden />
           </Link>
         </div>

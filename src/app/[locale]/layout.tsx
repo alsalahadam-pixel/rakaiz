@@ -16,7 +16,7 @@ export async function generateStaticParams() {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#f6f2ea",
+  themeColor: "#fbf9f5",
   width: "device-width",
   initialScale: 1,
 };
@@ -29,19 +29,26 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL(siteUrl()),
     title: { default: t.meta.title, template: `%s | ${t.meta.siteName}` },
     description: t.meta.description,
-    applicationName: t.meta.siteName,
+    applicationName: t.meta.companyName,
     alternates: {
       canonical: localePath(locale, "/"),
       languages: { ar: "/", en: "/en", "x-default": "/" },
     },
     openGraph: {
       type: "website",
-      siteName: t.meta.siteName,
+      siteName: t.meta.companyName,
       locale: locale === "ar" ? "ar_SA" : "en_US",
       title: t.meta.title,
       description: t.meta.description,
+      images: [{ url: `/images/brand/og-${locale}.jpg`, width: 1200, height: 630, alt: t.meta.ogAlt }],
     },
-    icons: { icon: "/icon.svg" },
+    twitter: {
+      card: "summary_large_image",
+      title: t.meta.title,
+      description: t.meta.description,
+      images: [`/images/brand/og-${locale}.jpg`],
+    },
+    icons: { icon: [{ url: "/icon.svg", type: "image/svg+xml" }, { url: "/favicon.ico", sizes: "48x48" }], apple: "/apple-icon.png" },
   };
 }
 

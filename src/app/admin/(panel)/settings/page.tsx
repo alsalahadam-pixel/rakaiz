@@ -53,7 +53,7 @@ async function SettingsContent({ searchParams }: PageProps<"/admin/settings">) {
             key={key}
             href={`/admin/settings?tab=${key}`}
             aria-current={tab === key ? "page" : undefined}
-            className={cn("-mb-px whitespace-nowrap border-b-2 px-4 py-2.5 text-sm", tab === key ? "border-forest font-medium text-ink" : "border-transparent text-muted hover:text-ink")}
+            className={cn("-mb-px whitespace-nowrap border-b-2 px-4 py-2.5 text-sm", tab === key ? "border-burgundy font-medium text-ink" : "border-transparent text-muted hover:text-ink")}
           >
             {label}
           </Link>

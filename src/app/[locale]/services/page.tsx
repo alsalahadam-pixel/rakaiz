@@ -43,11 +43,11 @@ export default async function ServicesPage() {
                     <SmartImage src={s.image_url ?? ""} alt="" fill preload={i < 3} sizes="(min-width: 1280px) 30vw, (min-width: 768px) 50vw, 100vw" className="img-zoom object-cover" />
                   </div>
                   <div className="mt-6 flex items-center gap-3">
-                    <ServiceIcon name={s.icon} className="h-6 w-6 text-bronze" />
-                    <h2 className="font-sans text-xl font-medium text-ink transition-colors group-hover:text-forest">{pick(s, "title", locale)}</h2>
+                    <ServiceIcon name={s.icon} className="h-6 w-6 text-gold-deep" />
+                    <h2 className="font-sans text-xl font-medium text-ink transition-colors group-hover:text-burgundy">{pick(s, "title", locale)}</h2>
                   </div>
                   <p className="mt-3 leading-relaxed text-muted">{pick(s, "summary", locale)}</p>
-                  <span className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-forest">
+                  <span className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-burgundy">
                     {t.common.learnMore}
                     <Arrow className="h-4 w-4 transition-transform duration-300 ltr:group-hover:translate-x-1 rtl:group-hover:-translate-x-1" aria-hidden />
                   </span>

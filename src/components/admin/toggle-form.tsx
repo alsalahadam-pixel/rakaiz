@@ -14,7 +14,7 @@ export function ToggleForm({ action, on, kind }: { action: () => Promise<void>; 
     <form action={action}>
       <PendingButton
         variant="ghost"
-        className={cn("!h-8 !px-2 text-xs", on ? (kind === "featured" ? "text-bronze" : "text-success") : "text-muted")}
+        className={cn("!h-8 !px-2 text-xs", on ? (kind === "featured" ? "text-gold-deep" : "text-success") : "text-muted")}
         title={labels[1]}
       >
         <Icon className={cn("size-3.5", kind === "featured" && on ? "fill-current" : "")} aria-hidden />

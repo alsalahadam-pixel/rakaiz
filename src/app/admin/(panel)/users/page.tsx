@@ -28,9 +28,9 @@ async function UsersContent() {
             title={
               <span className="flex flex-wrap items-center gap-2">
                 {u.name} <span className="text-xs font-normal text-muted" dir="ltr">{u.email}</span>
-                <Badge tone={u.role === "admin" ? "forest" : "neutral"}>{ROLE_LABEL[u.role]}</Badge>
+                <Badge tone={u.role === "admin" ? "burgundy" : "neutral"}>{ROLE_LABEL[u.role]}</Badge>
                 {!u.is_active ? <Badge tone="danger">معطّل</Badge> : null}
-                {u.id === me.id ? <Badge tone="bronze">أنت</Badge> : null}
+                {u.id === me.id ? <Badge tone="gold">أنت</Badge> : null}
               </span>
             }
             action={<span className="text-xs text-muted">آخر دخول: {formatDate(u.last_login_at, "ar", true)}</span>}

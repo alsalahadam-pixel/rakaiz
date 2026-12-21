@@ -253,13 +253,13 @@ function LeadFormInner({
               name="consent"
               value="on"
               required
-              className="mt-1 h-4 w-4 shrink-0 accent-forest"
+              className="mt-1 h-4 w-4 shrink-0 accent-burgundy"
               aria-invalid={!!fieldError("consent")}
               aria-describedby={fieldError("consent") ? `${id("consent")}-error` : undefined}
             />
             <span>
               {t.forms.consent}{" "}
-              <Link href={localePath(locale, "/privacy")} className="text-forest underline underline-offset-4" target="_blank">
+              <Link href={localePath(locale, "/privacy")} className="text-burgundy underline underline-offset-4" target="_blank">
                 {t.forms.privacyLink}
               </Link>
             </span>

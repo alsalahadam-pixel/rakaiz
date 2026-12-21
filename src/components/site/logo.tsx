@@ -1,55 +1,147 @@
 import { cn } from "@/lib/cn";
+import { BRAND, MARK_BASE, MARK_LIT, MARK_VIEWBOX } from "./logo-paths";
+
+export const COMPANY_NAME = {
+  ar: "ركائز الإنجاز المتقدمة العقارية",
+  en: "Raka'iz Al Injaz Al Mutaqaddima Real Estate",
+} as const;
+
+type MarkVariant = "color" | "reverse" | "mono" | "mono-gold";
 
 /**
- * ركائز mark: five pillars whose heights rise and fall into an arch, resting on a
- * bronze foundation slab — stability, support and an architectural reference to
- * the arcades of traditional Arabian buildings.
+ * The ركائز mark (square kufic). `color` for light backgrounds, `reverse` for burgundy
+ * or dark backgrounds, `mono` follows the current text colour.
  */
-export function LogoMark({ className, tone = "dark" }: { className?: string; tone?: "dark" | "light" }) {
-  const pillar = tone === "light" ? "#fbf9f4" : "#1d3a31";
+export function LogoMark({
+  variant = "color",
+  className,
+  title,
+}: {
+  variant?: MarkVariant;
+  className?: string;
+  title?: string;
+}) {
+  const base =
+    variant === "color" ? BRAND.burgundy : variant === "reverse" ? BRAND.cream : variant === "mono-gold" ? BRAND.gold : "currentColor";
+  const lit = variant === "color" || variant === "reverse" ? BRAND.gold : null;
   return (
-    <svg viewBox="0 0 44 40" className={cn("h-9 w-auto", className)} aria-hidden="true" focusable="false">
-      <rect x="4" y="19" width="5" height="13" fill={pillar} />
-      <rect x="12" y="13" width="5" height="19" fill={pillar} />
-      <rect x="20" y="8" width="4" height="24" fill={pillar} />
-      <rect x="27" y="13" width="5" height="19" fill={pillar} />
-      <rect x="35" y="19" width="5" height="13" fill={pillar} />
-      <rect x="2" y="34" width="40" height="3" fill="#b8955f" />
+    <svg
+      viewBox={MARK_VIEWBOX}
+      className={cn("h-12 w-auto shrink-0", className)}
+      role={title ? "img" : undefined}
+      aria-hidden={title ? undefined : true}
+      aria-label={title}
+      focusable="false"
+    >
+      <path fill={base} d={MARK_BASE} />
+      {lit ? <path fill={lit} d={MARK_LIT} /> : null}
     </svg>
   );
 }
 
+/** The gold hairline that flanks «العقارية» in the lockup, fading outwards. */
+function Hairline({ side }: { side: "start" | "end" }) {
+  return (
+    <span
+      aria-hidden
+      className={cn(
+        "h-px min-w-3 flex-1 from-gold to-transparent",
+        side === "start" ? "bg-linear-to-r rtl:bg-linear-to-l" : "bg-linear-to-l rtl:bg-linear-to-r",
+      )}
+    />
+  );
+}
+
+/**
+ * Horizontal lockup: the mark beside «الإنجاز المتقدمة / العقارية», as on the brand board.
+ * Read together they give the full name: ركائز الإنجاز المتقدمة العقارية.
+ */
 export function Logo({
   locale,
   tone = "dark",
+  size = "md",
+  showEnglish = false,
   className,
-  showSecondary = true,
 }: {
   locale: "ar" | "en";
   tone?: "dark" | "light";
+  size?: "sm" | "md" | "lg";
+  /** Arabic lockup only: add the English name line beneath, as on the board. */
+  showEnglish?: boolean;
   className?: string;
-  showSecondary?: boolean;
 }) {
-  const primary = locale === "ar" ? "ركائز" : "Raka'iz";
-  const secondary = locale === "ar" ? "Raka'iz" : "ركائز";
+  const onDark = tone === "light";
+  const ink = onDark ? "text-cream" : "text-burgundy";
+  const mark = size === "lg" ? "h-[4.6rem]" : size === "sm" ? "h-10" : "h-[3.1rem]";
+  const ar = locale === "ar";
+
   return (
-    <span className={cn("inline-flex items-center gap-3", className)}>
-      <LogoMark tone={tone} />
-      <span className="flex flex-col leading-none">
-        <span
-          className={cn(
-            "font-display text-[1.65rem] font-semibold leading-none",
-            tone === "light" ? "text-ivory" : "text-forest",
-            locale === "en" && "text-[1.45rem]",
-          )}
-        >
-          {primary}
-        </span>
-        {showSecondary ? (
-          <span className={cn("mt-1 text-[0.7rem] font-medium leading-none", tone === "light" ? "text-champagne" : "text-bronze")}>
-            {secondary}
-          </span>
-        ) : null}
+    <span className={cn("inline-flex items-center", size === "lg" ? "gap-4" : "gap-3", className)}>
+      <LogoMark variant={onDark ? "reverse" : "color"} className={mark} />
+      <span className="flex flex-col items-stretch">
+        {ar ? (
+          <>
+            <span
+              className={cn(
+                "font-display font-bold leading-[1.15] whitespace-nowrap",
+                ink,
+                size === "lg" ? "text-[1.95rem]" : size === "sm" ? "text-[1.12rem]" : "text-[1.32rem]",
+              )}
+            >
+              الإنجاز المتقدمة
+            </span>
+            <span className={cn("flex items-center gap-2", size === "lg" ? "mt-1" : "mt-0.5")}>
+              <Hairline side="end" />
+              <span
+                className={cn(
+                  "font-display font-semibold leading-none whitespace-nowrap",
+                  ink,
+                  size === "lg" ? "text-[1.02rem]" : size === "sm" ? "text-[0.68rem]" : "text-[0.76rem]",
+                )}
+              >
+                العقارية
+              </span>
+              <Hairline side="start" />
+            </span>
+            {showEnglish ? (
+              <span
+                dir="ltr"
+                lang="en"
+                className={cn(
+                  "mt-2 font-display text-[0.6rem] font-medium uppercase leading-none tracking-[0.16em] whitespace-nowrap",
+                  onDark ? "text-gold" : "text-gold-deep",
+                )}
+              >
+                Al Injaz Al Mutaqaddima Real Estate
+              </span>
+            ) : null}
+          </>
+        ) : (
+          <>
+            <span
+              className={cn(
+                "font-display font-bold uppercase leading-none tracking-[0.06em] whitespace-nowrap",
+                ink,
+                size === "lg" ? "text-[1.3rem]" : size === "sm" ? "text-[0.78rem]" : "text-[0.92rem]",
+              )}
+            >
+              Al Injaz Al Mutaqaddima
+            </span>
+            <span className={cn("flex items-center gap-2", size === "lg" ? "mt-2" : "mt-1.5")}>
+              <Hairline side="end" />
+              <span
+                className={cn(
+                  "font-display font-semibold uppercase leading-none tracking-[0.3em] whitespace-nowrap",
+                  ink,
+                  size === "lg" ? "text-[0.72rem]" : "text-[0.56rem]",
+                )}
+              >
+                Real Estate
+              </span>
+              <Hairline side="start" />
+            </span>
+          </>
+        )}
       </span>
     </span>
   );

@@ -23,10 +23,10 @@ export function WhatsAppButton({ number }: { number: string }) {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={t.whatsapp.label}
-      className="group fixed bottom-5 end-5 z-30 inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#1f8f5a] text-white shadow-[0_10px_30px_-10px_rgb(23_32_28/0.5)] transition-transform duration-200 hover:-translate-y-0.5 md:bottom-7 md:end-7"
+      className="group fixed bottom-5 end-5 z-30 inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#1f8f5a] text-white shadow-[0_12px_30px_-12px_rgb(31_143_90/0.55)] transition-transform duration-200 hover:-translate-y-0.5 md:bottom-7 md:end-7"
     >
       <WhatsAppIcon className="h-7 w-7" />
-      <span className="pointer-events-none absolute end-full me-3 hidden whitespace-nowrap bg-ink px-3 py-1.5 text-sm text-ivory opacity-0 transition-opacity duration-200 group-hover:opacity-100 md:block">
+      <span className="pointer-events-none absolute end-full me-3 hidden whitespace-nowrap bg-ink px-3 py-1.5 text-sm text-cream opacity-0 transition-opacity duration-200 group-hover:opacity-100 md:block">
         {t.whatsapp.label}
       </span>
     </a>

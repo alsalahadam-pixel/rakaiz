@@ -25,12 +25,22 @@ export function SmartImage({
         aria-label={alt}
         className={cn(
           "absolute inset-0 flex items-center justify-center",
-          fallbackTone === "dark" ? "bg-forest" : "bg-[linear-gradient(135deg,var(--color-paper-2),var(--color-paper-3))]",
+          fallbackTone === "dark" ? "bg-burgundy" : "bg-[linear-gradient(135deg,var(--color-paper-2),var(--color-paper-3))]",
           fallbackClassName,
         )}
       >
-        <div className="absolute inset-0 opacity-[0.35] [background-image:repeating-linear-gradient(90deg,transparent_0,transparent_22px,rgb(23_32_28/0.06)_22px,rgb(23_32_28/0.06)_23px)]" />
-        <LogoMark className="relative h-10 opacity-30" tone={fallbackTone === "dark" ? "light" : "dark"} />
+        <div
+          className={cn(
+            "absolute inset-0 opacity-40",
+            fallbackTone === "dark"
+              ? "[background-image:repeating-linear-gradient(90deg,transparent_0,transparent_22px,rgb(251_249_245/0.06)_22px,rgb(251_249_245/0.06)_23px)]"
+              : "[background-image:repeating-linear-gradient(90deg,transparent_0,transparent_22px,rgb(88_17_26/0.05)_22px,rgb(88_17_26/0.05)_23px)]",
+          )}
+        />
+        <LogoMark
+          variant="mono"
+          className={cn("relative h-12", fallbackTone === "dark" ? "text-gold/45" : "text-burgundy/20")}
+        />
       </div>
     );
   }

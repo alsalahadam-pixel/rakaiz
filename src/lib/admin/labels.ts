@@ -12,8 +12,8 @@ export const LEAD_STATUS_LABEL: Record<LeadStatus, string> = {
   closed: "مغلق",
 };
 
-export const LEAD_STATUS_TONE: Record<LeadStatus, "bronze" | "neutral" | "warning" | "success" | "forest"> = {
-  new: "bronze",
+export const LEAD_STATUS_TONE: Record<LeadStatus, "gold" | "neutral" | "warning" | "success" | "burgundy"> = {
+  new: "gold",
   contacted: "neutral",
   in_progress: "warning",
   completed: "success",

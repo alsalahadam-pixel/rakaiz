@@ -64,7 +64,7 @@ export function CheckboxField({ name, label, hint, defaultChecked, className }: 
   const id = useId();
   return (
     <div className={cn("flex items-start gap-3", className)}>
-      <input id={id} type="checkbox" name={name} defaultChecked={defaultChecked} className="mt-1 size-4 accent-forest" aria-describedby={hint ? `${id}-hint` : undefined} />
+      <input id={id} type="checkbox" name={name} defaultChecked={defaultChecked} className="mt-1 size-4 accent-burgundy" aria-describedby={hint ? `${id}-hint` : undefined} />
       <label htmlFor={id} className="text-sm">
         <span className="font-medium text-ink">{label}</span>
         {hint ? (
@@ -88,7 +88,7 @@ export function CheckboxGroup({
       <div className={cn("grid gap-x-6 gap-y-2.5", cols)}>
         {options.map((o) => (
           <label key={o.value} className="flex items-center gap-2.5 text-sm">
-            <input type="checkbox" name={name} value={o.value} defaultChecked={defaultValues.includes(o.value)} className="size-4 accent-forest" />
+            <input type="checkbox" name={name} value={o.value} defaultChecked={defaultValues.includes(o.value)} className="size-4 accent-burgundy" />
             {o.label}
           </label>
         ))}
@@ -146,7 +146,7 @@ export function FileField({
             </label>
           ) : null}
           {current && preview === "link" ? (
-            <a href={current} target="_blank" rel="noopener noreferrer" className="block truncate text-xs text-bronze underline" dir="ltr">
+            <a href={current} target="_blank" rel="noopener noreferrer" className="block truncate text-xs text-gold-deep underline" dir="ltr">
               {current}
             </a>
           ) : null}

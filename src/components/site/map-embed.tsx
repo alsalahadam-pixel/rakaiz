@@ -25,9 +25,9 @@ export function MapEmbed({
   const safeMapUrl = mapUrl && /^https:\/\//.test(mapUrl) ? mapUrl : null;
   if ((lat == null || lng == null) && safeMapUrl) {
     return (
-      <div className="flex flex-col items-start justify-center gap-5 bg-forest p-8 text-ivory md:p-10">
-        <MapPin className="h-7 w-7 text-champagne" strokeWidth={1.5} aria-hidden />
-        <p className="max-w-md leading-relaxed text-ivory/85">{linkOnlyLabel ?? title}</p>
+      <div className="flex flex-col items-start justify-center gap-5 bg-burgundy p-8 text-cream md:p-10">
+        <MapPin className="h-7 w-7 text-gold" strokeWidth={1.5} aria-hidden />
+        <p className="max-w-md leading-relaxed text-cream/85">{linkOnlyLabel ?? title}</p>
         <a
           href={safeMapUrl}
           target="_blank"
@@ -68,7 +68,7 @@ export function MapEmbed({
         href={safeMapUrl ?? `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`}
         target="_blank"
         rel="noopener noreferrer"
-        className="link-underline mt-3 inline-flex items-center gap-1.5 text-sm text-forest"
+        className="link-underline mt-3 inline-flex items-center gap-1.5 text-sm text-burgundy"
       >
         <MapPin className="h-4 w-4" aria-hidden />
         {openLabel}

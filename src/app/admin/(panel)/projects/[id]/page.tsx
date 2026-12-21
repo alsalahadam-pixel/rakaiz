@@ -49,7 +49,7 @@ async function EditProjectContent({ params, searchParams }: PageProps<"/admin/pr
       <div className="mb-10 grid gap-6 xl:grid-cols-2">
         <Panel
           title={`وحدات المشروع (${formatNumber(units.length, "ar")})`}
-          action={<Link href={`/admin/properties/new?project=${id}`} className="text-xs text-bronze hover:underline">+ إضافة وحدة</Link>}
+          action={<Link href={`/admin/properties/new?project=${id}`} className="text-xs text-gold-deep hover:underline">+ إضافة وحدة</Link>}
           padded={false}
         >
           {units.length === 0 ? (
@@ -76,7 +76,7 @@ async function EditProjectContent({ params, searchParams }: PageProps<"/admin/pr
             <ul className="mb-5 divide-y divide-line border border-line">
               {documents.map((d) => (
                 <li key={d.id} className="flex items-center gap-3 px-4 py-2.5 text-sm">
-                  <FileText className="size-4 text-bronze" aria-hidden />
+                  <FileText className="size-4 text-gold-deep" aria-hidden />
                   <a href={d.url} target="_blank" rel="noopener noreferrer" className="min-w-0 flex-1 truncate hover:underline">{d.title_ar}</a>
                   {d.size_bytes ? <span className="num text-xs text-muted">{formatNumber(d.size_bytes / 1024 / 1024, "ar", 1)} م.ب</span> : null}
                   <ConfirmButton action={deleteProjectDocument.bind(null, d.id)} message={`حذف «${d.title_ar}»؟`} variant="ghost" className="!h-7 !px-2 text-xs text-danger">

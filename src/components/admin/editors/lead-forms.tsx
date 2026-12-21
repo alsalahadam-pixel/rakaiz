@@ -20,7 +20,7 @@ export function LeadNoteForm({ action }: { action: (s: AdminFormState, fd: FormD
         <legend className="sr-only">نوع الإدخال</legend>
         <div className="inline-flex border border-line-strong">
           {KINDS.map((k) => (
-            <label key={k.value} className={cn("cursor-pointer px-3 py-1.5 text-sm has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-forest/30", kind === k.value ? "bg-forest text-paper" : "bg-ivory text-ink-2 hover:bg-paper-2")}>
+            <label key={k.value} className={cn("cursor-pointer px-3 py-1.5 text-sm has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-burgundy/30", kind === k.value ? "bg-burgundy text-paper" : "bg-ivory text-ink-2 hover:bg-paper-2")}>
               <input type="radio" name="kind" value={k.value} checked={kind === k.value} onChange={() => setKind(k.value)} className="sr-only" />
               {k.label}
             </label>

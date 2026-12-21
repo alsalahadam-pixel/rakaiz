@@ -26,7 +26,7 @@ export function ProjectCard({
   const types = p.property_types.map((k) => t.propertyTypes[k]).join(locale === "ar" ? "، " : ", ");
 
   return (
-    <article className={cn("group relative grid bg-ivory ring-1 ring-line", layout === "wide" && "md:grid-cols-[1.25fr_1fr]")}>
+    <article className={cn("card-lift group grid bg-ivory", layout === "wide" && "md:grid-cols-[1.25fr_1fr]")}>
       <div className={cn("relative overflow-hidden bg-paper-2", layout === "wide" ? "aspect-[16/10] md:aspect-auto md:min-h-[26rem]" : "aspect-[16/11]")}>
         <SmartImage
           src={p.cover_image ?? ""}
@@ -56,7 +56,7 @@ export function ProjectCard({
         <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-line pt-5 text-sm">
           <div>
             <dt className="text-muted">{t.common.startingFrom}</dt>
-            <dd className="num mt-1 font-display text-lg text-forest">{p.starting_price ? formatPrice(p.starting_price, locale) : "—"}</dd>
+            <dd className="num mt-1 font-display text-lg text-burgundy">{p.starting_price ? formatPrice(p.starting_price, locale) : "—"}</dd>
           </div>
           <div>
             <dt className="text-muted">{t.common.availableUnits}</dt>
@@ -71,7 +71,7 @@ export function ProjectCard({
           </div>
         </dl>
 
-        <span className="mt-6 inline-flex items-center gap-2 text-[0.95rem] font-medium text-forest">
+        <span className="mt-6 inline-flex items-center gap-2 text-[0.95rem] font-medium text-burgundy">
           {t.common.viewProject}
           <Arrow className="h-4 w-4 transition-transform duration-300 rtl:group-hover:-translate-x-1 ltr:group-hover:translate-x-1" aria-hidden />
         </span>

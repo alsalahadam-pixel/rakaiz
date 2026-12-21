@@ -6,16 +6,16 @@ type Variant = "primary" | "accent" | "outline" | "ghost" | "light" | "outline-l
 type Size = "sm" | "md" | "lg";
 
 const base =
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[2px] font-medium transition-[background-color,color,border-color,box-shadow] duration-200 disabled:pointer-events-none disabled:opacity-55 select-none";
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[2px] font-medium transition-[background-color,color,border-color,box-shadow,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:translate-y-px disabled:pointer-events-none disabled:opacity-55 select-none";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-forest text-paper hover:bg-forest-2 active:bg-forest-3",
-  accent: "bg-bronze text-ivory hover:bg-[#8a693d] active:bg-[#7a5c34]",
-  outline: "border border-line-strong text-ink hover:border-ink hover:bg-ivory",
+  primary: "bg-burgundy text-cream shadow-[0_1px_0_rgb(255_255_255/0.06)_inset] hover:bg-burgundy-2 active:bg-burgundy-3",
+  accent: "bg-gold text-burgundy-4 hover:bg-gold-2 active:bg-[#b48f4a]",
+  outline: "border border-line-strong text-ink hover:border-burgundy hover:bg-ivory hover:text-burgundy",
   ghost: "text-ink hover:bg-paper-2",
-  light: "bg-ivory text-ink hover:bg-paper",
-  "outline-light": "border border-ivory/45 text-ivory hover:bg-ivory/10 hover:border-ivory",
-  danger: "bg-danger text-ivory hover:bg-[#8b2c23]",
+  light: "bg-cream text-burgundy hover:bg-ivory",
+  "outline-light": "border border-cream/40 text-cream hover:border-cream hover:bg-cream/10",
+  danger: "bg-danger text-cream hover:bg-[#9a1f18]",
 };
 
 const sizes: Record<Size, string> = {

@@ -35,13 +35,13 @@ export default async function ContactPage() {
       >
         <div className="mt-8 flex flex-wrap gap-3">
           {company.whatsapp ? (
-            <a href={whatsappHrefServer(company.whatsapp, t.whatsapp.generic)} target="_blank" rel="noopener noreferrer" className={buttonClasses("primary", "lg")}>
+            <a href={whatsappHrefServer(company.whatsapp, t.whatsapp.generic)} target="_blank" rel="noopener noreferrer" className={buttonClasses("accent", "lg")}>
               <WhatsAppIcon className="h-5 w-5" />
               {t.contact.whatsappCta}
             </a>
           ) : null}
           {company.phone ? (
-            <a href={`tel:${company.phone}`} className={buttonClasses("outline", "lg")}>
+            <a href={`tel:${company.phone}`} className={buttonClasses("outline-light", "lg")}>
               <Phone className="h-4 w-4" aria-hidden />
               {t.contact.callCta}
             </a>
@@ -55,29 +55,29 @@ export default async function ContactPage() {
           <dl className="mt-6 divide-y divide-line border-y border-line">
             {company.phone ? (
               <div className="flex gap-4 py-5">
-                <Phone className="mt-1 h-5 w-5 shrink-0 text-bronze" strokeWidth={1.5} aria-hidden />
+                <Phone className="mt-1 h-5 w-5 shrink-0 text-gold-deep" strokeWidth={1.5} aria-hidden />
                 <div>
                   <dt className="text-sm text-muted">{t.common.phone}</dt>
                   <dd className="mt-1">
-                    <a href={`tel:${company.phone}`} dir="ltr" className="num text-lg hover:text-forest">{company.phone}</a>
+                    <a href={`tel:${company.phone}`} dir="ltr" className="num text-lg hover:text-burgundy">{company.phone}</a>
                   </dd>
                 </div>
               </div>
             ) : null}
             {company.email ? (
               <div className="flex gap-4 py-5">
-                <Mail className="mt-1 h-5 w-5 shrink-0 text-bronze" strokeWidth={1.5} aria-hidden />
+                <Mail className="mt-1 h-5 w-5 shrink-0 text-gold-deep" strokeWidth={1.5} aria-hidden />
                 <div>
                   <dt className="text-sm text-muted">{t.common.email}</dt>
                   <dd className="mt-1">
-                    <a href={`mailto:${company.email}`} className="text-lg hover:text-forest">{company.email}</a>
+                    <a href={`mailto:${company.email}`} className="text-lg hover:text-burgundy">{company.email}</a>
                   </dd>
                 </div>
               </div>
             ) : null}
             {address ? (
               <div className="flex gap-4 py-5">
-                <MapPin className="mt-1 h-5 w-5 shrink-0 text-bronze" strokeWidth={1.5} aria-hidden />
+                <MapPin className="mt-1 h-5 w-5 shrink-0 text-gold-deep" strokeWidth={1.5} aria-hidden />
                 <div>
                   <dt className="text-sm text-muted">{t.contact.address}</dt>
                   <dd className="mt-1 text-lg">{address}</dd>
@@ -86,7 +86,7 @@ export default async function ContactPage() {
             ) : null}
             {hours ? (
               <div className="flex gap-4 py-5">
-                <Clock className="mt-1 h-5 w-5 shrink-0 text-bronze" strokeWidth={1.5} aria-hidden />
+                <Clock className="mt-1 h-5 w-5 shrink-0 text-gold-deep" strokeWidth={1.5} aria-hidden />
                 <div>
                   <dt className="text-sm text-muted">{t.contact.hours}</dt>
                   <dd className="mt-1 text-lg">{hours}</dd>

@@ -56,7 +56,7 @@ export function Pagination({
               <Link
                 href={hrefFor(p)}
                 aria-current={p === page ? "page" : undefined}
-                className={cn(cell, "num", p === page ? "bg-forest text-paper" : "border border-line hover:border-ink")}
+                className={cn(cell, "num", p === page ? "bg-burgundy text-paper" : "border border-line hover:border-ink")}
               >
                 {formatNumber(p, locale)}
               </Link>

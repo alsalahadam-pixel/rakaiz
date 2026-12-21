@@ -7,6 +7,7 @@ import { getPublishedServiceSlugs, getServiceBySlug, getServices } from "@/lib/d
 import { getT } from "@/lib/i18n/server";
 import { localePath, pick, pickList } from "@/lib/i18n";
 import { buttonClasses } from "@/components/ui/button";
+import { BrandBackdrop } from "@/components/ui/section";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { ServiceIcon } from "@/components/site/service-icon";
 import { SmartImage } from "@/components/site/smart-image";
@@ -49,20 +50,24 @@ async function ServiceDetails({ params }: { params: PageProps<"/[locale]/service
 
   return (
     <article>
-      <header className="border-b border-line bg-paper-2/60">
-        <div className="container-site grid gap-10 py-10 md:py-14 lg:grid-cols-[1.1fr_1fr] lg:items-end lg:gap-16">
-          <div>
+      <header className="on-dark relative isolate overflow-hidden bg-burgundy text-cream">
+        <BrandBackdrop />
+        <div className="container-site grid gap-10 pb-12 pt-9 md:pb-16 md:pt-12 lg:grid-cols-[1.1fr_1fr] lg:items-end lg:gap-16">
+          <div className="animate-fade-up">
             <Breadcrumbs locale={locale} items={[{ label: t.nav.home, href: L("/") }, { label: t.services.title, href: L("/services") }, { label: title }]} />
-            <ServiceIcon name={s.icon} className="mt-10 h-10 w-10 text-bronze" />
-            <h1 className="mt-5 text-4xl leading-[1.2] md:text-[3.1rem]">{title}</h1>
-            <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">{pick(s, "summary", locale)}</p>
-            <a href="#service-request" className={buttonClasses("primary", "lg", "mt-8")}>
+            <span className="mt-10 flex h-16 w-16 items-center justify-center border border-gold/45 text-gold">
+              <ServiceIcon name={s.icon} className="h-7 w-7" />
+            </span>
+            <h1 className="mt-6 text-4xl font-bold leading-[1.2] text-cream md:text-[3.1rem]">{title}</h1>
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-cream/75">{pick(s, "summary", locale)}</p>
+            <a href="#service-request" className={buttonClasses("accent", "lg", "mt-9")}>
               {t.services.request}
             </a>
           </div>
-          <div className="relative aspect-[4/3] overflow-hidden bg-paper-2">
-            <SmartImage src={s.image_url ?? ""} alt={title} fill preload sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
-          </div>
+          <figure className="animate-unveil relative aspect-[4/3] overflow-hidden bg-burgundy-3">
+            <SmartImage src={s.image_url ?? ""} alt={title} fill preload fallbackTone="dark" sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
+            <span aria-hidden className="pointer-events-none absolute inset-3 border border-gold/50 sm:inset-4" />
+          </figure>
         </div>
       </header>
 
@@ -74,7 +79,7 @@ async function ServiceDetails({ params }: { params: PageProps<"/[locale]/service
             <ul className="mt-6 space-y-4">
               {highlights.map((h) => (
                 <li key={h} className="flex items-start gap-3 text-ink-2">
-                  <Check className="mt-1 h-4 w-4 shrink-0 text-bronze" aria-hidden />
+                  <Check className="mt-1 h-4 w-4 shrink-0 text-gold-deep" aria-hidden />
                   {h}
                 </li>
               ))}
@@ -87,7 +92,7 @@ async function ServiceDetails({ params }: { params: PageProps<"/[locale]/service
         <div className="container-site grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
           <div>
             <h2 className="text-3xl">{t.services.requestTitle}</h2>
-            <p className="mt-3 text-lg text-forest">{title}</p>
+            <p className="mt-3 text-lg text-burgundy">{title}</p>
           </div>
           <LeadForm type="service" source={`service:${s.slug}`} hidden={{ service_id: s.id, details: { service: s.slug } }} submitLabel={t.services.request} />
         </div>
@@ -101,8 +106,8 @@ async function ServiceDetails({ params }: { params: PageProps<"/[locale]/service
               {others.map((o) => (
                 <li key={o.id} className="border-b border-line">
                   <Link href={L(`/services/${o.slug}`)} className="group flex items-center gap-4 py-5 pe-4">
-                    <ServiceIcon name={o.icon} className="h-5 w-5 shrink-0 text-bronze" />
-                    <span className="text-ink group-hover:text-forest">{pick(o, "title", locale)}</span>
+                    <ServiceIcon name={o.icon} className="h-5 w-5 shrink-0 text-gold-deep" />
+                    <span className="text-ink group-hover:text-burgundy">{pick(o, "title", locale)}</span>
                   </Link>
                 </li>
               ))}

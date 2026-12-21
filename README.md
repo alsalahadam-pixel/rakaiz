@@ -1,11 +1,25 @@
 # ركائز · Raka'iz
 
-The website and admin dashboard of ركائز (Raka'iz), a Saudi real estate company. Visitors can search properties, explore projects and services, estimate rental returns and home-financing costs, compare bank rates, and request a consultation. Every request lands in the admin dashboard.
+The website and admin dashboard of **ركائز الإنجاز المتقدمة العقارية** (Raka'iz Al Injaz Al Mutaqaddima Real Estate), a Saudi real estate company known by its short brand name ركائز. Visitors can search properties, explore projects and services, estimate rental returns and home-financing costs, compare bank rates, and request a consultation. Every request lands in the admin dashboard.
 
 Arabic (RTL) is the main language and is served at `/`. English is served at `/en`. Amounts are shown in Saudi riyals.
 
+## Brand
+
+| Colour | Hex | Used for |
+| --- | --- | --- |
+| Burgundy | `#58111A` | Headers, footer, primary buttons, prices |
+| Gold | `#C5A059` | Accents, rules, highlighted actions |
+| Cream | `#FBF9F5` | Page background |
+| Charcoal | `#333A42` | Body text |
+
+- **Logo:** the square-kufic ركائز mark sits beside "الإنجاز المتقدمة / العقارية" (English: "Al Injaz Al Mutaqaddima / Real Estate"). It is drawn as SVG in `src/components/site/logo.tsx` and `logo-paths.ts`, so it stays sharp at any size and can be shown in colour, reversed on burgundy, or in one colour.
+- **Icons and share images:** `public/icon.svg`, `public/favicon.ico`, `public/apple-icon.png`, and `public/images/brand/og-ar.jpg` / `og-en.jpg` (the preview shown when a link is shared on WhatsApp or social media).
+- **Tokens:** every colour, shadow and easing curve is defined once in `src/app/globals.css`.
+
 ## Contents
 
+- [Brand](#brand)
 - [Features](#features)
 - [Architecture](#architecture)
 - [Database schema](#database-schema)

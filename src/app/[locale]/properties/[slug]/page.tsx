@@ -60,7 +60,7 @@ async function PropertyDetails({ params }: { params: PageProps<"/[locale]/proper
     alt: pick(img, "alt", locale) || title,
   }));
   const related = await getRelatedProperties(p.id, p.property_type, p.city_slug);
-  const availabilityTone = { available: "success", reserved: "warning", sold: "danger", coming_soon: "bronze" } as const;
+  const availabilityTone = { available: "success", reserved: "warning", sold: "danger", coming_soon: "gold" } as const;
 
   const specs: [string, string][] = [
     [t.property.type, t.propertyTypes[p.property_type]],
@@ -116,7 +116,7 @@ async function PropertyDetails({ params }: { params: PageProps<"/[locale]/proper
               <Badge tone={availabilityTone[p.availability]}>{t.availability[p.availability]}</Badge>
               <Badge>{t.propertyTypes[p.property_type]}</Badge>
               <Badge>{t.purposes[p.purpose]}</Badge>
-              {p.is_demo ? <Badge tone="bronze">{t.common.demo}</Badge> : null}
+              {p.is_demo ? <Badge tone="gold">{t.common.demo}</Badge> : null}
             </div>
             <h1 className="mt-4 text-3xl leading-[1.25] md:text-[2.8rem]">{title}</h1>
             <p className="mt-3 flex items-center gap-1.5 text-muted">
@@ -125,7 +125,7 @@ async function PropertyDetails({ params }: { params: PageProps<"/[locale]/proper
               {p.project_slug ? (
                 <>
                   <span aria-hidden>·</span>
-                  <Link href={L(`/projects/${p.project_slug}`)} className="text-forest underline-offset-4 hover:underline">
+                  <Link href={L(`/projects/${p.project_slug}`)} className="text-burgundy underline-offset-4 hover:underline">
                     {t.property.partOfProject} {pick({ name_ar: p.project_name_ar, name_en: p.project_name_en }, "name", locale)}
                   </Link>
                 </>
@@ -134,7 +134,7 @@ async function PropertyDetails({ params }: { params: PageProps<"/[locale]/proper
           </div>
           <div className="md:text-end">
             <p className="text-sm text-muted">{t.common.price}</p>
-            <p className="num mt-1 font-display text-4xl text-forest">{formatPrice(p.price, locale)}</p>
+            <p className="num mt-1 font-display text-4xl text-burgundy">{formatPrice(p.price, locale)}</p>
           </div>
         </header>
       </div>
@@ -156,18 +156,18 @@ async function PropertyDetails({ params }: { params: PageProps<"/[locale]/proper
           <ul className="flex flex-wrap gap-x-10 gap-y-4 border-y border-line py-6 text-ink-2">
             {!isLand && p.bedrooms > 0 ? (
               <li className="flex items-center gap-2.5">
-                <BedDouble className="h-5 w-5 text-bronze" aria-hidden />
+                <BedDouble className="h-5 w-5 text-gold-deep" aria-hidden />
                 <span className="num">{formatNumber(p.bedrooms, locale)}</span> {t.common.bedrooms}
               </li>
             ) : null}
             {!isLand && p.bathrooms > 0 ? (
               <li className="flex items-center gap-2.5">
-                <Bath className="h-5 w-5 text-bronze" aria-hidden />
+                <Bath className="h-5 w-5 text-gold-deep" aria-hidden />
                 <span className="num">{formatNumber(p.bathrooms, locale)}</span> {t.common.bathrooms}
               </li>
             ) : null}
             <li className="flex items-center gap-2.5">
-              <Ruler className="h-5 w-5 text-bronze" aria-hidden />
+              <Ruler className="h-5 w-5 text-gold-deep" aria-hidden />
               <span className="num">{formatArea(p.area_sqm, locale)}</span>
             </li>
           </ul>
@@ -195,7 +195,7 @@ async function PropertyDetails({ params }: { params: PageProps<"/[locale]/proper
               <ul className="mt-5 grid gap-3 sm:grid-cols-2 md:grid-cols-3">
                 {p.amenities.map((a) => (
                   <li key={a} className="flex items-center gap-2.5 text-ink-2">
-                    <Check className="h-4 w-4 shrink-0 text-bronze" aria-hidden />
+                    <Check className="h-4 w-4 shrink-0 text-gold-deep" aria-hidden />
                     {t.amenities[a as keyof typeof t.amenities] ?? a}
                   </li>
                 ))}
@@ -215,13 +215,13 @@ async function PropertyDetails({ params }: { params: PageProps<"/[locale]/proper
             <div className="mt-6 grid gap-3 sm:grid-cols-2">
               {canFinance ? (
                 <Link href={mortgageHref} className="group flex items-center gap-4 bg-paper-2 p-5 transition-colors hover:bg-line/60">
-                  <Landmark className="h-6 w-6 shrink-0 text-forest" strokeWidth={1.4} aria-hidden />
+                  <Landmark className="h-6 w-6 shrink-0 text-burgundy" strokeWidth={1.4} aria-hidden />
                   <span className="font-medium text-ink">{t.property.estimateFinancing}</span>
                 </Link>
               ) : null}
               {canInvest ? (
                 <Link href={roiHref} className="group flex items-center gap-4 bg-paper-2 p-5 transition-colors hover:bg-line/60">
-                  <Calculator className="h-6 w-6 shrink-0 text-forest" strokeWidth={1.4} aria-hidden />
+                  <Calculator className="h-6 w-6 shrink-0 text-burgundy" strokeWidth={1.4} aria-hidden />
                   <span>
                     <span className="block font-medium text-ink">{t.property.estimateRoi}</span>
                     {p.expected_annual_rent ? (
@@ -282,7 +282,7 @@ async function PropertyDetails({ params }: { params: PageProps<"/[locale]/proper
         <aside className="hidden lg:sticky lg:top-28 lg:block lg:self-start">
           <div className="bg-ivory p-6 ring-1 ring-line">
             <p className="text-sm text-muted">{t.common.price}</p>
-            <p className="num mt-1 font-display text-3xl text-forest">{formatPrice(p.price, locale)}</p>
+            <p className="num mt-1 font-display text-3xl text-burgundy">{formatPrice(p.price, locale)}</p>
             <p className="num mt-2 text-sm text-muted">
               {t.common.reference}: <span dir="ltr">{p.reference_code}</span>
             </p>

@@ -9,6 +9,7 @@ import { localePath, pick, pickList } from "@/lib/i18n";
 import { formatDate, formatNumber, formatPercent, formatPrice } from "@/lib/format";
 import { Badge } from "@/components/ui/badge";
 import { buttonClasses } from "@/components/ui/button";
+import { BrandBackdrop } from "@/components/ui/section";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { Gallery } from "@/components/site/gallery";
 import { MapEmbed } from "@/components/site/map-embed";
@@ -74,25 +75,28 @@ async function ProjectDetails({ params }: { params: PageProps<"/[locale]/project
 
   return (
     <article>
-      <header className="relative isolate overflow-hidden bg-forest text-ivory">
-        <div className="absolute inset-0 -z-10">
-          <SmartImage src={p.cover_image ?? ""} alt="" fill preload fallbackTone="dark" sizes="100vw" className="object-cover" />
-          <div className="absolute inset-0 bg-[linear-gradient(to_top,rgb(15_26_22/0.85),rgb(15_26_22/0.35)_60%,rgb(15_26_22/0.15))]" />
-        </div>
-        <div className="container-site flex min-h-[30rem] flex-col justify-end pb-12 pt-10 md:min-h-[38rem] md:pb-16">
-          <div className="mb-auto [&_a]:text-ivory/75 [&_span]:text-ivory/85 [&_svg]:text-ivory/60">
+      <header className="on-dark relative isolate overflow-hidden bg-burgundy text-cream">
+        <BrandBackdrop />
+        <div className="container-site grid gap-10 pb-12 pt-9 md:pb-16 md:pt-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
+          <div className="flex flex-col">
             <Breadcrumbs locale={locale} items={[{ label: t.nav.home, href: L("/") }, { label: t.projects.title, href: L("/projects") }, { label: name }]} />
+            <div className="animate-fade-up mt-12 lg:mb-6 lg:mt-auto lg:pt-16">
+              <div className="flex flex-wrap gap-2">
+                <Badge tone="light">{t.projectStatus[p.status]}</Badge>
+                {p.is_demo ? <Badge tone="gold">{t.common.demo}</Badge> : null}
+              </div>
+              <h1 className="mt-5 max-w-3xl text-4xl font-bold leading-[1.15] text-cream md:text-[3.6rem]">{name}</h1>
+              <p className="mt-5 max-w-2xl text-lg leading-relaxed text-cream/80">{pick(p, "tagline", locale)}</p>
+              <p className="mt-5 flex items-center gap-1.5 text-cream/75">
+                <MapPin className="h-4 w-4 text-gold" aria-hidden />
+                {locationLabel(p, locale)}
+              </p>
+            </div>
           </div>
-          <div className="mt-16 flex flex-wrap gap-2">
-            <Badge tone="light">{t.projectStatus[p.status]}</Badge>
-            {p.is_demo ? <Badge tone="bronze">{t.common.demo}</Badge> : null}
-          </div>
-          <h1 className="mt-4 max-w-3xl text-4xl leading-[1.15] text-ivory md:text-6xl">{name}</h1>
-          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-ivory/80">{pick(p, "tagline", locale)}</p>
-          <p className="mt-4 flex items-center gap-1.5 text-ivory/75">
-            <MapPin className="h-4 w-4" aria-hidden />
-            {locationLabel(p, locale)}
-          </p>
+          <figure className="animate-unveil relative aspect-[4/3] overflow-hidden bg-burgundy-3 sm:aspect-[16/10] lg:aspect-[5/6] lg:max-h-[38rem] lg:w-full">
+            <SmartImage src={p.cover_image ?? ""} alt={name} fill preload fallbackTone="dark" sizes="(min-width: 1024px) 42vw, 100vw" className="object-cover" />
+            <span aria-hidden className="pointer-events-none absolute inset-3 border border-gold/55 sm:inset-4" />
+          </figure>
         </div>
       </header>
 
@@ -118,7 +122,7 @@ async function ProjectDetails({ params }: { params: PageProps<"/[locale]/project
                 <span className="num font-medium">{formatPercent(p.completion_percent, locale, 0)}</span>
               </div>
               <div className="mt-2 h-1.5 bg-paper-2" role="progressbar" aria-valuenow={p.completion_percent} aria-valuemin={0} aria-valuemax={100} aria-label={t.projects.completion}>
-                <div className="h-full bg-bronze" style={{ width: `${Math.min(100, Math.max(0, p.completion_percent))}%` }} />
+                <div className="h-full bg-gold" style={{ width: `${Math.min(100, Math.max(0, p.completion_percent))}%` }} />
               </div>
             </div>
           ) : null}
@@ -129,7 +133,7 @@ async function ProjectDetails({ params }: { params: PageProps<"/[locale]/project
               <ul className="mt-6 grid gap-x-8 gap-y-3 sm:grid-cols-2">
                 {features.map((f) => (
                   <li key={f} className="flex items-start gap-3 border-b border-line pb-3 text-ink-2">
-                    <Check className="mt-1 h-4 w-4 shrink-0 text-bronze" aria-hidden />
+                    <Check className="mt-1 h-4 w-4 shrink-0 text-gold-deep" aria-hidden />
                     {f}
                   </li>
                 ))}
@@ -182,19 +186,19 @@ async function ProjectDetails({ params }: { params: PageProps<"/[locale]/project
                 {p.documents.map((d) => (
                   <li key={d.id}>
                     <a href={d.url} target="_blank" rel="noopener" download className="group flex items-center gap-3 py-3">
-                      <FileText className="h-5 w-5 shrink-0 text-bronze" strokeWidth={1.5} aria-hidden />
+                      <FileText className="h-5 w-5 shrink-0 text-gold-deep" strokeWidth={1.5} aria-hidden />
                       <span className="flex-1">
-                        <span className="block text-ink group-hover:text-forest">{pick(d, "title", locale)}</span>
+                        <span className="block text-ink group-hover:text-burgundy">{pick(d, "title", locale)}</span>
                         <span className="num text-xs text-muted" dir="ltr">PDF {formatSize(d.size_bytes, locale)}</span>
                       </span>
-                      <Download className="h-4 w-4 text-muted group-hover:text-forest" aria-label={t.common.download} />
+                      <Download className="h-4 w-4 text-muted group-hover:text-burgundy" aria-label={t.common.download} />
                     </a>
                   </li>
                 ))}
               </ul>
             </section>
           ) : null}
-          <div className="bg-forest p-6 text-ivory">
+          <div className="bg-burgundy p-6 text-cream">
             <p className="text-lg leading-relaxed">{t.projects.inquiryTitle}</p>
             <a href="#project-inquiry" className={buttonClasses("light", "lg", "mt-5 w-full")}>
               {t.projects.inquire}

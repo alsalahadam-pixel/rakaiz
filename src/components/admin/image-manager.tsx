@@ -81,12 +81,12 @@ export function ImageManager({
       {images.length > 0 ? (
         <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {images.map((img, i) => (
-            <li key={img.url} className={cn("border bg-ivory", i === 0 ? "border-bronze" : "border-line")}>
+            <li key={img.url} className={cn("border bg-ivory", i === 0 ? "border-gold" : "border-line")}>
               <div className="relative aspect-[4/3] bg-paper-2">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={img.url} alt={img.alt_ar} className="size-full object-cover" loading="lazy" />
                 {i === 0 ? (
-                  <span className="absolute start-2 top-2 inline-flex items-center gap-1 bg-bronze px-2 py-0.5 text-xs text-ivory">
+                  <span className="absolute start-2 top-2 inline-flex items-center gap-1 bg-gold px-2 py-0.5 text-xs text-cream">
                     <Star className="size-3" aria-hidden /> الغلاف
                   </span>
                 ) : null}
@@ -115,7 +115,7 @@ export function ImageManager({
                     <ArrowLeft className="size-4 ltr:rotate-180" aria-hidden />
                   </IconButton>
                   {i !== 0 ? (
-                    <button type="button" onClick={() => move(i, -i)} className="ms-1 text-xs text-bronze hover:underline">
+                    <button type="button" onClick={() => move(i, -i)} className="ms-1 text-xs text-gold-deep hover:underline">
                       اجعلها الغلاف
                     </button>
                   ) : null}
@@ -140,7 +140,7 @@ export function ImageManager({
                 <button
                   type="button"
                   onClick={() => setFiles((l) => l.filter((_, k) => k !== i))}
-                  className="absolute end-1 top-1 grid size-6 place-items-center bg-ink/80 text-ivory hover:bg-ink"
+                  className="absolute end-1 top-1 grid size-6 place-items-center bg-ink/80 text-cream hover:bg-ink"
                   aria-label={`إلغاء ${f.name}`}
                 >
                   <X className="size-3.5" aria-hidden />
@@ -157,7 +157,7 @@ export function ImageManager({
           e.preventDefault();
           addFiles(e.dataTransfer.files);
         }}
-        className="mt-4 flex cursor-pointer flex-col items-center justify-center gap-2 border border-dashed border-line-strong bg-ivory px-4 py-6 text-center text-sm text-muted transition-colors hover:border-forest hover:text-forest has-[:focus-visible]:border-forest"
+        className="mt-4 flex cursor-pointer flex-col items-center justify-center gap-2 border border-dashed border-line-strong bg-ivory px-4 py-6 text-center text-sm text-muted transition-colors hover:border-burgundy hover:text-burgundy has-[:focus-visible]:border-burgundy"
       >
         <ImagePlus className="size-6" strokeWidth={1.4} aria-hidden />
         <span>

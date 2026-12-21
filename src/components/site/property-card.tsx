@@ -6,7 +6,7 @@ import { formatArea, formatNumber, formatPrice } from "@/lib/format";
 import { Badge } from "@/components/ui/badge";
 import { SmartImage } from "./smart-image";
 
-const availabilityTone = { available: "success", reserved: "warning", sold: "danger", coming_soon: "bronze" } as const;
+const availabilityTone = { available: "success", reserved: "warning", sold: "danger", coming_soon: "gold" } as const;
 
 export function locationLabel(row: { neighborhood_name_ar: string | null; neighborhood_name_en: string | null; city_name_ar: string | null; city_name_en: string | null }, locale: Locale) {
   const n = locale === "en" ? row.neighborhood_name_en || row.neighborhood_name_ar : row.neighborhood_name_ar;
@@ -21,7 +21,7 @@ export function PropertyCard({ property: p, locale, priority = false }: { proper
   const isLand = p.property_type === "land";
 
   return (
-    <article className="group relative flex flex-col bg-ivory ring-1 ring-line transition-shadow duration-300 hover:shadow-[0_18px_40px_-24px_rgb(23_32_28/0.35)]">
+    <article className="card-lift group flex flex-col bg-ivory">
       <div className="relative aspect-[4/3] overflow-hidden bg-paper-2">
         <SmartImage
           src={p.cover_image ?? ""}
@@ -51,12 +51,12 @@ export function PropertyCard({ property: p, locale, priority = false }: { proper
           <span className="truncate">{locationLabel(p, locale)}</span>
         </p>
         <div className="mt-auto pt-5">
-        <p className="num font-display text-[1.45rem] leading-none text-forest">{formatPrice(p.price, locale)}</p>
+        <p className="num font-display text-[1.45rem] leading-none text-burgundy">{formatPrice(p.price, locale)}</p>
         <dl className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-line pt-4 text-sm text-ink-2">
           {!isLand && p.bedrooms > 0 ? (
             <div className="flex items-center gap-1.5">
               <dt className="sr-only">{t.common.bedrooms}</dt>
-              <BedDouble className="h-4 w-4 text-bronze" aria-hidden />
+              <BedDouble className="h-4 w-4 text-gold-deep" aria-hidden />
               <dd className="num">
                 {formatNumber(p.bedrooms, locale)} {t.common.bedroomsShort}
               </dd>
@@ -65,7 +65,7 @@ export function PropertyCard({ property: p, locale, priority = false }: { proper
           {!isLand && p.bathrooms > 0 ? (
             <div className="flex items-center gap-1.5">
               <dt className="sr-only">{t.common.bathrooms}</dt>
-              <Bath className="h-4 w-4 text-bronze" aria-hidden />
+              <Bath className="h-4 w-4 text-gold-deep" aria-hidden />
               <dd className="num">
                 {formatNumber(p.bathrooms, locale)} {t.common.bathroomsShort}
               </dd>
@@ -73,7 +73,7 @@ export function PropertyCard({ property: p, locale, priority = false }: { proper
           ) : null}
           <div className="flex items-center gap-1.5">
             <dt className="sr-only">{t.common.area}</dt>
-            <Ruler className="h-4 w-4 text-bronze" aria-hidden />
+            <Ruler className="h-4 w-4 text-gold-deep" aria-hidden />
             <dd className="num">{formatArea(p.area_sqm, locale)}</dd>
           </div>
         </dl>

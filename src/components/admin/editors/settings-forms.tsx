@@ -169,7 +169,7 @@ export function FeaturedForm({ action, projects, properties }: {
         <div className="grid gap-2 sm:grid-cols-2">
           {projects.map((p) => (
             <label key={p.id} className="flex items-center gap-2.5 border border-line bg-ivory px-3 py-2 text-sm">
-              <input type="checkbox" name="featured_projects" value={p.id} defaultChecked={p.is_featured} className="size-4 accent-forest" />
+              <input type="checkbox" name="featured_projects" value={p.id} defaultChecked={p.is_featured} className="size-4 accent-burgundy" />
               {p.name_ar}
             </label>
           ))}
@@ -179,7 +179,7 @@ export function FeaturedForm({ action, projects, properties }: {
         <div className="grid gap-2 sm:grid-cols-2">
           {properties.map((p) => (
             <label key={p.id} className="flex items-start gap-2.5 border border-line bg-ivory px-3 py-2 text-sm">
-              <input type="checkbox" name="featured_properties" value={p.id} defaultChecked={p.is_featured} className="mt-1 size-4 accent-forest" />
+              <input type="checkbox" name="featured_properties" value={p.id} defaultChecked={p.is_featured} className="mt-1 size-4 accent-burgundy" />
               <span>
                 {p.title_ar}
                 {p.project ? <span className="block text-xs text-muted">{p.project}</span> : null}

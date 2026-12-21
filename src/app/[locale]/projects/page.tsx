@@ -59,7 +59,7 @@ async function ProjectList({ searchParams, locale }: { searchParams: PageProps<"
               aria-current={s === status ? "page" : undefined}
               className={cn(
                 "border px-4 py-2 text-sm transition-colors",
-                s === status ? "border-forest bg-forest text-paper" : "border-line text-ink-2 hover:border-ink",
+                s === status ? "border-burgundy bg-burgundy text-paper" : "border-line text-ink-2 hover:border-ink",
               )}
             >
               {s ? t.projectStatus[s] : t.projects.filterAll}
