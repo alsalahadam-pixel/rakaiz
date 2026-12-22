@@ -228,6 +228,7 @@ const PREVIOUS_DEFAULTS: Record<string, Record<string, unknown[]>> = {
   },
   home: {
     hero_image: ["/images/demo/hero.jpg", "/images/projects/project-609/01-exterior.webp", "/images/projects/project-580/02-living.webp"],
+    about_image: ["/images/demo/about.jpg"],
     // Placeholder figures that were never the company's own.
     stats: [
       [

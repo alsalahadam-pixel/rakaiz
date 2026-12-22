@@ -176,7 +176,7 @@ export const settings = {
     about_title_en: "Property expertise built on clear foundations",
     about_body_ar: "ركائز الإنجاز المتقدمة العقارية شركة سعودية تجمع الوساطة والتطوير والاستشارات الاستثمارية والتمويلية تحت سقف واحد. نعمل بشفافية في الأرقام والإجراءات، ونرافق عملاءنا من أول سؤال حتى استلام المفتاح، وما بعده.",
     about_body_en: "Raka'iz Al Injaz Al Mutaqaddima Real Estate is a Saudi company bringing brokerage, development, investment and financing advice under one roof. We are transparent about numbers and process, and we stay with our clients from the first question to the handover of keys, and after.",
-    about_image: "/images/demo/about.jpg",
+    about_image: "/images/projects/project-580/about-living.webp",
     // Add real figures from the dashboard (Website content → Homepage); none are shown until then.
     stats: [] as { value: string; label_ar: string; label_en: string }[],
     values: [
