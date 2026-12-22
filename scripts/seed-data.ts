@@ -241,7 +241,7 @@ const gallery608 = {
   room7: img608("11-room", "غرفة نوم مع تمديدات التكييف", "Bedroom with air-conditioning provisions"),
   bath1: img608("12-bathroom", "دورة مياه بفاصل زجاجي ودش مطري", "Bathroom with a glass shower screen and rain shower"),
   bath2: img608("13-bathroom", "دورة مياه بنافذة وفاصل زجاجي", "Bathroom with a window and glass shower screen"),
-  bath3: img608("14-bathroom", "دورة مياه ماستر بمرآة كبيرة", "Master bathroom with a large mirror"),
+  bath3: img608("14-bathroom", "دورة مياه بمرآة كبيرة ونافذة", "Bathroom with a large mirror and a window"),
   bath4: img608("15-bathroom", "دورة مياه بمغسلة معلقة ودش مطري", "Bathroom with a wall-hung vanity and rain shower"),
   laundry: img608("16-laundry", "غرفة الغسيل بتمديدات جاهزة", "Laundry room with ready service points"),
   annexRoof: img608("17-annex-roof", "الملحق والسطح", "The annex and roof terrace"),
@@ -516,7 +516,7 @@ export const companyProperties: CompanyProperty[] = [
       "Ground floor: a men's majlis, a dining room, a large living hall, a kitchen and two bathrooms. First floor: 3 master bedrooms, a living hall, a small kitchen and a laundry room. Annex: 4 bedrooms, two bathrooms and a roof terrace. Provision for an elevator is in place.\n\n" +
       "Land area 200 m²; built-up area 385 m².\n\n" +
       "Our services: no down payment, financing solutions, and warranties on the structure, plumbing and electrics.\n\n" + PHOTO_NOTE_608_EN,
-    price: 1550000, bedrooms: 7, bathrooms: 7, area_sqm: 385, land_area_sqm: 200,
+    price: 1550000, bedrooms: 7, bathrooms: 4, area_sqm: 385, land_area_sqm: 200,
     amenities: ["majlis", "annex", "roof"],
     images: [
       gallery608.exterior, gallery608.entrance, gallery608.majlis, gallery608.hall, gallery608.room1, gallery608.bath3,
