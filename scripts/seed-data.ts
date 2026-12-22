@@ -516,7 +516,7 @@ export const companyProperties: CompanyProperty[] = [
       "Ground floor: a men's majlis, a dining room, a large living hall, a kitchen and two bathrooms. First floor: 3 master bedrooms, a living hall, a small kitchen and a laundry room. Annex: 4 bedrooms, two bathrooms and a roof terrace. Provision for an elevator is in place.\n\n" +
       "Land area 200 m²; built-up area 385 m².\n\n" +
       "Our services: no down payment, financing solutions, and warranties on the structure, plumbing and electrics.\n\n" + PHOTO_NOTE_608_EN,
-    price: 1550000, bedrooms: 7, bathrooms: 4, area_sqm: 385, land_area_sqm: 200,
+    price: 1550000, bedrooms: 7, bathrooms: 7, area_sqm: 385, land_area_sqm: 200,
     amenities: ["majlis", "annex", "roof"],
     images: [
       gallery608.exterior, gallery608.entrance, gallery608.majlis, gallery608.hall, gallery608.room1, gallery608.bath3,

@@ -1,5 +1,5 @@
--- The Project 608 villa has 4 bathrooms (2 on the ground floor, 2 in the annex); the first
--- seed listed 7. Correct it only where the seeded value was never edited in the admin.
+-- Superseded by 0006: the villa does have 7 bathrooms. Kept because migrations that may
+-- already have run are never edited; 0006 sets the value back.
 update properties set bathrooms = 4, updated_at = now()
   where slug = 'project-608-villa' and bathrooms = 7;
 
