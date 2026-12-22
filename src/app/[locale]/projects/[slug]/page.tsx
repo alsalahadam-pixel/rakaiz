@@ -9,7 +9,7 @@ import { localePath, pick, pickList } from "@/lib/i18n";
 import { formatDate, formatNumber, formatPercent, formatPrice } from "@/lib/format";
 import { Badge } from "@/components/ui/badge";
 import { buttonClasses } from "@/components/ui/button";
-import { BrandBackdrop } from "@/components/ui/section";
+import { LightBackdrop } from "@/components/ui/section";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { Gallery } from "@/components/site/gallery";
 import { MapEmbed } from "@/components/site/map-embed";
@@ -75,26 +75,26 @@ async function ProjectDetails({ params }: { params: PageProps<"/[locale]/project
 
   return (
     <article>
-      <header className="on-dark relative isolate overflow-hidden bg-burgundy text-cream">
-        <BrandBackdrop />
+      <header className="relative isolate overflow-hidden bg-paper-2 text-ink">
+        <LightBackdrop />
         <div className="container-site grid gap-10 pb-12 pt-9 md:pb-16 md:pt-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
           <div className="flex flex-col">
             <Breadcrumbs locale={locale} items={[{ label: t.nav.home, href: L("/") }, { label: t.projects.title, href: L("/projects") }, { label: name }]} />
             <div className="animate-fade-up mt-12 lg:mb-6 lg:mt-auto lg:pt-16">
               <div className="flex flex-wrap gap-2">
-                <Badge tone="light">{t.projectStatus[p.status]}</Badge>
+                <Badge tone="burgundy">{t.projectStatus[p.status]}</Badge>
                 {p.is_demo ? <Badge tone="gold">{t.common.demo}</Badge> : null}
               </div>
-              <h1 className="mt-5 max-w-3xl text-4xl font-bold leading-[1.15] text-cream md:text-[3.6rem]">{name}</h1>
-              <p className="mt-5 max-w-2xl text-lg leading-relaxed text-cream/80">{pick(p, "tagline", locale)}</p>
-              <p className="mt-5 flex items-center gap-1.5 text-cream/75">
+              <h1 className="mt-5 max-w-3xl text-4xl font-bold leading-[1.15] text-burgundy md:text-[3.6rem]">{name}</h1>
+              <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink-2">{pick(p, "tagline", locale)}</p>
+              <p className="mt-5 flex items-center gap-1.5 text-ink-2">
                 <MapPin className="h-4 w-4 text-gold" aria-hidden />
                 {locationLabel(p, locale)}
               </p>
             </div>
           </div>
-          <figure className="animate-unveil relative aspect-[4/3] overflow-hidden bg-burgundy-3 sm:aspect-[16/10] lg:aspect-[5/6] lg:max-h-[38rem] lg:w-full">
-            <SmartImage src={p.cover_image ?? ""} alt={name} fill preload fallbackTone="dark" sizes="(min-width: 1024px) 42vw, 100vw" className="object-cover" />
+          <figure className="animate-unveil relative aspect-[4/3] overflow-hidden bg-paper-3 shadow-panel sm:aspect-[16/10] lg:aspect-[5/6] lg:max-h-[38rem] lg:w-full">
+            <SmartImage src={p.cover_image ?? ""} alt={name} fill preload sizes="(min-width: 1024px) 42vw, 100vw" className="object-cover" />
             <span aria-hidden className="pointer-events-none absolute inset-3 border border-gold/55 sm:inset-4" />
           </figure>
         </div>

@@ -41,20 +41,33 @@ export function SectionHeader({
 /** Page title band used at the top of inner pages: the brand burgundy with the mark as a watermark. */
 export function PageHeader({ title, intro, children, breadcrumbs }: { title: ReactNode; intro?: ReactNode; children?: ReactNode; breadcrumbs?: ReactNode }) {
   return (
-    <header className="on-dark relative isolate overflow-hidden bg-burgundy text-cream">
-      <BrandBackdrop />
+    <header className="relative isolate overflow-hidden bg-paper-2 text-ink">
+      <LightBackdrop />
       <LogoMark
         variant="mono"
-        className="pointer-events-none absolute -bottom-20 -z-10 hidden h-[24rem] text-cream/[0.045] md:block ltr:right-[5%] rtl:left-[5%]"
+        className="pointer-events-none absolute -bottom-20 -z-10 hidden h-[24rem] text-burgundy/[0.035] md:block ltr:right-[5%] rtl:left-[5%]"
       />
       <div className="container-site pb-14 pt-9 md:pb-20 md:pt-12">
         {breadcrumbs}
-        <h1 className="animate-fade-up mt-8 max-w-3xl text-4xl font-bold leading-[1.2] text-cream md:text-[3.25rem]">{title}</h1>
-        {intro ? <p className="animate-fade-up delay-1 mt-5 max-w-2xl text-lg leading-relaxed text-cream/75">{intro}</p> : null}
+        <h1 className="animate-fade-up mt-8 max-w-3xl text-4xl font-bold leading-[1.2] text-burgundy md:text-[3.25rem]">{title}</h1>
+        {intro ? <p className="animate-fade-up delay-1 mt-5 max-w-2xl text-lg leading-relaxed text-ink-2">{intro}</p> : null}
         {children}
       </div>
       <div aria-hidden className="rule-gold absolute inset-x-0 bottom-0 opacity-50" />
     </header>
+  );
+}
+
+/** The cream field behind page tops: a soft light from the reading side and faint gold verticals. */
+export function LightBackdrop() {
+  return (
+    <>
+      <div
+        aria-hidden
+        className="absolute inset-0 -z-20 bg-[radial-gradient(85%_80%_at_100%_0%,var(--color-cream)_0%,transparent_70%)] ltr:bg-[radial-gradient(85%_80%_at_0%_0%,var(--color-cream)_0%,transparent_70%)]"
+      />
+      <div aria-hidden className="absolute inset-0 -z-20 opacity-[0.1] [background-image:repeating-linear-gradient(90deg,var(--color-gold)_0_1px,transparent_1px_96px)]" />
+    </>
   );
 }
 
