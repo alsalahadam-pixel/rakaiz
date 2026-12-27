@@ -35,13 +35,13 @@ export default async function ContactPage() {
       >
         <div className="mt-8 flex flex-wrap gap-3">
           {company.whatsapp ? (
-            <a href={whatsappHrefServer(company.whatsapp, t.whatsapp.generic)} target="_blank" rel="noopener noreferrer" className={buttonClasses("accent", "lg")}>
+            <a href={whatsappHrefServer(company.whatsapp, t.whatsapp.generic)} target="_blank" rel="noopener noreferrer" className={buttonClasses("primary", "lg")}>
               <WhatsAppIcon className="h-5 w-5" />
               {t.contact.whatsappCta}
             </a>
           ) : null}
           {company.phone ? (
-            <a href={`tel:${company.phone}`} className={buttonClasses("outline-light", "lg")}>
+            <a href={`tel:${company.phone}`} className={buttonClasses("outline", "lg")}>
               <Phone className="h-4 w-4" aria-hidden />
               {t.contact.callCta}
             </a>

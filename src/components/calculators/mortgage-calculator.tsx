@@ -576,29 +576,29 @@ export function MortgageCalculator({ banks, settings: c, initial }: Props) {
           {step === 4 ? (
             <div className="mt-8">
               <div className="grid gap-px bg-line lg:grid-cols-[1.1fr_1fr]">
-                <div className="bg-burgundy p-6 text-cream md:p-10" aria-live="polite">
-                  <p className="text-sm text-cream/70">{m.monthlyInstallment}</p>
+                <div className="bg-paper-2 p-6 md:p-10" aria-live="polite">
+                  <p className="text-sm text-muted">{m.monthlyInstallment}</p>
                   <p className="mt-2 flex flex-wrap items-baseline gap-x-3">
-                    <span className="num font-display text-5xl text-gold md:text-6xl">{num(Math.round(financing.monthlyInstallment))}</span>
-                    <span className="text-cream/75">{m.sarMonth}</span>
+                    <span className="num font-display text-5xl font-bold text-burgundy md:text-6xl">{num(Math.round(financing.monthlyInstallment))}</span>
+                    <span className="text-muted">{m.sarMonth}</span>
                   </p>
-                  <p className="mt-5 text-sm leading-relaxed text-cream/75">
+                  <p className="mt-5 text-sm leading-relaxed text-muted">
                     {bankName}
                     {rateN != null ? ` · ${pct(rateN)} ${m.rateKinds[kind]}` : ""} · {t.roi.yearsUnit(num(termN))} ({num(financing.months)} {t.common.months})
                   </p>
                   {bank?.demo ? (
-                    <p className="mt-4 flex gap-2 border-t border-cream/20 pt-4 text-sm leading-relaxed text-gold-2">
+                    <p className="mt-4 flex gap-2 border-t border-line pt-4 text-sm leading-relaxed text-warning">
                       <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
                       {m.demoRateHelp}
                     </p>
                   ) : null}
-                  <dl className="mt-6 grid grid-cols-2 gap-px border-t border-cream/20 pt-6">
+                  <dl className="mt-6 grid grid-cols-2 gap-px border-t border-line pt-6">
                     <div>
-                      <dt className="text-xs text-cream/65">{m.financedAmount}</dt>
+                      <dt className="text-xs text-muted">{m.financedAmount}</dt>
                       <dd className="num mt-1 text-lg">{P(financing.financedAmount)}</dd>
                     </div>
                     <div>
-                      <dt className="text-xs text-cream/65">{m.financingShare}</dt>
+                      <dt className="text-xs text-muted">{m.financingShare}</dt>
                       <dd className="num mt-1 text-lg">{pct(100 - downPct, 1)}</dd>
                     </div>
                   </dl>
@@ -970,9 +970,9 @@ function ResultSummary({ title, rows, highlight }: { title: string; rows: [strin
         ))}
       </dl>
       {highlight ? (
-        <div className="bg-burgundy px-6 py-5 text-cream" aria-live="polite">
-          <p className="text-xs text-cream/70">{highlight[0]}</p>
-          <p className="num mt-1 font-display text-3xl text-gold">{highlight[1]}</p>
+        <div className="border-t-2 border-burgundy bg-paper-2 px-6 py-5" aria-live="polite">
+          <p className="text-xs text-muted">{highlight[0]}</p>
+          <p className="num mt-1 font-display text-3xl text-burgundy">{highlight[1]}</p>
         </div>
       ) : null}
     </div>

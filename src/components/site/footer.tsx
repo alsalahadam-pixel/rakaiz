@@ -5,7 +5,7 @@ import { getSiteSettings, TAGS } from "@/lib/data/public";
 import { getDictionary, localePath, type Locale } from "@/lib/i18n";
 import { pick } from "@/lib/i18n/config";
 import type { SocialSettings } from "@/lib/types";
-import { Logo, LogoMark } from "./logo";
+import { Logo } from "./logo";
 import { WhatsAppIcon } from "./whatsapp-button";
 import { SocialIcon, SOCIAL_LABELS } from "./social-icons";
 import { whatsappHrefServer } from "./whatsapp-link";
@@ -49,11 +49,9 @@ export async function Footer({ locale }: { locale: Locale }) {
   ] as const;
 
   return (
-    <footer className="relative isolate overflow-hidden bg-burgundy-4 text-cream/80">
+    <footer className="relative bg-burgundy-4 text-cream/80">
       <div aria-hidden className="rule-gold absolute inset-x-0 top-0 opacity-70" />
-      <div aria-hidden className="absolute inset-0 -z-10 opacity-[0.05] [background-image:repeating-linear-gradient(90deg,var(--color-gold)_0_1px,transparent_1px_96px)]" />
-      <LogoMark variant="mono" className="pointer-events-none absolute -bottom-36 -z-10 h-[32rem] text-cream/[0.03] ltr:-right-16 rtl:-left-16" />
-      <div className="container-site grid gap-12 py-16 md:py-20 lg:grid-cols-[1.25fr_2.75fr] lg:gap-16">
+      <div className="container-site grid gap-10 py-12 md:py-20 lg:grid-cols-[1.25fr_2.75fr] lg:gap-16">
         <div className="max-w-sm">
           <Logo locale={locale} tone="light" size="lg" showEnglish={locale === "ar"} />
           <p className="mt-8 leading-relaxed text-cream/65">{t.footer.about}</p>
@@ -79,7 +77,7 @@ export async function Footer({ locale }: { locale: Locale }) {
           ) : null}
         </div>
 
-        <div className="grid gap-10 sm:grid-cols-2 md:grid-cols-[0.8fr_0.8fr_0.8fr_1.35fr]">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-9 md:grid-cols-[0.8fr_0.8fr_0.8fr_1.35fr]">
           {columns.map((col) => (
             <div key={col.title}>
               <h2 className="font-display text-sm font-semibold text-gold">{col.title}</h2>

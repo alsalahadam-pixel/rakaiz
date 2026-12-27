@@ -63,17 +63,17 @@ type SeedProperty = {
 
 export const services = [
   {
-    slug: "brokerage", icon: "handshake", image_url: "/images/demo/service-brokerage.jpg",
+    slug: "brokerage", icon: "handshake", image_url: "/images/projects/project-608/01-exterior.webp",
     title_ar: "الوساطة العقارية", title_en: "Real Estate Brokerage",
-    summary_ar: "نمثّلك في البيع والشراء بوساطة مرخّصة، من التسعير والتفاوض حتى الإفراغ.",
-    summary_en: "Licensed representation for buyers and sellers — from pricing and negotiation to title transfer.",
+    summary_ar: "نمثّلك في البيع والشراء، من التسعير والتفاوض حتى الإفراغ.",
+    summary_en: "Representation for buyers and sellers, from pricing and negotiation to title transfer.",
     body_ar: "نعمل معك على تحديد احتياجك بدقة، ثم نرشّح عقارات مطابقة بعد التحقق من الصكوك والمخططات وحالة العقار. نتولّى التفاوض نيابة عنك، ونرتّب المعاينات، ونرافقك في إجراءات الإفراغ والتوثيق.\n\nنلتزم بأنظمة الهيئة العامة للعقار، ونوضح العمولة ومسؤولياتنا كتابياً قبل بدء العمل.",
     body_en: "We define your brief precisely, then shortlist matching properties after checking title deeds, plans and condition. We negotiate on your behalf, arrange viewings and accompany you through transfer and registration.\n\nWe work under the Real Estate General Authority's regulations and set out our commission and responsibilities in writing before we start.",
     highlights_ar: ["التحقق من الصك والمخططات", "تقييم سعري مقارن", "تفاوض نيابة عنك", "مرافقة حتى الإفراغ"],
     highlights_en: ["Title and plan checks", "Comparative pricing", "Negotiation on your behalf", "Support through transfer"],
   },
   {
-    slug: "investment-consulting", icon: "trending-up", image_url: "/images/demo/service-investment.jpg",
+    slug: "investment-consulting", icon: "trending-up", image_url: "/images/projects/project-609/01-exterior.webp",
     title_ar: "الاستشارات الاستثمارية العقارية", title_en: "Real Estate Investment Consulting",
     summary_ar: "دراسات عائد ومخاطر تساعدك على اختيار الأصل المناسب لأهدافك.",
     summary_en: "Return and risk studies that help you choose the right asset for your goals.",
@@ -83,7 +83,7 @@ export const services = [
     highlights_en: ["Yield and cash-flow analysis", "Location and asset comparison", "Financing and exit scenarios"],
   },
   {
-    slug: "development", icon: "building", image_url: "/images/demo/service-development.jpg",
+    slug: "development", icon: "building", image_url: "/images/projects/project-580/00-hero-dusk.webp",
     title_ar: "التطوير العقاري", title_en: "Real Estate Development",
     summary_ar: "نطوّر مشاريع سكنية بمعايير تصميم وجودة تنفيذ عالية.",
     summary_en: "We develop residential projects to high design and construction standards.",
@@ -93,7 +93,7 @@ export const services = [
     highlights_en: ["Feasibility studies", "Design and delivery management", "Landowner partnerships"],
   },
   {
-    slug: "property-management", icon: "key", image_url: "/images/demo/service-management.jpg",
+    slug: "property-management", icon: "key", image_url: "/images/projects/project-608/02-entrance.webp",
     title_ar: "إدارة الأملاك", title_en: "Property Management",
     summary_ar: "نُدير عقارك المؤجر: التسويق والتحصيل والصيانة والتقارير الدورية.",
     summary_en: "We run your let property: marketing, rent collection, maintenance and periodic reporting.",
@@ -103,7 +103,7 @@ export const services = [
     highlights_en: ["Ejar contract registration", "Collection and follow-up", "Routine maintenance", "Monthly reports"],
   },
   {
-    slug: "financing-solutions", icon: "landmark", image_url: "/images/demo/service-financing.jpg",
+    slug: "financing-solutions", icon: "landmark", image_url: "/images/projects/project-580/03-hall.webp",
     title_ar: "حلول التمويل العقاري", title_en: "Real Estate Financing Solutions",
     summary_ar: "نقارن عروض التمويل ونرافقك في التقديم حتى الموافقة.",
     summary_en: "We compare financing offers and support your application through to approval.",
@@ -113,7 +113,7 @@ export const services = [
     highlights_en: ["Affordability assessment", "Bank offer comparison", "Document preparation and follow-up"],
   },
   {
-    slug: "buying-selling", icon: "arrow-left-right", image_url: "/images/demo/service-selling.jpg",
+    slug: "buying-selling", icon: "arrow-left-right", image_url: "/images/projects/project-608/03-majlis.webp",
     title_ar: "بيع وشراء العقارات", title_en: "Property Buying and Selling",
     summary_ar: "تسويق احترافي لعقارك ووصول إلى مشترين جادين.",
     summary_en: "Professional marketing for your property and access to serious buyers.",
@@ -123,7 +123,7 @@ export const services = [
     highlights_en: ["Valuation from comparable deals", "Professional photography", "Viewing management"],
   },
   {
-    slug: "investment-opportunities", icon: "gem", image_url: "/images/demo/service-opportunities.jpg",
+    slug: "investment-opportunities", icon: "gem", image_url: "/images/projects/project-580/01-exterior.webp",
     title_ar: "الفرص الاستثمارية", title_en: "Investment Opportunities",
     summary_ar: "فرص مختارة في أصول مدرّة للدخل وأراضٍ ذات قيمة مستقبلية.",
     summary_en: "Selected income-producing assets and land with future value.",

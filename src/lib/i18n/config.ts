@@ -29,18 +29,23 @@ export function stripLocale(pathname: string): string {
 }
 
 /** Picks the localized field, falling back to Arabic when the English copy is empty. */
+/** Listing text may be typed with ١٢٣ or 123; show one numeral system across the site. */
+function withSiteDigits(text: string): string {
+  return text.replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660));
+}
+
 export function pick(row: object, field: string, locale: Locale): string {
   const r = row as Record<string, unknown>;
   const primary = r[`${field}_${locale}`];
-  if (typeof primary === "string" && primary.trim() !== "") return primary;
+  if (typeof primary === "string" && primary.trim() !== "") return withSiteDigits(primary);
   const fallback = r[`${field}_ar`];
-  return typeof fallback === "string" ? fallback : "";
+  return typeof fallback === "string" ? withSiteDigits(fallback) : "";
 }
 
 export function pickList(row: object, field: string, locale: Locale): string[] {
   const r = row as Record<string, unknown>;
   const primary = r[`${field}_${locale}`];
-  if (Array.isArray(primary) && primary.length > 0) return primary as string[];
+  if (Array.isArray(primary) && primary.length > 0) return (primary as string[]).map(withSiteDigits);
   const fallback = r[`${field}_ar`];
-  return Array.isArray(fallback) ? (fallback as string[]) : [];
+  return Array.isArray(fallback) ? (fallback as string[]).map(withSiteDigits) : [];
 }

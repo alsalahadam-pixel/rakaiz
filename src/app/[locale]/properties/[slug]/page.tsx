@@ -118,7 +118,7 @@ async function PropertyDetails({ params }: { params: PageProps<"/[locale]/proper
               <Badge>{t.purposes[p.purpose]}</Badge>
               {p.is_demo ? <Badge tone="gold">{t.common.demo}</Badge> : null}
             </div>
-            <h1 className="mt-4 text-3xl leading-[1.25] md:text-[2.8rem]">{title}</h1>
+            <h1 className="mt-3 text-[1.7rem] leading-[1.3] text-burgundy md:text-[2.5rem]">{title}</h1>
             <p className="mt-3 flex items-center gap-1.5 text-muted">
               <MapPin className="h-4 w-4" aria-hidden />
               {locationLabel(p, locale)}
@@ -134,25 +134,18 @@ async function PropertyDetails({ params }: { params: PageProps<"/[locale]/proper
           </div>
           <div className="md:text-end">
             <p className="text-sm text-muted">{t.common.price}</p>
-            <p className="num mt-1 font-display text-4xl text-burgundy">{formatPrice(p.price, locale)}</p>
+            <p className="num mt-1 font-display text-3xl font-bold text-ink md:text-4xl">{formatPrice(p.price, locale)}</p>
           </div>
         </header>
       </div>
 
       <div className="container-site mt-8">
         <Gallery images={images} title={title} />
-        <div className="mt-6 grid grid-cols-2 gap-2 lg:hidden">
-          <a href="#request-info" className={buttonClasses("primary", "lg", "w-full px-3 text-sm")}>
-            {t.property.requestInfo}
-          </a>
-          <a href="#schedule-consultation" className={buttonClasses("outline", "lg", "w-full px-3 text-sm")}>
-            {t.property.scheduleConsult}
-          </a>
-        </div>
       </div>
 
-      <div className="container-site mt-12 grid gap-12 pb-20 lg:grid-cols-[1fr_22rem] lg:gap-16">
+      <div className="container-site mt-7 grid gap-12 md:mt-12 pb-20 lg:grid-cols-[1fr_22rem] lg:gap-16">
         <div className="min-w-0">
+          <div>
           <ul className="flex flex-wrap gap-x-10 gap-y-4 border-y border-line py-6 text-ink-2">
             {!isLand && p.bedrooms > 0 ? (
               <li className="flex items-center gap-2.5">
@@ -264,6 +257,17 @@ async function PropertyDetails({ params }: { params: PageProps<"/[locale]/proper
             </div>
           </section>
 
+          {/* Phones: both actions stay in reach while reading; the bar ends where the form begins. */}
+          <div data-action-bar className="sticky bottom-0 z-20 -mx-5 mt-10 grid grid-cols-2 gap-2 border-t border-line bg-ivory px-5 py-3 md:-mx-8 md:px-8 lg:hidden">
+            <a href="#request-info" className={buttonClasses("primary", "md", "px-2 text-sm")}>
+              {t.property.requestInfo}
+            </a>
+            <a href="#schedule-consultation" className={buttonClasses("outline", "md", "px-2 text-sm")}>
+              {t.property.scheduleConsult}
+            </a>
+          </div>
+          </div>
+
           <section className="mt-14 scroll-mt-28" aria-labelledby="inquiry-title">
             <h2 id="inquiry-title" className="sr-only">
               {t.property.requestInfo}
@@ -280,9 +284,9 @@ async function PropertyDetails({ params }: { params: PageProps<"/[locale]/proper
         </div>
 
         <aside className="hidden lg:sticky lg:top-28 lg:block lg:self-start">
-          <div className="bg-ivory p-6 ring-1 ring-line">
+          <div className="bg-ivory p-6 shadow-card ring-1 ring-line">
             <p className="text-sm text-muted">{t.common.price}</p>
-            <p className="num mt-1 font-display text-3xl text-burgundy">{formatPrice(p.price, locale)}</p>
+            <p className="num mt-1 font-display text-3xl font-bold text-burgundy">{formatPrice(p.price, locale)}</p>
             <p className="num mt-2 text-sm text-muted">
               {t.common.reference}: <span dir="ltr">{p.reference_code}</span>
             </p>
@@ -300,10 +304,10 @@ async function PropertyDetails({ params }: { params: PageProps<"/[locale]/proper
       </div>
 
       {related.length > 0 ? (
-        <section className="border-t border-line bg-paper-2/50 py-16 md:py-20" aria-labelledby="related">
+        <section className="bg-paper-2 py-14 md:py-20" aria-labelledby="related">
           <div className="container-site">
             <h2 id="related" className="text-3xl">{t.property.related}</h2>
-            <div className="mt-10 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+            <div className="card-rail mt-8 sm:grid-cols-2 xl:grid-cols-3">
               {related.map((r) => (
                 <PropertyCard key={r.id} property={r} locale={locale} />
               ))}

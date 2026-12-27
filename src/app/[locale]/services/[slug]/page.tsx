@@ -7,7 +7,6 @@ import { getPublishedServiceSlugs, getServiceBySlug, getServices } from "@/lib/d
 import { getT } from "@/lib/i18n/server";
 import { localePath, pick, pickList } from "@/lib/i18n";
 import { buttonClasses } from "@/components/ui/button";
-import { LightBackdrop } from "@/components/ui/section";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { ServiceIcon } from "@/components/site/service-icon";
 import { SmartImage } from "@/components/site/smart-image";
@@ -50,25 +49,21 @@ async function ServiceDetails({ params }: { params: PageProps<"/[locale]/service
 
   return (
     <article>
-      <header className="relative isolate overflow-hidden bg-paper-2 text-ink">
-        <LightBackdrop />
-        <div className="container-site grid gap-10 pb-12 pt-9 md:pb-16 md:pt-12 lg:grid-cols-[1.1fr_1fr] lg:items-end lg:gap-16">
-          <div className="animate-fade-up">
+      <header className="relative bg-paper-2 lg:min-h-[32rem]">
+        <div className="container-site lg:grid lg:min-h-[inherit] lg:grid-cols-2">
+          <div className="animate-fade-up pb-10 pt-7 md:pt-10 lg:pb-16 lg:pe-14">
             <Breadcrumbs locale={locale} items={[{ label: t.nav.home, href: L("/") }, { label: t.services.title, href: L("/services") }, { label: title }]} />
-            <span className="mt-10 flex h-16 w-16 items-center justify-center border border-gold/60 text-burgundy">
-              <ServiceIcon name={s.icon} className="h-7 w-7" />
-            </span>
-            <h1 className="mt-6 text-4xl font-bold leading-[1.2] text-burgundy md:text-[3.1rem]">{title}</h1>
+            <ServiceIcon name={s.icon} className="mt-10 h-9 w-9 text-gold-deep lg:mt-16" />
+            <h1 className="mt-5 text-[2.1rem] font-bold leading-[1.2] text-burgundy md:text-[3.1rem]">{title}</h1>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink-2">{pick(s, "summary", locale)}</p>
             <a href="#service-request" className={buttonClasses("primary", "lg", "mt-9")}>
               {t.services.request}
             </a>
           </div>
-          <figure className="animate-unveil relative aspect-[4/3] overflow-hidden bg-paper-3 shadow-panel">
-            <SmartImage src={s.image_url ?? ""} alt={title} fill preload sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
-            <span aria-hidden className="pointer-events-none absolute inset-3 border border-gold/50 sm:inset-4" />
-          </figure>
         </div>
+        <figure className="relative aspect-[4/3] overflow-hidden bg-paper-3 sm:aspect-[16/9] lg:absolute lg:inset-y-0 lg:end-0 lg:aspect-auto lg:w-1/2">
+          <SmartImage src={s.image_url ?? ""} alt="" fill preload sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+        </figure>
       </header>
 
       <div className="container-site grid gap-14 py-14 md:py-20 lg:grid-cols-[1.4fr_1fr] lg:gap-20">
@@ -88,7 +83,7 @@ async function ServiceDetails({ params }: { params: PageProps<"/[locale]/service
         ) : null}
       </div>
 
-      <section id="service-request" className="scroll-mt-24 border-t border-line bg-paper-2/60 py-16 md:py-20">
+      <section id="service-request" className="scroll-mt-24 bg-paper-2 py-14 md:py-20">
         <div className="container-site grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
           <div>
             <h2 className="text-3xl">{t.services.requestTitle}</h2>

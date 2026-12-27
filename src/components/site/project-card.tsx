@@ -27,7 +27,7 @@ export function ProjectCard({
 
   return (
     <article className={cn("card-lift group grid bg-ivory", layout === "wide" && "md:grid-cols-[1.25fr_1fr]")}>
-      <div className={cn("relative overflow-hidden bg-paper-2", layout === "wide" ? "aspect-[16/10] md:aspect-auto md:min-h-[26rem]" : "aspect-[16/11]")}>
+      <div className={cn("relative overflow-hidden bg-paper-2", layout === "wide" ? "aspect-[16/10] md:aspect-auto md:min-h-[26rem]" : "aspect-[4/3]")}>
         <SmartImage
           src={p.cover_image ?? ""}
           alt={name}
@@ -56,19 +56,22 @@ export function ProjectCard({
         <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-line pt-5 text-sm">
           <div>
             <dt className="text-muted">{t.common.startingFrom}</dt>
-            <dd className="num mt-1 font-display text-lg text-burgundy">{p.starting_price ? formatPrice(p.starting_price, locale) : "—"}</dd>
+            <dd className="num mt-1 font-display text-xl font-bold text-burgundy">{p.starting_price ? formatPrice(p.starting_price, locale) : "—"}</dd>
           </div>
           <div>
-            <dt className="text-muted">{t.common.availableUnits}</dt>
-            <dd className="num mt-1 text-lg text-ink">
-              {formatNumber(p.available_units, locale)}
-              {p.total_units ? <span className="text-sm text-muted"> / {formatNumber(p.total_units, locale)}</span> : null}
-            </dd>
-          </div>
-          <div className="col-span-2">
             <dt className="text-muted">{t.projects.propertyTypes}</dt>
-            <dd className="mt-1 text-ink-2">{types || "—"}</dd>
+            <dd className="mt-1 text-base text-ink">{types || "—"}</dd>
           </div>
+          {/* A single listing says nothing about how many homes the building holds, so only real counts show. */}
+          {p.total_units || p.available_units > 1 ? (
+            <div className="col-span-2 flex items-baseline gap-2">
+              <dt className="text-muted">{t.common.availableUnits}</dt>
+              <dd className="num text-base text-ink">
+                {formatNumber(p.available_units, locale)}
+                {p.total_units ? <span className="text-sm text-muted"> / {formatNumber(p.total_units, locale)}</span> : null}
+              </dd>
+            </div>
+          ) : null}
         </dl>
 
         <span className="mt-6 inline-flex items-center gap-2 text-[0.95rem] font-medium text-burgundy">

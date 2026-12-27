@@ -253,23 +253,23 @@ export function RoiCalculator({ initial, costPercent, banks, defaultTerm, maxTer
 
       {/* Results */}
       <aside className="lg:sticky lg:top-28 lg:self-start" aria-labelledby="roi-results">
-        <div className="bg-burgundy p-6 text-cream md:p-8" aria-live="polite">
-          <h2 id="roi-results" className="text-2xl text-cream">{r.resultsTitle}</h2>
+        <div className="border-t-2 border-burgundy bg-ivory p-6 shadow-card md:p-8" aria-live="polite">
+          <h2 id="roi-results" className="text-2xl">{r.resultsTitle}</h2>
           {!ready ? (
-            <p className="mt-6 text-cream/75">{r.emptyState}</p>
+            <p className="mt-6 text-muted">{r.emptyState}</p>
           ) : (
             <>
-              <dl className="mt-6 grid grid-cols-2 gap-px bg-cream/15">
-                <div className="flex flex-col bg-burgundy py-4 pe-4">
-                  <dt className="text-sm text-cream/70">{r.netYield}</dt>
-                  <dd className={cn("num order-first font-display text-4xl", res.netYieldPercent < 0 ? "text-[#f0b4a8]" : "text-gold")}>{pct(res.netYieldPercent)}</dd>
+              <dl className="mt-6 grid grid-cols-2 gap-px bg-line">
+                <div className="flex flex-col bg-ivory py-4 pe-4">
+                  <dt className="text-sm text-muted">{r.netYield}</dt>
+                  <dd className={cn("num order-first font-display text-4xl", res.netYieldPercent < 0 ? "text-danger" : "text-burgundy")}>{pct(res.netYieldPercent)}</dd>
                 </div>
-                <div className="flex flex-col bg-burgundy py-4 ps-4">
-                  <dt className="text-sm text-cream/70">{r.grossYield}</dt>
-                  <dd className="num order-first font-display text-4xl text-cream">{pct(res.grossYieldPercent)}</dd>
+                <div className="flex flex-col bg-ivory py-4 ps-4">
+                  <dt className="text-sm text-muted">{r.grossYield}</dt>
+                  <dd className="num order-first font-display text-4xl text-ink">{pct(res.grossYieldPercent)}</dd>
                 </div>
               </dl>
-              <dl className="mt-4 divide-y divide-cream/12 text-[0.95rem]">
+              <dl className="mt-4 divide-y divide-line text-[0.95rem]">
                 {[
                   [r.noi, P(res.netOperatingIncome)],
                   [r.opex, P(res.operatingExpenses)],
@@ -277,20 +277,20 @@ export function RoiCalculator({ initial, costPercent, banks, defaultTerm, maxTer
                   [r.payback, res.paybackYears ? r.yearsUnit(formatNumber(res.paybackYears, locale, 1)) : r.noPayback],
                 ].map(([k, v]) => (
                   <div key={k} className="flex items-center justify-between gap-4 py-3">
-                    <dt className="text-cream/75">{k}</dt>
+                    <dt className="text-muted">{k}</dt>
                     <dd className="num font-medium">{v}</dd>
                   </div>
                 ))}
               </dl>
               {res.financing ? (
-                <div className="mt-4 border-t border-cream/25 pt-4">
+                <div className="mt-4 border-t border-line pt-4">
                   <div className="flex items-baseline justify-between gap-4">
-                    <span className="text-cream/75">{r.cashOnCash}</span>
-                    <span className={cn("num font-display text-3xl", (res.financing.cashOnCashPercent ?? 0) < 0 ? "text-[#f0b4a8]" : "text-gold")}>
+                    <span className="text-muted">{r.cashOnCash}</span>
+                    <span className={cn("num font-display text-3xl", (res.financing.cashOnCashPercent ?? 0) < 0 ? "text-danger" : "text-burgundy")}>
                       {res.financing.cashOnCashPercent != null ? pct(res.financing.cashOnCashPercent) : "—"}
                     </span>
                   </div>
-                  <dl className="mt-2 divide-y divide-cream/12 text-[0.95rem]">
+                  <dl className="mt-2 divide-y divide-line text-[0.95rem]">
                     {[
                       [r.monthlyInstallment, P(res.financing.monthlyInstallment)],
                       [r.debtService, P(res.financing.annualDebtService)],
@@ -299,14 +299,14 @@ export function RoiCalculator({ initial, costPercent, banks, defaultTerm, maxTer
                       [r.cashInvested, P(res.financing.cashInvested)],
                     ].map(([k, v]) => (
                       <div key={k} className="flex items-center justify-between gap-4 py-2.5">
-                        <dt className="text-cream/75">{k}</dt>
+                        <dt className="text-muted">{k}</dt>
                         <dd className="num font-medium">{v}</dd>
                       </div>
                     ))}
                   </dl>
                 </div>
               ) : financed ? (
-                <p className="mt-4 border-t border-cream/25 pt-4 text-sm text-cream/75">{t.mortgage.validation.rate}</p>
+                <p className="mt-4 border-t border-line pt-4 text-sm text-muted">{t.mortgage.validation.rate}</p>
               ) : null}
             </>
           )}

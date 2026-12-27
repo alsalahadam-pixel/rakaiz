@@ -8,13 +8,13 @@ import { getT } from "@/lib/i18n/server";
 import { localePath, pick, pickList } from "@/lib/i18n";
 import { formatDate, formatNumber, formatPercent, formatPrice } from "@/lib/format";
 import { Badge } from "@/components/ui/badge";
+import { cn } from "@/lib/cn";
+import { SmartImage } from "@/components/site/smart-image";
 import { buttonClasses } from "@/components/ui/button";
-import { LightBackdrop } from "@/components/ui/section";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { Gallery } from "@/components/site/gallery";
 import { MapEmbed } from "@/components/site/map-embed";
 import { VideoTour } from "@/components/site/video-tour";
-import { SmartImage } from "@/components/site/smart-image";
 import { PropertyCard, locationLabel } from "@/components/site/property-card";
 import { LeadForm } from "@/components/site/lead-form";
 
@@ -62,56 +62,64 @@ async function ProjectDetails({ params }: { params: PageProps<"/[locale]/project
   const name = pick(p, "name", locale);
   const units = await getProjectUnits(p.id);
   const features = pickList(p, "features", locale);
-  const images = p.images.map((img) => ({ url: img.url, alt: pick(img, "alt", locale) || name }));
+  const photos = p.images.map((img) => ({ url: img.url, alt: pick(img, "alt", locale) || name }));
+  // The gallery opens the page, led by the cover photo.
+  const images = p.cover_image
+    ? [photos.find((i) => i.url === p.cover_image) ?? { url: p.cover_image, alt: name }, ...photos.filter((i) => i.url !== p.cover_image)]
+    : photos;
   const types = p.property_types.map((k) => t.propertyTypes[k]).join(locale === "ar" ? "، " : ", ");
 
   const facts: [string, React.ReactNode][] = [
     [t.projects.status, t.projectStatus[p.status]],
     [t.common.startingFrom, p.starting_price ? formatPrice(p.starting_price, locale) : "—"],
-    [t.common.availableUnits, `${formatNumber(p.available_units, locale)}${p.total_units ? ` / ${formatNumber(p.total_units, locale)}` : ""}`],
     [t.projects.propertyTypes, types || "—"],
   ];
+  if (p.total_units || p.available_units > 1)
+    facts.push([t.common.availableUnits, `${formatNumber(p.available_units, locale)}${p.total_units ? ` / ${formatNumber(p.total_units, locale)}` : ""}`]);
   if (p.completion_date) facts.push([t.projects.completionDate, formatDate(p.completion_date, locale)]);
+
+  const inquiryForm = (
+    <LeadForm
+      type="project"
+      source={`project:${p.slug}`}
+      hidden={{ project_id: p.id, details: { project: p.slug } }}
+      defaults={{ message: `${t.whatsapp.greeting} ${name}` }}
+      submitLabel={t.projects.inquire}
+    />
+  );
 
   return (
     <article>
-      <header className="relative isolate overflow-hidden bg-paper-2 text-ink">
-        <LightBackdrop />
-        <div className="container-site grid gap-10 pb-12 pt-9 md:pb-16 md:pt-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
-          <div className="flex flex-col">
-            <Breadcrumbs locale={locale} items={[{ label: t.nav.home, href: L("/") }, { label: t.projects.title, href: L("/projects") }, { label: name }]} />
-            <div className="animate-fade-up mt-12 lg:mb-6 lg:mt-auto lg:pt-16">
-              <div className="flex flex-wrap gap-2">
-                <Badge tone="burgundy">{t.projectStatus[p.status]}</Badge>
-                {p.is_demo ? <Badge tone="gold">{t.common.demo}</Badge> : null}
-              </div>
-              <h1 className="mt-5 max-w-3xl text-4xl font-bold leading-[1.15] text-burgundy md:text-[3.6rem]">{name}</h1>
-              <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink-2">{pick(p, "tagline", locale)}</p>
-              <p className="mt-5 flex items-center gap-1.5 text-ink-2">
-                <MapPin className="h-4 w-4 text-gold" aria-hidden />
-                {locationLabel(p, locale)}
-              </p>
-            </div>
+      <div className="container-site pt-7 md:pt-10">
+        <Breadcrumbs locale={locale} items={[{ label: t.nav.home, href: L("/") }, { label: t.projects.title, href: L("/projects") }, { label: name }]} />
+        <header className="animate-fade-up mt-6 md:mt-8">
+          <div className="flex flex-wrap gap-2">
+            <Badge tone="success">{t.projectStatus[p.status]}</Badge>
+            {p.is_demo ? <Badge tone="gold">{t.common.demo}</Badge> : null}
           </div>
-          <figure className="animate-unveil relative aspect-[4/3] overflow-hidden bg-paper-3 shadow-panel sm:aspect-[16/10] lg:aspect-[5/6] lg:max-h-[38rem] lg:w-full">
-            <SmartImage src={p.cover_image ?? ""} alt={name} fill preload sizes="(min-width: 1024px) 42vw, 100vw" className="object-cover" />
-            <span aria-hidden className="pointer-events-none absolute inset-3 border border-gold/55 sm:inset-4" />
-          </figure>
+          <h1 className="mt-3 max-w-3xl text-[2.1rem] font-bold leading-[1.2] text-burgundy md:text-[3.1rem]">{name}</h1>
+          <div className="mt-3 flex flex-col gap-2 text-[1.05rem] text-ink-2 md:flex-row md:items-center md:justify-between">
+            <p>{pick(p, "tagline", locale)}</p>
+            <p className="flex items-center gap-1.5 text-muted">
+              <MapPin className="h-4 w-4 text-gold-deep" aria-hidden />
+              {locationLabel(p, locale)}
+            </p>
+          </div>
+        </header>
+        <div className="mt-6 md:mt-8">
+          <Gallery images={images} title={name} />
         </div>
-      </header>
-
-      <div className="border-b border-line bg-ivory">
-        <dl className="container-site grid grid-cols-2 gap-x-6 gap-y-6 py-8 md:grid-cols-5">
+        <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-6 border-y border-line py-6 md:flex md:flex-wrap md:gap-x-20 md:py-8">
           {facts.map(([k, v]) => (
             <div key={k} className="flex flex-col">
               <dt className="text-sm text-muted">{k}</dt>
-              <dd className="num mt-1.5 text-lg font-medium text-ink">{v}</dd>
+              <dd className="num mt-1 text-lg font-medium text-ink">{v}</dd>
             </div>
           ))}
         </dl>
       </div>
 
-      <div className="container-site grid gap-14 py-14 md:py-20 lg:grid-cols-[1fr_22rem] lg:gap-16">
+      <div className="container-site grid gap-12 py-10 md:py-14 lg:grid-cols-[1fr_22rem] lg:gap-16">
         <div className="min-w-0">
           <div className="prose-rk whitespace-pre-line text-[1.08rem]">{pick(p, "description", locale)}</div>
 
@@ -154,13 +162,6 @@ async function ProjectDetails({ params }: { params: PageProps<"/[locale]/project
             </section>
           ) : null}
 
-          {images.length > 0 ? (
-            <section className="mt-14" aria-labelledby="project-gallery">
-              <h2 id="project-gallery" className="mb-6 text-2xl">{t.common.gallery}</h2>
-              <Gallery images={images} title={name} />
-            </section>
-          ) : null}
-
           <section className="mt-14" aria-labelledby="project-location">
             <h2 id="project-location" className="text-2xl">{t.property.locationTitle}</h2>
             {pick(p, "address", locale) ? <p className="mt-3 text-muted">{pick(p, "address", locale)}</p> : null}
@@ -198,52 +199,80 @@ async function ProjectDetails({ params }: { params: PageProps<"/[locale]/project
               </ul>
             </section>
           ) : null}
-          <div className="bg-burgundy p-6 text-cream">
-            <p className="text-lg leading-relaxed">{t.projects.inquiryTitle}</p>
-            <a href="#project-inquiry" className={buttonClasses("light", "lg", "mt-5 w-full")}>
-              {t.projects.inquire}
-            </a>
+          <div className="bg-ivory p-6 shadow-card ring-1 ring-line">
+            {p.starting_price ? (
+              <>
+                <p className="text-sm text-muted">{t.common.startingFrom}</p>
+                <p className="num mt-1 font-display text-3xl font-bold text-burgundy">{formatPrice(p.starting_price, locale)}</p>
+              </>
+            ) : null}
+            <div className="mt-5 grid gap-2.5">
+              <a href="#project-inquiry" className={buttonClasses("primary", "lg", "w-full")}>
+                {t.projects.inquire}
+              </a>
+              <a href="#units" className={buttonClasses("outline", "lg", "w-full")}>
+                {t.projects.units}
+              </a>
+            </div>
           </div>
         </aside>
       </div>
 
-      <section className="border-t border-line bg-paper-2/50 py-16 md:py-20" aria-labelledby="units">
-        <div className="container-site">
-          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-            <h2 id="units" className="text-3xl">{t.projects.units}</h2>
-            {units.length > 0 ? (
-              <Link href={L(`/properties?project=${p.slug}`)} className={buttonClasses("outline")}>
-                {t.common.viewAll}
-              </Link>
-            ) : null}
-          </div>
-          {units.length > 0 ? (
-            <div className="mt-10 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
-              {units.slice(0, 6).map((u) => (
-                <PropertyCard key={u.id} property={u} locale={locale} />
-              ))}
+      {units.length === 1 ? (
+        // One home on offer: show it beside the enquiry form instead of alone in a wide band.
+        <section className="bg-paper-2 py-14 md:py-20" aria-labelledby="units">
+          <div className="container-site grid gap-12 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
+            <div>
+              <h2 id="units" className="scroll-mt-28 text-[1.6rem] md:text-[1.9rem]">{t.projects.units}</h2>
+              <div className="mt-6 md:mt-8">
+                <PropertyCard property={units[0]} locale={locale} />
+              </div>
             </div>
-          ) : (
-            <p className="mt-8 text-muted">{t.projects.noUnits}</p>
-          )}
-        </div>
-      </section>
-
-      <section id="project-inquiry" className="scroll-mt-24 py-16 md:py-20">
-        <div className="container-site grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
-          <div>
-            <h2 className="text-3xl">{t.projects.inquiryTitle}</h2>
-            <p className="mt-4 leading-relaxed text-muted">{name}</p>
+            <div id="project-inquiry" className="scroll-mt-28">
+              <h2 className="text-[1.6rem] md:text-[1.9rem]">{t.projects.inquiryTitle}</h2>
+              <div className="mt-6 md:mt-8">{inquiryForm}</div>
+            </div>
           </div>
-          <LeadForm
-            type="project"
-            source={`project:${p.slug}`}
-            hidden={{ project_id: p.id, details: { project: p.slug } }}
-            defaults={{ message: `${t.whatsapp.greeting} ${name}` }}
-            submitLabel={t.projects.inquire}
-          />
-        </div>
-      </section>
+        </section>
+      ) : (
+        <>
+          <section className="bg-paper-2 py-14 md:py-20" aria-labelledby="units">
+            <div className="container-site">
+              <div className="flex items-end justify-between gap-4">
+                <h2 id="units" className="scroll-mt-28 text-[1.6rem] md:text-[1.9rem]">{t.projects.units}</h2>
+                {units.length > 0 ? (
+                  <Link href={L(`/properties?project=${p.slug}`)} className="link-underline shrink-0 text-burgundy">
+                    {t.common.viewAll}
+                  </Link>
+                ) : null}
+              </div>
+              {units.length > 0 ? (
+                <div className={cn("card-rail mt-6 sm:grid-cols-2 md:mt-8", units.length === 4 ? "xl:grid-cols-4" : "xl:grid-cols-3")}>
+                  {units.slice(0, 6).map((u) => (
+                    <PropertyCard key={u.id} property={u} locale={locale} />
+                  ))}
+                </div>
+              ) : (
+                <p className="mt-6 text-muted">{t.projects.noUnits}</p>
+              )}
+            </div>
+          </section>
+          <section id="project-inquiry" className="scroll-mt-24 py-14 md:py-20">
+            <div className="container-site grid gap-8 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+              <div className="flex flex-col">
+                <h2 className="text-[1.6rem] md:text-[1.9rem]">{t.projects.inquiryTitle}</h2>
+                <p className="mt-2 leading-relaxed text-muted">{name}</p>
+                {images[1] ? (
+                  <div className="relative mt-8 hidden min-h-64 flex-1 overflow-hidden bg-paper-3 lg:block">
+                    <SmartImage src={images[1].url} alt={images[1].alt} fill sizes="36vw" className="object-cover" />
+                  </div>
+                ) : null}
+              </div>
+              {inquiryForm}
+            </div>
+          </section>
+        </>
+      )}
     </article>
   );
 }

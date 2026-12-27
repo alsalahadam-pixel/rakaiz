@@ -6,6 +6,16 @@ import { cn } from "@/lib/cn";
 import { LogoMark } from "./logo";
 
 /**
+ * Resized copies are cached by address, so a retouched file under the same name would keep
+ * showing its old version. Raise this number whenever files in public/images/projects change.
+ */
+const PROJECT_PHOTOS_VERSION = 2;
+
+export function photoSrc<T>(src: T): T | string {
+  return typeof src === "string" && src.startsWith("/images/projects/") ? `${src}?v=${PROJECT_PHOTOS_VERSION}` : src;
+}
+
+/**
  * next/image with a branded fallback when a source is missing or fails to load,
  * so a broken upload never leaves an empty frame.
  */
@@ -44,5 +54,5 @@ export function SmartImage({
       </div>
     );
   }
-  return <Image src={src} alt={alt} className={className} onError={() => setFailed(true)} {...props} />;
+  return <Image src={photoSrc(src)} alt={alt} className={className} onError={() => setFailed(true)} {...props} />;
 }

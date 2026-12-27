@@ -19,6 +19,14 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
+/** Rows of three, with the remainder as a wider opening row, so the last row is never left half empty. */
+function spanFor(i: number, count: number) {
+  const rest = count % 3;
+  if (rest === 1 && count >= 4) return i < 4 ? "md:col-span-3" : "md:col-span-2";
+  if (rest === 2) return i < 2 ? "md:col-span-3" : "md:col-span-2";
+  return rest === 1 ? "md:col-span-6" : "md:col-span-2";
+}
+
 export default async function ServicesPage() {
   const { locale, t } = await getT();
   const services = await getServices();
@@ -35,29 +43,31 @@ export default async function ServicesPage() {
         {services.length === 0 ? (
           <p className="bg-ivory px-6 py-16 text-center text-muted ring-1 ring-line">{t.services.empty}</p>
         ) : (
-          <ul className="grid gap-x-8 gap-y-14 md:grid-cols-2 xl:grid-cols-3">
+          <ul className="grid gap-x-8 gap-y-7 md:grid-cols-6 md:gap-y-14">
             {services.map((s, i) => (
-              <li key={s.id}>
-                <Link href={localePath(locale, `/services/${s.slug}`)} className="group block">
-                  <div className="relative aspect-[3/2] overflow-hidden bg-paper-2">
-                    <SmartImage src={s.image_url ?? ""} alt="" fill preload={i < 3} sizes="(min-width: 1280px) 30vw, (min-width: 768px) 50vw, 100vw" className="img-zoom object-cover" />
+              <li key={s.id} className={spanFor(i, services.length)}>
+                <Link href={localePath(locale, `/services/${s.slug}`)} className="group grid grid-cols-[6.5rem_1fr] items-start gap-4 md:block">
+                  <div className="relative h-28 overflow-hidden bg-paper-2 md:h-72 xl:h-80">
+                    <SmartImage src={s.image_url ?? ""} alt="" fill preload={i < 3} sizes="(min-width: 768px) 50vw, 100vw" className="img-zoom object-cover" />
                   </div>
-                  <div className="mt-6 flex items-center gap-3">
-                    <ServiceIcon name={s.icon} className="h-6 w-6 text-gold-deep" />
-                    <h2 className="font-sans text-xl font-medium text-ink transition-colors group-hover:text-burgundy">{pick(s, "title", locale)}</h2>
+                  <div>
+                  <div className="flex items-center gap-3 md:mt-6">
+                    <ServiceIcon name={s.icon} className="hidden h-6 w-6 text-gold-deep md:block" />
+                    <h2 className="font-sans text-[1.1rem] font-medium leading-snug md:text-xl text-ink transition-colors group-hover:text-burgundy">{pick(s, "title", locale)}</h2>
                   </div>
-                  <p className="mt-3 leading-relaxed text-muted">{pick(s, "summary", locale)}</p>
-                  <span className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-burgundy">
+                  <p className="mt-1.5 text-[0.95rem] leading-relaxed text-muted md:mt-3 md:text-base">{pick(s, "summary", locale)}</p>
+                  <span className="mt-4 hidden md:inline-flex items-center gap-2 text-sm font-medium text-burgundy">
                     {t.common.learnMore}
                     <Arrow className="h-4 w-4 transition-transform duration-300 ltr:group-hover:translate-x-1 rtl:group-hover:-translate-x-1" aria-hidden />
                   </span>
+                  </div>
                 </Link>
               </li>
             ))}
           </ul>
         )}
       </section>
-      <section className="border-t border-line bg-paper-2/60 py-16 md:py-20">
+      <section className="bg-paper-2 py-14 md:py-20">
         <div className="container-site grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
           <div>
             <h2 className="text-3xl">{t.services.requestTitle}</h2>

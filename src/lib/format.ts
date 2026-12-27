@@ -1,10 +1,11 @@
 import type { Locale } from "./i18n/config";
 
 /**
- * Arabic pages render Arabic-Indic digits (١٢٣) with Arabic separators, the
- * standard ar-SA convention. Switch to "latn" here for Western digits.
+ * Arabic pages use Western digits (123), as Saudi property listings, the project
+ * numbers (609, 608, 580) and the calculator inputs do, so one line never mixes two
+ * numeral systems. Switch to "arab" here (and in `withSiteDigits`) for ١٢٣.
  */
-export const ARABIC_NUMBERING: "arab" | "latn" = "arab";
+export const ARABIC_NUMBERING: "arab" | "latn" = "latn";
 
 function intlLocale(locale: Locale): string {
   return locale === "ar" ? `ar-SA-u-nu-${ARABIC_NUMBERING}` : "en-US";
@@ -30,14 +31,14 @@ export function currencyLabel(locale: Locale): string {
   return locale === "ar" ? "ر.س" : "SAR";
 }
 
-/** 1250000 → "١٬٢٥٠٬٠٠٠ ر.س" / "SAR 1,250,000" */
+/** 1250000 → "1,250,000 ر.س" / "SAR 1,250,000" */
 export function formatPrice(value: number, locale: Locale, maxFractionDigits = 0): string {
   if (!Number.isFinite(value)) return "—";
   const n = formatNumber(value, locale, maxFractionDigits);
   return locale === "ar" ? `${n} ${currencyLabel(locale)}` : `${currencyLabel(locale)} ${n}`;
 }
 
-/** Short form for cards and filters: "٤٫٩٥ مليون ر.س" / "SAR 4.95M" */
+/** Short form for cards and filters: "4.95 مليون ر.س" / "SAR 4.95M" */
 export function formatPriceCompact(value: number, locale: Locale): string {
   if (!Number.isFinite(value)) return "—";
   if (locale === "ar") {
@@ -52,6 +53,7 @@ export function formatPriceCompact(value: number, locale: Locale): string {
 
 export function formatPercent(value: number, locale: Locale, fractionDigits = 2): string {
   if (!Number.isFinite(value)) return "—";
+  if (locale === "ar" && ARABIC_NUMBERING === "latn") return `${formatNumber(value, locale, fractionDigits)}%`;
   return nf(locale, { style: "percent", minimumFractionDigits: 0, maximumFractionDigits: fractionDigits }).format(value / 100);
 }
 

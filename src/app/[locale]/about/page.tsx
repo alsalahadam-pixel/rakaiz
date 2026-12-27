@@ -37,7 +37,7 @@ export default async function AboutPage() {
 
       <section className="container-site grid items-center gap-12 py-16 md:py-24 lg:grid-cols-2 lg:gap-20">
         <div>
-          <h2 className="text-3xl leading-[1.25] md:text-[2.6rem]">{pick(home, "about_title", locale)}</h2>
+          <h2 className="text-[1.8rem] leading-[1.25] md:text-[2.4rem]">{pick(home, "about_title", locale)}</h2>
           <p className="mt-6 text-[1.08rem] leading-[1.95] text-ink-2">{pick(home, "about_body", locale)}</p>
         </div>
         <div className="relative aspect-[5/4] overflow-hidden bg-paper-2">
@@ -46,17 +46,17 @@ export default async function AboutPage() {
       </section>
 
       {home.stats.length > 0 ? (
-        <section className="bg-burgundy py-16 text-cream md:py-20" aria-labelledby="numbers">
+        <section className="bg-paper-2 py-14 md:py-20" aria-labelledby="numbers">
           <div className="container-site">
             <div className="flex flex-wrap items-center gap-3">
-              <h2 id="numbers" className="text-2xl text-cream md:text-3xl">{t.about.numbersTitle}</h2>
+              <h2 id="numbers" className="text-2xl md:text-3xl">{t.about.numbersTitle}</h2>
               {home.is_demo ? <Badge tone="light">{t.common.demo}</Badge> : null}
             </div>
-            <dl className="mt-10 grid grid-cols-2 gap-px bg-cream/15 md:grid-cols-4">
+            <dl className="mt-10 grid grid-cols-2 gap-px bg-line md:grid-cols-4">
               {home.stats.map((s) => (
-                <div key={s.label_ar} className="flex flex-col bg-burgundy p-6 md:p-8">
-                  <dt className="text-cream/70">{pick(s, "label", locale)}</dt>
-                  <dd className="num order-first font-display text-5xl text-gold">{statValue(s.value)}</dd>
+                <div key={s.label_ar} className="flex flex-col bg-ivory p-6 md:p-8">
+                  <dt className="text-muted">{pick(s, "label", locale)}</dt>
+                  <dd className="num order-first font-display text-5xl font-bold text-burgundy">{statValue(s.value)}</dd>
                 </div>
               ))}
             </dl>
@@ -65,11 +65,11 @@ export default async function AboutPage() {
       ) : null}
 
       <section className="container-site py-16 md:py-24" aria-labelledby="approach">
-        <h2 id="approach" className="text-3xl md:text-[2.6rem]">{t.about.approachTitle}</h2>
+        <h2 id="approach" className="text-[1.8rem] md:text-[2.4rem]">{t.about.approachTitle}</h2>
         <ol className="mt-12 grid gap-10 md:grid-cols-2 xl:grid-cols-4">
           {t.about.approach.map((step, i) => (
-            <li key={step.title} className="border-t border-ink pt-6">
-              <span className="num font-display text-sm text-gold-deep">{formatNumber(i + 1, locale).padStart(2, locale === "ar" ? "٠" : "0")}</span>
+            <li key={step.title} className="border-t border-line-strong pt-6">
+              <span className="num font-display text-sm text-gold-deep">{formatNumber(i + 1, locale)}</span>
               <h3 className="mt-3 font-sans text-xl font-medium">{step.title}</h3>
               <p className="mt-3 leading-relaxed text-muted">{step.body}</p>
             </li>
@@ -78,9 +78,9 @@ export default async function AboutPage() {
       </section>
 
       {home.values.length > 0 ? (
-        <section className="border-t border-line bg-paper-2/60 py-16 md:py-24" aria-labelledby="values">
+        <section className="bg-paper-2 py-16 md:py-24" aria-labelledby="values">
           <div className="container-site grid gap-12 lg:grid-cols-[1fr_2fr]">
-            <h2 id="values" className="text-3xl md:text-[2.6rem]">{t.about.valuesTitle}</h2>
+            <h2 id="values" className="text-[1.8rem] md:text-[2.4rem]">{t.about.valuesTitle}</h2>
             <ul className="grid gap-8 sm:grid-cols-3">
               {home.values.map((v) => (
                 <li key={v.title_ar}>
@@ -114,7 +114,7 @@ export default async function AboutPage() {
         </section>
       ) : null}
 
-      <section className="container-site pb-20 pt-4">
+      <section className="container-site py-14 md:py-20">
         <div className="flex flex-col items-start gap-6 bg-ivory p-8 ring-1 ring-line md:flex-row md:items-center md:justify-between md:p-12">
           <div>
             <h2 className="text-2xl md:text-3xl">{t.home.consultTitle}</h2>

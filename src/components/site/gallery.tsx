@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Images, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { formatNumber } from "@/lib/format";
-import { SmartImage } from "./smart-image";
+import { SmartImage, photoSrc } from "./smart-image";
 import { useI18n } from "./i18n-provider";
 
 export interface GalleryImage {
@@ -54,12 +54,25 @@ export function Gallery({ images, title }: { images: GalleryImage[]; title: stri
 
   return (
     <div>
-      <div className={cn("grid gap-2", thumbs.length > 0 && "md:grid-cols-[1.6fr_1fr]")}>
-        <button type="button" onClick={() => open(0)} className="group relative aspect-[4/3] overflow-hidden bg-paper-2 md:aspect-auto md:min-h-[30rem]">
-          <SmartImage src={images[0].url} alt={images[0].alt || title} fill preload sizes="(min-width: 768px) 62vw, 100vw" className="img-zoom object-cover" />
+      {/* Phones: swipe through the photos. */}
+      <div className="scrollbar-none -mx-5 flex snap-x snap-mandatory gap-2 overflow-x-auto px-5 md:hidden">
+        {images.map((img, i) => (
+          <button
+            key={img.url + i}
+            type="button"
+            onClick={() => open(i)}
+            className={cn("relative aspect-[4/3] shrink-0 snap-center overflow-hidden bg-paper-2", count > 1 ? "w-[88%]" : "w-full")}
+          >
+            <SmartImage src={img.url} alt={img.alt || title} fill preload={i === 0} sizes="88vw" className="object-cover" />
+          </button>
+        ))}
+      </div>
+      <div className={cn("relative hidden gap-2 md:grid", thumbs.length > 0 && "md:grid-cols-[1.6fr_1fr]")}>
+        <button type="button" onClick={() => open(0)} className="group relative overflow-hidden bg-paper-2 md:min-h-[34rem]">
+          <SmartImage src={images[0].url} alt={images[0].alt || title} fill preload sizes="62vw" className="img-zoom object-cover" />
         </button>
         {thumbs.length > 0 ? (
-          <div className="hidden grid-cols-2 gap-2 md:grid">
+          <div className="grid grid-cols-2 gap-2">
             {thumbs.map((img, i) => (
               <button
                 key={img.url + i}
@@ -72,13 +85,21 @@ export function Gallery({ images, title }: { images: GalleryImage[]; title: stri
             ))}
           </div>
         ) : null}
+        {count > 1 ? (
+          <button
+            type="button"
+            onClick={() => open(0)}
+            className="absolute bottom-4 end-4 inline-flex h-10 items-center gap-2 rounded-[2px] bg-ivory px-4 text-sm font-medium text-ink shadow-card transition-colors hover:text-burgundy"
+          >
+            <Images className="h-4 w-4" aria-hidden />
+            {t.common.openGallery} <span className="num">({formatNumber(count, locale)})</span>
+          </button>
+        ) : null}
       </div>
       {count > 1 ? (
-        <button type="button" onClick={() => open(0)} className="mt-3 inline-flex items-center gap-2 text-sm text-burgundy hover:underline">
+        <button type="button" onClick={() => open(0)} className="mt-3 inline-flex items-center gap-2 text-sm text-burgundy md:hidden">
           <Images className="h-4 w-4" aria-hidden />
-          <span>
-            {t.common.openGallery} <span className="num">({formatNumber(count, locale)})</span>
-          </span>
+          {t.common.openGallery} <span className="num">({formatNumber(count, locale)})</span>
         </button>
       ) : null}
 
@@ -98,7 +119,7 @@ export function Gallery({ images, title }: { images: GalleryImage[]; title: stri
             </button>
           </div>
           <div className="relative flex-1">
-            <Image src={images[index].url} alt={images[index].alt || title} fill sizes="100vw" className="object-contain" />
+            <Image src={photoSrc(images[index].url)} alt={images[index].alt || title} fill sizes="100vw" className="object-contain" />
             {count > 1 ? (
               <>
                 <button type="button" onClick={() => go(-1)} aria-label={t.common.previous} className="absolute start-2 top-1/2 inline-flex h-12 w-12 -translate-y-1/2 items-center justify-center bg-ink/50 hover:bg-ink/80 md:start-6">

@@ -71,13 +71,13 @@ export function HeroSearch({ cities }: { cities: { slug: string; name: string }[
       }}
       className="bg-ivory shadow-panel ring-1 ring-line"
     >
-      <div className="grid grid-cols-1 divide-y divide-line sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-[repeat(5,minmax(0,1fr))_auto]">
+      <div className="grid grid-cols-2 lg:grid-cols-[repeat(5,minmax(0,1fr))_auto]">
         {fields.map((f, i) => (
           <label
             key={f.name}
-            className={`group relative block px-5 pt-3 transition-colors focus-within:bg-paper/70 hover:bg-paper/50 sm:border-line lg:border-e ${
-              i % 2 === 0 ? "sm:border-e" : ""
-            } ${i < 4 ? "sm:border-b lg:border-b-0" : ""}`}
+            className={`group relative block border-line px-4 pt-3 transition-colors focus-within:bg-paper/70 hover:bg-paper/50 md:px-5 lg:border-e ${
+              i === 4 ? "col-span-2 border-b md:col-span-1 md:border-b-0 lg:col-span-1" : `border-b lg:border-b-0 ${i % 2 === 0 ? "border-e" : ""}`
+            }`}
           >
             <span className="block text-xs font-medium text-muted">{f.label}</span>
             <select name={f.name} defaultValue="" className={selectCls}>
@@ -89,7 +89,7 @@ export function HeroSearch({ cities }: { cities: { slug: string; name: string }[
             </select>
           </label>
         ))}
-        <div className="p-3 sm:col-span-2 lg:col-span-1 lg:flex lg:items-stretch">
+        <div className="col-span-2 p-3 md:col-span-1 lg:flex lg:items-stretch">
           <Button type="submit" size="lg" className="h-full min-h-13 w-full lg:w-auto lg:px-8">
             <Search className="h-4 w-4" aria-hidden />
             {t.hero.submit}

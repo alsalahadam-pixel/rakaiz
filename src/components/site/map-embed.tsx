@@ -25,14 +25,16 @@ export function MapEmbed({
   const safeMapUrl = mapUrl && /^https:\/\//.test(mapUrl) ? mapUrl : null;
   if ((lat == null || lng == null) && safeMapUrl) {
     return (
-      <div className="flex flex-col items-start justify-center gap-5 bg-burgundy p-8 text-cream md:p-10">
-        <MapPin className="h-7 w-7 text-gold" strokeWidth={1.5} aria-hidden />
-        <p className="max-w-md leading-relaxed text-cream/85">{linkOnlyLabel ?? title}</p>
+      <div className="flex flex-col items-start gap-5 bg-ivory p-6 ring-1 ring-line sm:flex-row sm:items-center sm:justify-between md:p-7">
+        <div className="flex items-start gap-4">
+          <MapPin className="mt-0.5 h-6 w-6 shrink-0 text-gold-deep" strokeWidth={1.5} aria-hidden />
+          <p className="max-w-md leading-relaxed text-ink-2">{linkOnlyLabel ?? title}</p>
+        </div>
         <a
           href={safeMapUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex h-11 items-center gap-2 bg-ivory px-5 text-[0.95rem] font-medium text-ink transition-colors hover:bg-paper"
+          className="inline-flex h-11 shrink-0 items-center gap-2 rounded-[2px] border border-line-strong px-5 text-[0.95rem] font-medium text-ink transition-colors hover:border-burgundy hover:text-burgundy"
         >
           <MapPin className="h-4 w-4" aria-hidden />
           {openLabel}

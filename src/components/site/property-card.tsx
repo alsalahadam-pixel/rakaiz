@@ -39,7 +39,7 @@ export function PropertyCard({ property: p, locale, priority = false }: { proper
       <div className="flex flex-1 flex-col p-5">
         <div className="flex items-center justify-between gap-3 text-sm text-muted">
           <span>{t.propertyTypes[p.property_type]}</span>
-          <span className="num text-xs text-muted/80">{p.reference_code}</span>
+          <span className="num text-xs">{p.reference_code}</span>
         </div>
         <h3 className="mt-2 font-sans text-[1.08rem] font-medium leading-snug text-ink">
           <Link href={href} className="after:absolute after:inset-0 after:content-['']">
@@ -51,7 +51,7 @@ export function PropertyCard({ property: p, locale, priority = false }: { proper
           <span className="truncate">{locationLabel(p, locale)}</span>
         </p>
         <div className="mt-auto pt-5">
-        <p className="num font-display text-[1.45rem] leading-none text-burgundy">{formatPrice(p.price, locale)}</p>
+        <p className="num font-display text-[1.45rem] font-bold leading-none text-burgundy">{formatPrice(p.price, locale)}</p>
         <dl className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-line pt-4 text-sm text-ink-2">
           {!isLand && p.bedrooms > 0 ? (
             <div className="flex items-center gap-1.5">
